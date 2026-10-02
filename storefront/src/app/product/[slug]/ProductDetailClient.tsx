@@ -364,6 +364,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
 
     const res = await cartService.addItem(activeVariant.id, 1);
     if (res.success) {
+      window.dispatchEvent(new Event('arilha-cart-updated'));
       window.dispatchEvent(new Event('femmeera-cart-updated'));
       setAddedToast(true);
       setTimeout(() => setAddedToast(false), 3000);
@@ -392,6 +393,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
 
     const res = await cartService.addItem(activeVariant.id, 1);
     if (res.success) {
+      window.dispatchEvent(new Event('arilha-cart-updated'));
       window.dispatchEvent(new Event('femmeera-cart-updated'));
       router.push('/checkout');
     } else {

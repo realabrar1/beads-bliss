@@ -91,7 +91,7 @@ export const productService = {
   },
 
   async submitProductReview(formData: FormData): Promise<ApiResponse<any>> {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('femmeera_customer_token') : null;
+    const token = typeof window !== 'undefined' ? (localStorage.getItem('arilha_customer_token') || localStorage.getItem('femmeera_customer_token')) : null;
     const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1';
 
     const res = await fetch(`${API_BASE_URL}/customer/reviews`, {

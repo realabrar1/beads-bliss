@@ -14,8 +14,8 @@ export const authService = {
     });
 
     if (res.data?.token) {
-      localStorage.setItem('femmeera_admin_token', res.data.token);
-      localStorage.setItem('femmeera_admin_user', JSON.stringify(res.data.user));
+      localStorage.setItem('arilha_admin_token', res.data.token);
+      localStorage.setItem('arilha_admin_user', JSON.stringify(res.data.user));
     }
 
     return res;
@@ -31,6 +31,8 @@ export const authService = {
     } catch {
       // Ignore network failures on logout
     } finally {
+      localStorage.removeItem('arilha_admin_token');
+      localStorage.removeItem('arilha_admin_user');
       localStorage.removeItem('femmeera_admin_token');
       localStorage.removeItem('femmeera_admin_user');
       window.location.replace('/login');
@@ -39,12 +41,12 @@ export const authService = {
 
   getStoredToken(): string | null {
     if (typeof window === 'undefined') return null;
-    return localStorage.getItem('femmeera_admin_token');
+    return localStorage.getItem('arilha_admin_token') || localStorage.getItem('femmeera_admin_token');
   },
 
   getStoredUser(): User | null {
     if (typeof window === 'undefined') return null;
-    const data = localStorage.getItem('femmeera_admin_user');
+    const data = localStorage.getItem('arilha_admin_user') || localStorage.getItem('femmeera_admin_user');
     return data ? JSON.parse(data) : null;
   }
 };

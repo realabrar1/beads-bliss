@@ -118,7 +118,7 @@ class ShiprocketAdminController extends Controller
     }
 
     /**
-     * Create Shiprocket Shipment for an existing Femmeera Order
+     * Create Shiprocket Shipment for an existing Arilha Order
      * POST /api/v1/admin/orders/{id}/create-shipment
      */
     public function createShipment(Request $request, int $id): JsonResponse

@@ -358,7 +358,7 @@ export default function AddProductPage() {
         collection_ids: selectedCollectionIds,
         description: formData.description,
         short_description: formData.short_description,
-        brand: formData.brand || 'Femmeera',
+        brand: formData.brand || 'ARILHA',
         gender: formData.gender as 'WOMEN',
         status: formData.status as 'ACTIVE',
         is_featured: formData.is_featured,

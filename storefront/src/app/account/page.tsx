@@ -77,13 +77,13 @@ export default function AccountPage() {
     }
     
     // Check saved avatar photo from localStorage if present
-    const savedPhoto = localStorage.getItem('femmeera_customer_photo');
+    const savedPhoto = localStorage.getItem('arilha_customer_photo') || localStorage.getItem('femmeera_customer_photo');
     if (savedPhoto) {
       setAvatarUrl(savedPhoto);
     }
 
     // Load stored address from localStorage if present
-    const savedAddress = localStorage.getItem('femmeera_customer_address');
+    const savedAddress = localStorage.getItem('arilha_customer_address') || localStorage.getItem('femmeera_customer_address');
     if (savedAddress) {
       try {
         const parsed = JSON.parse(savedAddress);
@@ -120,7 +120,9 @@ export default function AccountPage() {
     };
 
     setUser(updatedUser);
+    localStorage.setItem('arilha_customer_user', JSON.stringify(updatedUser));
     localStorage.setItem('femmeera_customer_user', JSON.stringify(updatedUser));
+    window.dispatchEvent(new Event('arilha-auth-updated'));
     window.dispatchEvent(new Event('femmeera-auth-updated'));
 
     setIsEditing(false);
@@ -131,6 +133,7 @@ export default function AccountPage() {
   const handleSaveAddress = (e: React.FormEvent) => {
     e.preventDefault();
     const addressObj = { addressLine1, addressLine2, city, state, pincode, country };
+    localStorage.setItem('arilha_customer_address', JSON.stringify(addressObj));
     localStorage.setItem('femmeera_customer_address', JSON.stringify(addressObj));
 
     setIsEditingAddress(false);
@@ -145,6 +148,7 @@ export default function AccountPage() {
       reader.onloadend = () => {
         const base64 = reader.result as string;
         setAvatarUrl(base64);
+        localStorage.setItem('arilha_customer_photo', base64);
         localStorage.setItem('femmeera_customer_photo', base64);
         setSaveSuccessMsg('Profile photo updated!');
         setTimeout(() => setSaveSuccessMsg(''), 3000);

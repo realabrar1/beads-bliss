@@ -41,7 +41,7 @@ function PaymentFailedContent() {
         key: paymentOrder.key_id,
         amount: Math.round(paymentOrder.amount * 100),
         currency: paymentOrder.currency || 'INR',
-        name: 'Femmeera Couture',
+        name: 'ARILHA',
         description: `Payment for Order #${paymentOrder.order_number}`,
         order_id: paymentOrder.provider_payment_order_id,
         handler: async function (response: any) {
@@ -127,7 +127,7 @@ function PaymentFailedContent() {
 
         <div className="mt-8 pt-6 border-t border-rose-100 text-xs text-slate-500 flex items-center justify-center gap-2">
           <ArrowLeft className="w-4 h-4" />
-          <span>Need help? Contact Femmeera Concierge Support</span>
+          <span>Need help? Contact ARILHA Concierge Support</span>
         </div>
       </div>
     </div>

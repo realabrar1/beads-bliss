@@ -1,10 +1,10 @@
-# Femmeera
+# ARILHA
 
-> Femmeera is an e-commerce fashion brand offering a curated collection of women's clothing, specializing in traditional Indian ethnic wear and contemporary western apparel.
+> ARILHA is an e-commerce fashion & jewelry brand offering a curated collection of women's apparel and accessories.
 
 ## Brand Information
-- **Official Website**: https://femmeera.com
-- **Brand Focus**: Women's Traditional & Western Apparel
+- **Official Website**: https://arilha.com
+- **Brand Focus**: Women's Traditional & Western Apparel, Fine Jewelry
 - **Primary Market**: India (Express Delivery & Cash on Delivery Available)
 
 ## Main Product Categories
@@ -12,20 +12,20 @@
 - **Western Wear**: Western Dresses, Co-ord Sets, Tops, Partywear
 
 ## Important Brand & Customer Service Pages
-- **About Us**: https://femmeera.com/about
-- **Customer Contact**: https://femmeera.com/contact
-- **Frequently Asked Questions (FAQ)**: https://femmeera.com/faq
-- **Shipping Policy**: https://femmeera.com/shipping-policy
-- **Return & Exchange Policy**: https://femmeera.com/return-policy
-- **Style Journal & Guides**: https://femmeera.com/journal
-- **Privacy Policy**: https://femmeera.com/privacy
-- **Terms & Conditions**: https://femmeera.com/terms
+- **About Us**: https://arilha.com/about
+- **Customer Contact**: https://arilha.com/contact
+- **Frequently Asked Questions (FAQ)**: https://arilha.com/faq
+- **Shipping Policy**: https://arilha.com/shipping-policy
+- **Return & Exchange Policy**: https://arilha.com/return-policy
+- **Style Journal & Guides**: https://arilha.com/journal
+- **Privacy Policy**: https://arilha.com/privacy
+- **Terms & Conditions**: https://arilha.com/terms
 
 ## Machine-Readable Discovery & Feeds
-- **Sitemap Index**: https://femmeera.com/sitemap.xml
-- **Google Merchant Product Feed (XML)**: https://femmeera.com/api/v1/feeds/google-merchant
-- **Google Merchant Product Feed (JSON)**: https://femmeera.com/api/v1/feeds/google-merchant?format=json
-- **Robots Directives**: https://femmeera.com/robots.txt
+- **Sitemap Index**: https://arilha.com/sitemap.xml
+- **Google Merchant Product Feed (XML)**: https://arilha.com/api/v1/feeds/google-merchant
+- **Google Merchant Product Feed (JSON)**: https://arilha.com/api/v1/feeds/google-merchant?format=json
+- **Robots Directives**: https://arilha.com/robots.txt
 
 ---
-*Note: This file provides public, factual metadata about Femmeera to assist web crawlers, search engines, and automated commerce tools in accurately understanding the brand catalog and policies.*
+*Note: This file provides public, factual metadata about ARILHA to assist web crawlers, search engines, and automated commerce tools in accurately understanding the brand catalog and policies.*

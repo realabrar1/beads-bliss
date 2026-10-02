@@ -41,7 +41,7 @@ export const reviewService = {
   },
 
   async createReview(formData: FormData): Promise<ApiResponse<ReviewItem>> {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('femmeera_admin_token') : null;
+    const token = typeof window !== 'undefined' ? (localStorage.getItem('arilha_admin_token') || localStorage.getItem('femmeera_admin_token')) : null;
     const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1';
 
     const res = await fetch(`${API_BASE_URL}/admin/reviews`, {

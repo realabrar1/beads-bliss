@@ -49,7 +49,7 @@ class ShiprocketWebhookController extends Controller
             return response()->json(['success' => true, 'message' => 'Webhook payload logged, no matching identifier found'], 200);
         }
 
-        // 2. Identify corresponding Femmeera order
+        // 2. Identify corresponding Arilha order
         $orderQuery = Order::query();
         if ($orderIdStr) {
             $orderQuery->where('order_number', $orderIdStr)->orWhere('id', $orderIdStr)->orWhere('shiprocket_order_id', $orderIdStr);
@@ -68,7 +68,7 @@ class ShiprocketWebhookController extends Controller
             return response()->json(['success' => true, 'message' => 'Webhook logged, order not found'], 200);
         }
 
-        // 3. Map Shiprocket Status to Femmeera Order Status
+        // 3. Map Shiprocket Status to Arilha Order Status
         $mappedStatus = null;
         $statusLower = strtolower($currentStatus);
 

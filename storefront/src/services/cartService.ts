@@ -88,11 +88,11 @@ export interface CartPayload {
   validation_notices: string[];
 }
 
-const GUEST_SESSION_KEY = 'femmeera_guest_session_id';
+const GUEST_SESSION_KEY = 'arilha_guest_session_id';
 
 export const getGuestSessionId = (): string => {
   if (typeof window === 'undefined') return '';
-  let id = localStorage.getItem(GUEST_SESSION_KEY);
+  let id = localStorage.getItem(GUEST_SESSION_KEY) || localStorage.getItem('femmeera_guest_session_id');
   if (!id) {
     id = 'guest_' + Math.random().toString(36).substring(2) + '_' + Date.now();
     localStorage.setItem(GUEST_SESSION_KEY, id);

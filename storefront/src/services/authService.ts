@@ -14,9 +14,10 @@ export const authService = {
     });
 
     if (res.data?.token) {
-      localStorage.setItem('femmeera_customer_token', res.data.token);
-      localStorage.setItem('femmeera_customer_user', JSON.stringify(res.data.user));
+      localStorage.setItem('arilha_customer_token', res.data.token);
+      localStorage.setItem('arilha_customer_user', JSON.stringify(res.data.user));
       if (typeof window !== 'undefined') {
+        window.dispatchEvent(new Event('arilha-auth-updated'));
         window.dispatchEvent(new Event('femmeera-auth-updated'));
       }
     }
@@ -31,9 +32,10 @@ export const authService = {
     });
 
     if (res.success && res.data?.token) {
-      localStorage.setItem('femmeera_customer_token', res.data.token);
-      localStorage.setItem('femmeera_customer_user', JSON.stringify(res.data.user));
+      localStorage.setItem('arilha_customer_token', res.data.token);
+      localStorage.setItem('arilha_customer_user', JSON.stringify(res.data.user));
       if (typeof window !== 'undefined') {
+        window.dispatchEvent(new Event('arilha-auth-updated'));
         window.dispatchEvent(new Event('femmeera-auth-updated'));
       }
     } else if (res.errors) {
@@ -47,16 +49,17 @@ export const authService = {
   },
 
   async googleLogin(idToken: string): Promise<ApiResponse<LoginResponse>> {
-    const guestSessionId = typeof window !== 'undefined' ? localStorage.getItem('femmeera_guest_session_id') : null;
+    const guestSessionId = typeof window !== 'undefined' ? (localStorage.getItem('arilha_guest_session_id') || localStorage.getItem('femmeera_guest_session_id')) : null;
     const res = await apiClient<LoginResponse>('/auth/google', {
       method: 'POST',
       body: JSON.stringify({ id_token: idToken, guest_session_id: guestSessionId }),
     });
 
     if (res.data?.token) {
-      localStorage.setItem('femmeera_customer_token', res.data.token);
-      localStorage.setItem('femmeera_customer_user', JSON.stringify(res.data.user));
+      localStorage.setItem('arilha_customer_token', res.data.token);
+      localStorage.setItem('arilha_customer_user', JSON.stringify(res.data.user));
       if (typeof window !== 'undefined') {
+        window.dispatchEvent(new Event('arilha-auth-updated'));
         window.dispatchEvent(new Event('femmeera-auth-updated'));
       }
     }
@@ -66,8 +69,9 @@ export const authService = {
 
   handleOAuthCallback(token: string, user: User) {
     if (typeof window !== 'undefined') {
-      localStorage.setItem('femmeera_customer_token', token);
-      localStorage.setItem('femmeera_customer_user', JSON.stringify(user));
+      localStorage.setItem('arilha_customer_token', token);
+      localStorage.setItem('arilha_customer_user', JSON.stringify(user));
+      window.dispatchEvent(new Event('arilha-auth-updated'));
       window.dispatchEvent(new Event('femmeera-auth-updated'));
     }
   },
@@ -82,6 +86,8 @@ export const authService = {
     } catch {
       // Ignore
     } finally {
+      localStorage.removeItem('arilha_customer_token');
+      localStorage.removeItem('arilha_customer_user');
       localStorage.removeItem('femmeera_customer_token');
       localStorage.removeItem('femmeera_customer_user');
       window.location.href = '/';
@@ -90,13 +96,13 @@ export const authService = {
 
   getStoredUser(): User | null {
     if (typeof window === 'undefined') return null;
-    const data = localStorage.getItem('femmeera_customer_user');
+    const data = localStorage.getItem('arilha_customer_user') || localStorage.getItem('femmeera_customer_user');
     return data ? JSON.parse(data) : null;
   },
 
   getStoredToken(): string | null {
     if (typeof window === 'undefined') return null;
-    return localStorage.getItem('femmeera_customer_token');
+    return localStorage.getItem('arilha_customer_token') || localStorage.getItem('femmeera_customer_token');
   },
 
   async sendOtp(identifier: string): Promise<ApiResponse<{ message: string; dev_otp?: string }>> {
@@ -107,7 +113,7 @@ export const authService = {
   },
 
   async verifyOtp(identifier: string, otp: string): Promise<ApiResponse<LoginResponse>> {
-    const guestSessionId = typeof window !== 'undefined' ? localStorage.getItem('femmeera_guest_session_id') : null;
+    const guestSessionId = typeof window !== 'undefined' ? (localStorage.getItem('arilha_guest_session_id') || localStorage.getItem('femmeera_guest_session_id')) : null;
     const res = await apiClient<LoginResponse>('/auth/verify-otp', {
       method: 'POST',
       headers: {
@@ -121,9 +127,10 @@ export const authService = {
     });
 
     if (res.success && res.data?.token) {
-      localStorage.setItem('femmeera_customer_token', res.data.token);
-      localStorage.setItem('femmeera_customer_user', JSON.stringify(res.data.user));
+      localStorage.setItem('arilha_customer_token', res.data.token);
+      localStorage.setItem('arilha_customer_user', JSON.stringify(res.data.user));
       if (typeof window !== 'undefined') {
+        window.dispatchEvent(new Event('arilha-auth-updated'));
         window.dispatchEvent(new Event('femmeera-auth-updated'));
       }
     }

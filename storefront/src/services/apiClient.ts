@@ -18,7 +18,7 @@ export async function apiClient<T>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<ApiResponse<T>> {
-  const token = typeof window !== 'undefined' ? localStorage.getItem('femmeera_customer_token') : null;
+  const token = typeof window !== 'undefined' ? (localStorage.getItem('arilha_customer_token') || localStorage.getItem('femmeera_customer_token')) : null;
 
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',

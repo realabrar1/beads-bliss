@@ -94,7 +94,7 @@ export default function CheckoutPage() {
       try {
         // Pre-fill customer details if stored
         if (typeof window !== 'undefined') {
-          const userStr = localStorage.getItem('femmeera_customer_user');
+          const userStr = localStorage.getItem('arilha_customer_user') || localStorage.getItem('femmeera_customer_user');
           if (userStr) {
             try {
               const userObj = JSON.parse(userStr);
@@ -254,6 +254,7 @@ export default function CheckoutPage() {
           pincode: shippingPayload.pincode,
           country: 'India',
         };
+        localStorage.setItem('arilha_customer_address', JSON.stringify(addressObj));
         localStorage.setItem('femmeera_customer_address', JSON.stringify(addressObj));
 
         const userObj = {
@@ -261,7 +262,9 @@ export default function CheckoutPage() {
           email: shippingPayload.email,
           phone: shippingPayload.phone,
         };
+        localStorage.setItem('arilha_customer_user', JSON.stringify(userObj));
         localStorage.setItem('femmeera_customer_user', JSON.stringify(userObj));
+        window.dispatchEvent(new Event('arilha-auth-updated'));
         window.dispatchEvent(new Event('femmeera-auth-updated'));
       }
 

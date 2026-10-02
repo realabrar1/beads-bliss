@@ -16,7 +16,7 @@ export class ApiError extends Error {
 
 export function getAdminToken(): string {
   if (typeof window !== 'undefined') {
-    return localStorage.getItem('femmeera_admin_token') || '';
+    return localStorage.getItem('arilha_admin_token') || localStorage.getItem('femmeera_admin_token') || '';
   }
   return '';
 }
@@ -26,7 +26,7 @@ export async function apiClient<T>(
   options: RequestInit = {}
 ): Promise<ApiResponse<T>> {
   const token = typeof window !== 'undefined'
-    ? (localStorage.getItem('femmeera_admin_token') || localStorage.getItem('token') || localStorage.getItem('admin_token'))
+    ? (localStorage.getItem('arilha_admin_token') || localStorage.getItem('femmeera_admin_token') || localStorage.getItem('token') || localStorage.getItem('admin_token'))
     : null;
 
   const headers: Record<string, string> = {
@@ -59,6 +59,8 @@ export async function apiClient<T>(
     if (!response.ok || !data.success) {
       if (response.status === 401) {
         if (typeof window !== 'undefined') {
+          localStorage.removeItem('arilha_admin_token');
+          localStorage.removeItem('arilha_admin_user');
           localStorage.removeItem('femmeera_admin_token');
           localStorage.removeItem('femmeera_admin_user');
           if (window.location.pathname !== '/login') {
@@ -79,7 +81,7 @@ export async function apiClient<T>(
     if (error instanceof ApiError) {
       throw error;
     }
-    throw new ApiError('Unable to connect to Femmeera backend service.', 500);
+    throw new ApiError('Unable to connect to ARILHA backend service.', 500);
   }
 }
 

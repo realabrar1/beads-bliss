@@ -1,12 +1,12 @@
 import { Product } from '@/types';
 
-const WISHLIST_KEY = 'femmeera_wishlist_items';
+const WISHLIST_KEY = 'arilha_wishlist_items';
 
 export const wishlistService = {
   getWishlist(): Product[] {
     if (typeof window === 'undefined') return [];
     try {
-      const data = localStorage.getItem(WISHLIST_KEY);
+      const data = localStorage.getItem(WISHLIST_KEY) || localStorage.getItem('femmeera_wishlist_items');
       return data ? JSON.parse(data) : [];
     } catch {
       return [];
