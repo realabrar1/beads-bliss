@@ -6,9 +6,11 @@ import Link from 'next/link';
 import { authService } from '@/services/authService';
 import GoogleAuthButton from '@/components/auth/GoogleAuthButton';
 import { User as UserIcon, Lock, Mail, Phone, ArrowRight } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function RegisterPage() {
   const router = useRouter();
+  const { t, getLocalizedPath } = useLanguage();
 
   const [form, setForm] = useState({
     name: '',
@@ -42,7 +44,7 @@ export default function RegisterPage() {
     try {
       const res = await authService.register(form);
       if (res.success) {
-        router.push('/account');
+        router.push(getLocalizedPath('/account'));
       } else {
         setError(res.message || 'Registration failed.');
       }
@@ -59,8 +61,8 @@ export default function RegisterPage() {
         <span className="bg-neutral-900 text-white font-black text-lg px-3 py-1 rounded-lg tracking-widest uppercase inline-block">
           ARILHA
         </span>
-        <h1 className="text-2xl font-black uppercase tracking-tight text-neutral-900">Create Account</h1>
-        <p className="text-xs text-neutral-500">Join ARILHA for exclusive discounts & seamless order tracking</p>
+        <h1 className="text-2xl font-black uppercase tracking-tight text-neutral-900">{t('account.create_account', 'Create Account')}</h1>
+        <p className="text-xs text-neutral-500">{t('account.register_sub', 'Join ARILHA Club for exclusive rewards and faster checkout.')}</p>
       </div>
 
       {error && (
@@ -71,7 +73,7 @@ export default function RegisterPage() {
 
       <form onSubmit={handleSubmit} className="bg-white border border-neutral-200/80 rounded-3xl p-6 space-y-4 shadow-xs text-xs">
         <div className="space-y-1">
-          <label className="font-bold text-neutral-700">Full Name</label>
+          <label className="font-bold text-neutral-700">{t('checkout.full_name', 'Full Name')}</label>
           <div className="relative">
             <UserIcon className="w-4 h-4 absolute left-3 top-3 text-neutral-400" />
             <input
@@ -87,7 +89,7 @@ export default function RegisterPage() {
         </div>
 
         <div className="space-y-1">
-          <label className="font-bold text-neutral-700">Email Address</label>
+          <label className="font-bold text-neutral-700">{t('checkout.email', 'Email Address')}</label>
           <div className="relative">
             <Mail className="w-4 h-4 absolute left-3 top-3 text-neutral-400" />
             <input
@@ -103,7 +105,7 @@ export default function RegisterPage() {
         </div>
 
         <div className="space-y-1">
-          <label className="font-bold text-neutral-700">Phone Number (Optional)</label>
+          <label className="font-bold text-neutral-700">{t('checkout.phone', 'Phone Number')}</label>
           <div className="relative">
             <Phone className="w-4 h-4 absolute left-3 top-3 text-neutral-400" />
             <input
@@ -118,7 +120,7 @@ export default function RegisterPage() {
         </div>
 
         <div className="space-y-1">
-          <label className="font-bold text-neutral-700">Password</label>
+          <label className="font-bold text-neutral-700">{t('account.password', 'Password')}</label>
           <div className="relative">
             <Lock className="w-4 h-4 absolute left-3 top-3 text-neutral-400" />
             <input
@@ -154,7 +156,7 @@ export default function RegisterPage() {
           disabled={isLoading}
           className="w-full py-3.5 bg-black text-white rounded-xl text-xs font-black uppercase tracking-wider hover:bg-neutral-800 transition-colors shadow-md flex items-center justify-center space-x-2"
         >
-          <span>{isLoading ? 'Creating Account...' : 'Create Account'}</span>
+          <span>{isLoading ? '...' : t('account.create_account', 'Create Account')}</span>
           <ArrowRight className="w-4 h-4" />
         </button>
 
@@ -171,8 +173,8 @@ export default function RegisterPage() {
 
         <div className="text-center pt-3 border-t border-neutral-100 text-xs text-neutral-500">
           Already registered?{' '}
-          <Link href="/login" className="font-bold text-black underline">
-            Sign In Here
+          <Link href={getLocalizedPath('/login')} className="font-bold text-black underline">
+            {t('account.sign_in', 'Sign In')}
           </Link>
         </div>
       </form>

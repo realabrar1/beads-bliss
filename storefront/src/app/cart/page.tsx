@@ -18,9 +18,11 @@ import {
   Info
 } from 'lucide-react';
 import { cartService, CartPayload } from '@/services/cartService';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function CartPage() {
   const router = useRouter();
+  const { t, tProduct, getLocalizedPath } = useLanguage();
   const [cart, setCart] = useState<CartPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [couponCode, setCouponCode] = useState('');
@@ -110,15 +112,15 @@ export default function CartPage() {
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-2">
             <ShoppingBag className="w-6 h-6 text-rose-600" />
-            <h1 className="text-2xl font-bold text-gray-900">Shopping Bag</h1>
+            <h1 className="text-2xl font-bold text-gray-900">{t('cart.title', 'Shopping Bag')}</h1>
             {cart && cart.item_count > 0 && (
               <span className="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-1 rounded-full">
-                {cart.item_count} items
+                {cart.item_count} {t('cart.items', 'items')}
               </span>
             )}
           </div>
-          <Link href="/women" className="text-xs font-semibold text-rose-600 hover:text-rose-700">
-            ← Continue Shopping
+          <Link href={getLocalizedPath('/shop')} className="text-xs font-semibold text-rose-600 hover:text-rose-700">
+            ← {t('cart.start_shopping', 'Continue Shopping')}
           </Link>
         </div>
 
@@ -141,9 +143,9 @@ export default function CartPage() {
               <div className="flex items-center gap-2 text-xs font-bold text-amber-900">
                 <Truck className="w-4 h-4 text-amber-700" />
                 {amountNeeded > 0 ? (
-                  <span>Add <strong>₹{amountNeeded.toFixed(0)}</strong> more to get <strong>FREE SHIPPING!</strong></span>
+                  <span>{t('cart.add_more_for_free_ship', `Add ₹${amountNeeded.toFixed(0)} more to get FREE SHIPPING!`).replace('{amount}', amountNeeded.toFixed(0))}</span>
                 ) : (
-                  <span className="text-emerald-700">🎉 Congratulations! You unlocked FREE Delivery!</span>
+                  <span className="text-emerald-700">🎉 {t('cart.free_shipping_unlocked', 'Congratulations! You unlocked FREE Delivery!')}</span>
                 )}
               </div>
               <span className="text-[11px] font-semibold text-amber-800">{freeShippingProgress}%</span>
@@ -160,15 +162,15 @@ export default function CartPage() {
         {!cart || cart.items.length === 0 ? (
           <div className="bg-white rounded-3xl border border-gray-100 p-12 text-center shadow-xs">
             <ShoppingBag className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-            <h2 className="text-xl font-bold text-gray-900 mb-2">Your Shopping Bag is empty</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-2">{t('cart.empty', 'Your Shopping Bag is empty')}</h2>
             <p className="text-sm text-gray-500 max-w-md mx-auto mb-6">
-              Explore our handcrafted traditional sarees, kurtis, and trendy western wear dresses to add your favorite items.
+              Explore our handcrafted anti-tarnish jewellery collections to add your favorite items.
             </p>
             <Link
-              href="/women"
+              href={getLocalizedPath('/shop')}
               className="inline-flex items-center gap-2 px-6 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm rounded-full shadow-lg shadow-rose-600/20 transition-all hover:scale-[1.02]"
             >
-              <span>Explore Collection</span>
+              <span>{t('cart.start_shopping', 'Explore Collection')}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -184,9 +186,9 @@ export default function CartPage() {
                   <thead>
                     <tr className="border-b border-gray-100 bg-gray-50/50 text-xs font-bold text-gray-500 uppercase tracking-wider">
                       <th className="py-5 px-6">Product Item</th>
-                      <th className="py-5 px-4 text-center">Quantity</th>
+                      <th className="py-5 px-4 text-center">{t('product.quantity', 'Quantity')}</th>
                       <th className="py-5 px-4 text-right">Price</th>
-                      <th className="py-5 px-6 text-right">Subtotal</th>
+                      <th className="py-5 px-6 text-right">{t('cart.subtotal', 'Subtotal')}</th>
                       <th className="py-5 px-4 text-center"></th>
                     </tr>
                   </thead>
@@ -199,19 +201,23 @@ export default function CartPage() {
                               <Image src={item.image_url} alt={item.product_name} fill className="object-cover" />
                             </div>
                             <div className="space-y-1">
-                              <Link href={`/product/${item.slug}`} className="text-sm md:text-base font-bold text-gray-900 hover:text-rose-600 line-clamp-2">
-                                {item.product_name}
+                              <Link href={getLocalizedPath(`/product/${item.slug}`)} className="text-sm md:text-base font-bold text-gray-900 hover:text-rose-600 line-clamp-2">
+                                {tProduct({ name: item.product_name, slug: item.slug }).name}
                               </Link>
                               <p className="text-xs text-gray-500">
                                 SKU: <span className="font-mono text-gray-600">{item.sku}</span>
                               </p>
                               <div className="flex items-center gap-2 pt-1">
-                                <span className="text-xs bg-gray-100 text-gray-800 px-2.5 py-1 rounded-md font-semibold border border-gray-200">
-                                  Color: {item.color}
-                                </span>
-                                <span className="text-xs bg-gray-100 text-gray-800 px-2.5 py-1 rounded-md font-semibold border border-gray-200">
-                                  Size: {item.size}
-                                </span>
+                                {item.color && (
+                                  <span className="text-xs bg-gray-100 text-gray-800 px-2.5 py-1 rounded-md font-semibold border border-gray-200">
+                                    Color: {item.color}
+                                  </span>
+                                )}
+                                {item.size && (
+                                  <span className="text-xs bg-gray-100 text-gray-800 px-2.5 py-1 rounded-md font-semibold border border-gray-200">
+                                    Size: {item.size}
+                                  </span>
+                                )}
                               </div>
                             </div>
                           </div>
@@ -267,14 +273,14 @@ export default function CartPage() {
                     <div className="flex-1 flex flex-col justify-between">
                       <div>
                         <div className="flex justify-between items-start">
-                          <h3 className="text-xs font-bold text-gray-900 line-clamp-1">{item.product_name}</h3>
+                          <h3 className="text-xs font-bold text-gray-900 line-clamp-1">{tProduct({ name: item.product_name, slug: item.slug }).name}</h3>
                           <button onClick={() => handleRemoveItem(item.cart_item_id)} className="text-gray-400 hover:text-rose-600 p-1">
                             <Trash2 className="w-4 h-4" />
                           </button>
                         </div>
                         <div className="flex items-center gap-2 mt-1 text-[11px] text-gray-500">
-                          <span>Color: <strong>{item.color}</strong></span>
-                          <span>Size: <strong>{item.size}</strong></span>
+                          {item.color && <span>Color: <strong>{item.color}</strong></span>}
+                          {item.size && <span>Size: <strong>{item.size}</strong></span>}
                         </div>
                       </div>
 
@@ -305,7 +311,7 @@ export default function CartPage() {
               <div className="bg-white rounded-3xl border border-gray-100 p-6 shadow-xs">
                 <div className="flex items-center gap-2 mb-3">
                   <Tag className="w-4 h-4 text-rose-600" />
-                  <h3 className="text-sm font-bold text-gray-900">Apply Promo Coupon</h3>
+                  <h3 className="text-sm font-bold text-gray-900">{t('cart.coupon_code', 'Apply Promo Coupon')}</h3>
                 </div>
 
                 <form onSubmit={handleApplyCoupon} className="flex gap-2">
@@ -313,7 +319,7 @@ export default function CartPage() {
                     type="text"
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                    placeholder="Enter code (e.g. WELCOME10)"
+                    placeholder="Enter code"
                     className="flex-1 px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs uppercase font-mono font-semibold text-gray-900 focus:outline-hidden focus:border-rose-600"
                   />
                   <button
@@ -321,7 +327,7 @@ export default function CartPage() {
                     disabled={applyingCoupon || !couponCode.trim()}
                     className="px-4 py-2.5 bg-gray-900 hover:bg-gray-800 disabled:opacity-50 text-white font-bold text-xs rounded-xl transition-colors shrink-0"
                   >
-                    {applyingCoupon ? 'Applying...' : 'Apply'}
+                    {applyingCoupon ? '...' : t('cart.apply', 'Apply')}
                   </button>
                 </form>
 
@@ -339,7 +345,7 @@ export default function CartPage() {
                       <span className="ml-2 font-medium">(-₹{cart.applied_coupon.discount_amount})</span>
                     </div>
                     <button onClick={handleRemoveCoupon} className="text-emerald-700 hover:text-emerald-900 font-bold underline">
-                      Remove
+                      {t('cart.remove', 'Remove')}
                     </button>
                   </div>
                 )}
@@ -347,33 +353,33 @@ export default function CartPage() {
 
               {/* Order Totals Summary */}
               <div className="bg-white rounded-3xl border border-gray-100 p-6 shadow-xs space-y-4">
-                <h3 className="text-base font-bold text-gray-900 border-b border-gray-100 pb-3">Order Summary</h3>
+                <h3 className="text-base font-bold text-gray-900 border-b border-gray-100 pb-3">{t('cart.order_summary', 'Order Summary')}</h3>
 
                 <div className="space-y-2.5 text-xs text-gray-600">
                   <div className="flex justify-between">
-                    <span>Items Subtotal</span>
+                    <span>{t('cart.subtotal', 'Subtotal')}</span>
                     <span className="font-semibold text-gray-900">₹{cart.subtotal.toLocaleString('en-IN')}</span>
                   </div>
 
                   {cart.offer_discount > 0 && (
                     <div className="flex justify-between text-emerald-600 font-medium">
-                      <span>Automatic Offer Discount</span>
+                      <span>{t('cart.discount', 'Discount Savings')}</span>
                       <span>-₹{cart.offer_discount.toLocaleString('en-IN')}</span>
                     </div>
                   )}
 
                   {cart.coupon_discount > 0 && (
                     <div className="flex justify-between text-emerald-600 font-medium">
-                      <span>Coupon Discount ({cart.applied_coupon?.code})</span>
+                      <span>{t('cart.discount', 'Coupon Discount')} ({cart.applied_coupon?.code})</span>
                       <span>-₹{cart.coupon_discount.toLocaleString('en-IN')}</span>
                     </div>
                   )}
 
                   <div className="flex justify-between">
-                    <span>Shipping Fee</span>
+                    <span>{t('cart.shipping', 'Shipping Fee')}</span>
                     <span>
                       {cart.shipping.is_free_shipping ? (
-                        <strong className="text-emerald-600 font-bold">FREE</strong>
+                        <strong className="text-emerald-600 font-bold">{t('cart.free', 'FREE')}</strong>
                       ) : (
                         `₹${cart.shipping.amount}`
                       )}
@@ -381,7 +387,7 @@ export default function CartPage() {
                   </div>
 
                   <div className="pt-3 border-t border-gray-100 flex justify-between items-baseline">
-                    <span className="text-sm font-bold text-gray-900">Grand Total</span>
+                    <span className="text-sm font-bold text-gray-900">{t('cart.total', 'Total Amount')}</span>
                     <div className="text-right">
                       <span className="text-xl font-extrabold text-rose-600">₹{Number(cart.total || cart.subtotal || 0).toLocaleString('en-IN')}</span>
                       <p className="text-[10px] text-gray-500 font-medium">Inclusive of all taxes</p>
@@ -390,10 +396,10 @@ export default function CartPage() {
                 </div>
 
                 <button
-                  onClick={() => router.push('/checkout')}
+                  onClick={() => router.push(getLocalizedPath('/checkout'))}
                   className="w-full py-3.5 px-4 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm rounded-xl shadow-lg shadow-rose-600/25 transition-all hover:scale-[1.01] flex items-center justify-center gap-2 mt-4"
                 >
-                  <span>Proceed to Checkout</span>
+                  <span>{t('cart.proceed_to_checkout', 'Proceed to Checkout')}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 

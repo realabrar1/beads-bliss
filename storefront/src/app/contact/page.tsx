@@ -48,10 +48,10 @@ export default function ContactPage() {
             </div>
             <div className="pt-2">
               <a
-                href="mailto:support@arilha.com"
+                href="mailto:arilha017@gmail.com"
                 className="inline-flex items-center text-sm font-bold text-[#B38548] hover:underline"
               >
-                support@arilha.com
+                arilha017@gmail.com
               </a>
             </div>
           </div>

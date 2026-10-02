@@ -32,7 +32,10 @@ const defaultFallbackReels: PublicReel[] = [
   },
 ];
 
+import { useLanguage } from '@/context/LanguageContext';
+
 export const WatchAndShopSection: React.FC = () => {
+  const { t, getLocalizedPath } = useLanguage();
   const [reels, setReels] = useState<PublicReel[]>(defaultFallbackReels);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -74,10 +77,10 @@ export const WatchAndShopSection: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 text-center md:text-left">
           <div>
             <span className="text-[10px] font-sans font-bold tracking-[0.2em] text-[#B38548] uppercase block">
-              FASHION IN MOTION
+              {t('home.fashion_in_motion')}
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-medium tracking-tight mt-1 uppercase">
-              WATCH &amp; SHOP
+              {t('home.watch_and_shop')}
             </h2>
             <div className="flex items-center justify-center md:justify-start space-x-2 mt-2">
               <span className="h-px bg-[#C59B58] w-8"></span>
@@ -119,7 +122,7 @@ export const WatchAndShopSection: React.FC = () => {
                 {/* Top Reel Badge */}
                 <div className="absolute top-3 left-3 z-10 flex items-center space-x-1.5 bg-black/50 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/20 text-[10px] font-bold text-amber-300 uppercase tracking-wider">
                   <Play className="w-2.5 h-2.5 fill-amber-300" />
-                  <span>Tap to Play</span>
+                  <span>{t('home.tap_to_play')}</span>
                 </div>
 
                 {/* Expand Fullscreen Icon */}
@@ -134,13 +137,13 @@ export const WatchAndShopSection: React.FC = () => {
                   </h3>
 
                   <Link
-                    href={reel.product_url}
+                    href={getLocalizedPath(reel.product_url)}
                     onClick={(e) => e.stopPropagation()}
                     className="flex items-center justify-between w-full py-2 px-3 bg-white/20 hover:bg-white/35 backdrop-blur-md border border-white/30 hover:border-amber-300/70 text-white rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all duration-300 shadow-lg hover:shadow-amber-500/10 group-hover:bg-white/30"
                   >
                     <span className="flex items-center gap-1.5 truncate">
                       <ShoppingBag className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                      <span className="truncate">{reel.button_text || 'View Product'}</span>
+                      <span className="truncate">{reel.button_text || t('home.view_product')}</span>
                     </span>
                     <ArrowRight className="w-3.5 h-3.5 shrink-0 text-amber-200" />
                   </Link>

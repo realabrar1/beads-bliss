@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { User } from '@/types';
 import { authService } from '@/services/authService';
+import { notificationService, StoreNotificationItem } from '@/services/notificationService';
 
 interface AdminNavbarProps {
   user: User | null;
@@ -78,35 +79,18 @@ export const AdminNavbar: React.FC<AdminNavbarProps> = ({ user, onOpenMobileMenu
     return () => clearInterval(interval);
   }, []);
 
-  const [notifications, setNotifications] = useState<NotificationItem[]>([
-    {
-      id: '1',
-      type: 'order',
-      title: 'New Order Received',
-      description: 'Order #FEM-9402 placed for ₹2,499 by Ananya Sharma.',
-      time: '10m ago',
-      link: '/dashboard/orders',
-      isRead: false,
-    },
-    {
-      id: '2',
-      type: 'stock',
-      title: 'Low Stock Alert',
-      description: 'Embroidered Silk Anarkali (Size L) has only 2 items left in stock.',
-      time: '45m ago',
-      link: '/dashboard/inventory',
-      isRead: false,
-    },
-    {
-      id: '3',
-      type: 'user',
-      title: 'New Customer Registered',
-      description: 'Priya Verma created a new account on ARILHA Store.',
-      time: '2h ago',
-      link: '/dashboard/customers',
-      isRead: false,
-    },
-  ]);
+  const [notifications, setNotifications] = useState<StoreNotificationItem[]>([]);
+
+  const loadNotifications = async () => {
+    const list = await notificationService.getNotifications();
+    setNotifications(list);
+  };
+
+  useEffect(() => {
+    loadNotifications();
+    const notifInterval = setInterval(loadNotifications, 15000);
+    return () => clearInterval(notifInterval);
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -120,12 +104,14 @@ export const AdminNavbar: React.FC<AdminNavbarProps> = ({ user, onOpenMobileMenu
 
   const unreadCount = notifications.filter((n) => !n.isRead).length;
 
-  const markAllAsRead = () => {
+  const markAllAsRead = async () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+    await notificationService.markAllAsRead();
   };
 
-  const markAsRead = (id: string) => {
+  const markAsRead = async (id: string | number) => {
     setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, isRead: true } : n)));
+    await notificationService.markAsRead(id);
   };
 
   const filteredNotifications = notifications.filter((n) => {
@@ -314,7 +300,7 @@ export const AdminNavbar: React.FC<AdminNavbarProps> = ({ user, onOpenMobileMenu
                   filteredNotifications.map((notif) => (
                     <Link
                       key={notif.id}
-                      href={notif.link}
+                      href={notif.link || '/dashboard/orders'}
                       onClick={() => {
                         markAsRead(notif.id);
                         setIsNotifOpen(false);

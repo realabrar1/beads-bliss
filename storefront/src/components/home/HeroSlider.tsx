@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { cmsService, PublicHeroBanner } from '@/services/cmsService';
 
+import { useLanguage } from '@/context/LanguageContext';
+
 interface Slide {
   id: number;
   image: string;
@@ -16,26 +18,25 @@ interface Slide {
   link: string;
 }
 
-const fallbackSlides: Slide[] = [
-  {
-    id: 1,
-    image: '/images/hero1_image.png',
-    mobileImage: '/images/hero1_image.png',
-    buttonText: 'SHOP FESTIVE',
-    link: '/collections/diwali',
-  },
-  {
-    id: 2,
-    image: '/images/hero2_image.png',
-    mobileImage: '/images/hero2_image.png',
-    buttonText: 'SHOP EVERYDAY',
-    link: '/collections/earrings',
-  },
-];
-
 export const HeroSlider: React.FC = () => {
   const router = useRouter();
-  const [slides, setSlides] = useState<Slide[]>(fallbackSlides);
+  const { t, getLocalizedPath } = useLanguage();
+  const [slides, setSlides] = useState<Slide[]>([
+    {
+      id: 1,
+      image: '/images/hero1_image.png',
+      mobileImage: '/images/hero1_image.png',
+      buttonText: t('home.hero_cta'),
+      link: '/collections/diwali',
+    },
+    {
+      id: 2,
+      image: '/images/hero2_image.png',
+      mobileImage: '/images/hero2_image.png',
+      buttonText: t('home.hero_cta'),
+      link: '/collections/earrings',
+    },
+  ]);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [touchStart, setTouchStart] = useState<number | null>(null);
@@ -51,13 +52,13 @@ export const HeroSlider: React.FC = () => {
           tag: b.subtitle || '',
           title: b.title || '',
           description: '',
-          buttonText: b.button_text || 'SHOP NOW',
+          buttonText: b.button_text || t('home.hero_cta'),
           link: b.button_url || '/shop',
         }));
         setSlides(formatted);
       }
     });
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     if (isHovered || slides.length <= 1) return;
@@ -109,7 +110,7 @@ export const HeroSlider: React.FC = () => {
       onTouchEnd={handleTouchEnd}
     >
       {/* 100% Full Width Hero Slider Stage */}
-      <div className="relative w-full h-[320px] sm:h-[450px] lg:h-[340px] cursor-pointer" onClick={() => router.push(slide.link)}>
+      <div className="relative w-full h-[320px] sm:h-[450px] lg:h-[340px] cursor-pointer" onClick={() => router.push(getLocalizedPath(slide.link))}>
         {slides.map((s, idx) => {
           const isActive = idx === currentSlide;
           return (

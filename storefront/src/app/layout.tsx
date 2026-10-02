@@ -65,6 +65,7 @@ export const metadata: Metadata = {
 };
 
 import { AnalyticsTrackerProvider } from '@/components/analytics/AnalyticsTrackerProvider';
+import { LanguageProvider } from '@/context/LanguageContext';
 import { Suspense } from 'react';
 
 export default function RootLayout({
@@ -77,20 +78,28 @@ export default function RootLayout({
       <head>
         <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
         <link rel="apple-touch-icon" sizes="180x180" href="/favicon.svg" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet" />
         <meta name="p:domain_verify" content="eac7e6d6b0859b4055a5c532daddb477" />
+        <link rel="alternate" hrefLang="en" href="https://arilha.com" />
+        <link rel="alternate" hrefLang="kn" href="https://arilha.com/kn" />
+        <link rel="alternate" hrefLang="ml" href="https://arilha.com/ml" />
       </head>
       <body className="flex flex-col min-h-screen bg-[#FDFBF7] text-neutral-900 antialiased selection:bg-[#B38548] selection:text-white font-sans">
         <Suspense fallback={null}>
-          <AnalyticsTrackerProvider>
-            <VisitorTracker />
-            <TabTitleHandler />
-            <JsonLd type="Organization" />
-            <JsonLd type="WebSite" />
-            <Header />
-            <main className="flex-1 pb-16 sm:pb-0">{children}</main>
-            <Footer />
-            <MobileBottomNav />
-          </AnalyticsTrackerProvider>
+          <LanguageProvider>
+            <AnalyticsTrackerProvider>
+              <VisitorTracker />
+              <TabTitleHandler />
+              <JsonLd type="Organization" />
+              <JsonLd type="WebSite" />
+              <Header />
+              <main className="flex-1 pb-16 sm:pb-0">{children}</main>
+              <Footer />
+              <MobileBottomNav />
+            </AnalyticsTrackerProvider>
+          </LanguageProvider>
         </Suspense>
       </body>
     </html>

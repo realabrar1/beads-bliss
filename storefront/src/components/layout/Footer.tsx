@@ -6,14 +6,16 @@ import Image from 'next/image';
 import { ArrowRight, Phone, Mail, Clock, MapPin } from 'lucide-react';
 import { settingService } from '@/services/settingService';
 import { apiClient } from '@/services/apiClient';
+import { useLanguage } from '@/context/LanguageContext';
 
 export const Footer: React.FC = () => {
+  const { t, getLocalizedPath } = useLanguage();
   const [email, setEmail] = useState('');
   const [subscribing, setSubscribing] = useState(false);
   const [subscribeMsg, setSubscribeMsg] = useState<string | null>(null);
   const [logoUrl, setLogoUrl] = useState('');
   const [storePhone, setStorePhone] = useState('+91 98765 43210');
-  const [storeEmail, setStoreEmail] = useState('support@arilha.com');
+  const [storeEmail, setStoreEmail] = useState('arilha017@gmail.com');
   const [storeAddress, setStoreAddress] = useState('India');
   const [socials, setSocials] = useState({
     instagram: 'https://www.instagram.com/arilha.co/',
@@ -77,10 +79,10 @@ export const Footer: React.FC = () => {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <span className="text-[10px] font-sans font-bold tracking-[0.2em] text-[#B38548] uppercase block">
-              STAY IN TOUCH
+              {t('home.newsletter_tag')}
             </span>
             <h3 className="font-serif text-xl sm:text-2xl text-neutral-900 font-medium">
-              Subscribe &amp; get 10% off on your first order!
+              {t('home.newsletter_title')}
             </h3>
           </div>
 
@@ -90,7 +92,7 @@ export const Footer: React.FC = () => {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email"
+              placeholder={t('home.newsletter_placeholder')}
               className="w-full md:w-80 px-4 py-3 bg-white border border-[#E8DEC8] rounded-xl text-xs focus:outline-hidden focus:border-[#B38548]"
             />
             <button
@@ -230,10 +232,6 @@ export const Footer: React.FC = () => {
               <span>{storeEmail}</span>
             </li>
             <li className="flex items-center space-x-2">
-              <Clock className="w-3.5 h-3.5 text-[#B38548] shrink-0" />
-              <span>Mon - Sat: 10AM - 7PM</span>
-            </li>
-            <li className="flex items-center space-x-2">
               <MapPin className="w-3.5 h-3.5 text-[#B38548] shrink-0" />
               <span>{storeAddress}</span>
             </li>
@@ -245,7 +243,7 @@ export const Footer: React.FC = () => {
       {/* Bottom Bar with Payment Icons */}
       <div className="border-t border-[#EFE6D8] py-6 px-4 sm:px-6 bg-[#FAF4EB]">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-neutral-500">
-          <p>© {new Date().getFullYear()} ARILHA by Irsa Khan. All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} ARILHA by Irsa Khan. {t('footer.rights')}</p>
 
           {/* Payment Method Badges */}
           <div className="flex items-center space-x-2">

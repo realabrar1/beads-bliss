@@ -7,10 +7,12 @@ import Image from 'next/image';
 import { authService } from '@/services/authService';
 import GoogleAuthButton from '@/components/auth/GoogleAuthButton';
 import { User, Lock, Mail, Phone, ArrowRight, X, CheckCircle2, ShieldCheck, KeyRound } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 function LoginFormContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { t, getLocalizedPath } = useLanguage();
   const redirectTarget = searchParams?.get('redirect') || '/account';
 
   // Mode: 'OTP' | 'PASSWORD'
@@ -135,7 +137,7 @@ function LoginFormContent() {
   return (
     <div className="max-w-md mx-auto px-4 py-16 space-y-6">
       <div className="text-center space-y-3">
-        <Link href="/" className="inline-block">
+        <Link href={getLocalizedPath('/')} className="inline-block">
           <Image
             src="/logo.png"
             alt="Arilha"
@@ -145,8 +147,8 @@ function LoginFormContent() {
             priority
           />
         </Link>
-        <h1 className="text-2xl font-serif font-bold text-neutral-900">Welcome back</h1>
-        <p className="text-xs text-neutral-500">Sign in with your email address — no password required.</p>
+        <h1 className="text-2xl font-serif font-bold text-neutral-900">{t('account.sign_in', 'Sign In to ARILHA')}</h1>
+        <p className="text-xs text-neutral-500">{t('account.login_sub', 'Access your orders, saved wishlist items, and personal details.')}</p>
       </div>
 
       {error && (
@@ -170,7 +172,7 @@ function LoginFormContent() {
           }`}
         >
           <KeyRound className="w-4 h-4 text-[#B38548]" />
-          <span>Email OTP (Passwordless)</span>
+          <span>Email OTP</span>
         </button>
 
         <button
@@ -186,7 +188,7 @@ function LoginFormContent() {
           }`}
         >
           <Lock className="w-4 h-4 text-[#B38548]" />
-          <span>Password Sign In</span>
+          <span>{t('account.password', 'Password')}</span>
         </button>
       </div>
 

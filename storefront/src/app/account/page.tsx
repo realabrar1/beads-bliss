@@ -28,9 +28,11 @@ import {
   Check
 } from 'lucide-react';
 import { User as UserType } from '@/types';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function AccountPage() {
   const router = useRouter();
+  const { t, getLocalizedPath } = useLanguage();
   const [user, setUser] = useState<UserType | null>(null);
   
   // Profile Editable State

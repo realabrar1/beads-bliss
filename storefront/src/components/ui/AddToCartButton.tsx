@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { ShoppingBag } from 'lucide-react';
 import { cartService } from '@/services/cartService';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface AddToCartButtonProps {
   variantId?: number;
@@ -16,9 +17,11 @@ export const AddToCartButton: React.FC<AddToCartButtonProps> = ({
   variantId,
   productId,
   className = '',
-  buttonText = 'ADD TO CART',
+  buttonText,
   compact = false,
 }) => {
+  const { t } = useLanguage();
+  const displayButtonText = buttonText || t('product.add_to_cart');
   const targetVariantId = variantId || productId || 1;
 
   const [cartQuantity, setCartQuantity] = useState<number>(0);
@@ -197,7 +200,7 @@ export const AddToCartButton: React.FC<AddToCartButtonProps> = ({
       } ${className}`}
     >
       <ShoppingBag className="w-3.5 h-3.5 hidden sm:inline-block" />
-      <span>{buttonText}</span>
+      <span>{displayButtonText}</span>
     </button>
   );
 };

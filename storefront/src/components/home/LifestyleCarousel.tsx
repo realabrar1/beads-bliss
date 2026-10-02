@@ -6,6 +6,8 @@ import { useRouter } from 'next/navigation';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cmsService, PublicLifestyleSlide } from '@/services/cmsService';
 
+import { useLanguage } from '@/context/LanguageContext';
+
 const fallbackSlides: PublicLifestyleSlide[] = [
   {
     id: 1,
@@ -60,6 +62,7 @@ interface LifestyleCarouselProps {
 
 export const LifestyleCarousel: React.FC<LifestyleCarouselProps> = ({ initialSlides }) => {
   const router = useRouter();
+  const { t, getLocalizedPath } = useLanguage();
   const [slides, setSlides] = useState<PublicLifestyleSlide[]>(
     initialSlides && initialSlides.length > 0 ? initialSlides : fallbackSlides
   );
@@ -145,9 +148,6 @@ export const LifestyleCarousel: React.FC<LifestyleCarouselProps> = ({ initialSli
     const dist = dragDistanceRef.current;
     setDragOffset(0);
 
-    // Bi-directional sliding logic:
-    // Drag left (dist < -35) -> Move to NEXT slide
-    // Drag right (dist > 35) -> Move to PREVIOUS slide
     if (dist < -35) {
       handleNext();
     } else if (dist > 35) {
@@ -161,15 +161,13 @@ export const LifestyleCarousel: React.FC<LifestyleCarouselProps> = ({ initialSli
 
   const handleSlideClick = (slide: PublicLifestyleSlide, diff: number) => {
     if (Math.abs(dragDistanceRef.current) > 10) {
-      // Was dragging, do not navigate
       return;
     }
     if (diff === 0) {
       if (slide.link_url) {
-        router.push(slide.link_url);
+        router.push(getLocalizedPath(slide.link_url));
       }
     } else {
-      // Click side slide to make it center
       const targetIdx = slides.findIndex((s) => s.id === slide.id);
       if (targetIdx !== -1) {
         setActiveIndex(targetIdx);
@@ -183,7 +181,7 @@ export const LifestyleCarousel: React.FC<LifestyleCarouselProps> = ({ initialSli
     <section className="w-full py-6 sm:py-10 bg-white overflow-hidden select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-6 sm:mb-8 text-center">
         <h2 className="font-serif text-xl sm:text-2xl text-neutral-900 font-medium tracking-widest uppercase">
-          FOR EVERY YOU
+          {t('home.for_every_you')}
         </h2>
         <div className="w-12 h-0.5 bg-[#B38548] mx-auto mt-2"></div>
       </div>

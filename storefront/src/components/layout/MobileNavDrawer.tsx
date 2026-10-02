@@ -8,6 +8,9 @@ import { Category } from '@/types';
 import { settingService } from '@/services/settingService';
 import { authService } from '@/services/authService';
 
+import { LanguageSelector } from './LanguageSelector';
+import { useLanguage } from '@/context/LanguageContext';
+
 interface MobileNavDrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -19,6 +22,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
   onClose,
   categories,
 }) => {
+  const { t, getLocalizedPath } = useLanguage();
   const [logoUrl, setLogoUrl] = useState('');
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
@@ -41,7 +45,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
           {/* Top Drawer Header */}
           <div className="p-4 border-b border-neutral-100 flex items-center justify-between">
             {logoUrl ? (
-              <Link href="/" onClick={onClose}>
+              <Link href={getLocalizedPath('/')} onClick={onClose}>
                 <img
                   src={logoUrl}
                   alt="ARILHA"
@@ -49,7 +53,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
                 />
               </Link>
             ) : (
-              <Link href="/" onClick={onClose} className="flex items-center shrink-0 py-1">
+              <Link href={getLocalizedPath('/')} onClick={onClose} className="flex items-center shrink-0 py-1">
                 <div className="flex flex-col items-start justify-center group">
                   <div className="flex items-center space-x-1">
                     <span className="font-serif text-xl font-bold tracking-[0.18em] text-neutral-900 relative">
@@ -69,44 +73,49 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
 
           {/* Navigation Links */}
           <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs font-bold uppercase tracking-wider text-neutral-800">
-            <Link href="/" onClick={onClose} className="block py-2.5 border-b border-neutral-100">
+            <Link href={getLocalizedPath('/')} onClick={onClose} className="block py-2.5 border-b border-neutral-100">
               Home
             </Link>
 
-            <Link href="/collections" onClick={onClose} className="flex items-center justify-between py-2.5 border-b border-neutral-100 text-[#B38548]">
-              <span>Explore All Collections</span>
+            <Link href={getLocalizedPath('/collections')} onClick={onClose} className="flex items-center justify-between py-2.5 border-b border-neutral-100 text-[#B38548]">
+              <span>{t('nav.collections')}</span>
               <ChevronRight className="w-4 h-4 text-[#B38548]" />
             </Link>
 
-            <Link href="/collections/diwali" onClick={onClose} className="flex items-center justify-between py-2.5 border-b border-neutral-100">
-              <span>Diwali Festive Edit</span>
+            <Link href={getLocalizedPath('/collections/earrings')} onClick={onClose} className="flex items-center justify-between py-2.5 border-b border-neutral-100">
+              <span>{t('nav.earrings')}</span>
               <ChevronRight className="w-4 h-4 text-neutral-400" />
             </Link>
 
-            <Link href="/collections/earrings" onClick={onClose} className="flex items-center justify-between py-2.5 border-b border-neutral-100">
-              <span>Everyday &amp; Anti-Tarnish Jewellery</span>
+            <Link href={getLocalizedPath('/collections/rings')} onClick={onClose} className="flex items-center justify-between py-2.5 border-b border-neutral-100">
+              <span>{t('nav.rings')}</span>
               <ChevronRight className="w-4 h-4 text-neutral-400" />
             </Link>
 
-            <Link href="/collections/watches" onClick={onClose} className="flex items-center justify-between py-2.5 border-b border-neutral-100 text-[#B38548]">
-              <span>Watches Collection</span>
-              <ChevronRight className="w-4 h-4 text-[#B38548]" />
+            <Link href={getLocalizedPath('/collections/necklaces')} onClick={onClose} className="flex items-center justify-between py-2.5 border-b border-neutral-100">
+              <span>{t('nav.necklaces')}</span>
+              <ChevronRight className="w-4 h-4 text-neutral-400" />
             </Link>
 
-            <Link href="/shop" onClick={onClose} className="block py-2.5 border-b border-neutral-100">
-              Complete Shop Catalog
+            <Link href={getLocalizedPath('/shop')} onClick={onClose} className="block py-2.5 border-b border-neutral-100 text-[#B38548]">
+              {t('nav.shop')}
             </Link>
           </div>
 
-          {/* Drawer Footer Actions */}
-          <div className="p-5 border-t border-neutral-100 bg-neutral-50 space-y-2">
+          {/* Drawer Footer Actions with Language Selector */}
+          <div className="p-5 border-t border-neutral-100 bg-neutral-50 space-y-3">
+            <div className="flex items-center justify-between border-b border-neutral-200/80 pb-3">
+              <span className="text-xs font-bold text-neutral-500 uppercase">Language / ಭಾಷೆ / ഭാഷ</span>
+              <LanguageSelector compact />
+            </div>
+
             <Link
-              href={isLoggedIn ? "/account" : "/login"}
+              href={getLocalizedPath(isLoggedIn ? "/account" : "/login")}
               onClick={onClose}
               className="flex items-center justify-center space-x-2 w-full py-2.5 bg-black text-white rounded-lg text-xs font-bold hover:bg-neutral-800 transition-colors"
             >
               <UserIcon className="w-4 h-4 text-amber-300" />
-              <span>{isLoggedIn ? "My Account & Orders" : "Customer Account Sign In"}</span>
+              <span>{isLoggedIn ? t('account.my_orders') : t('account.sign_in')}</span>
             </Link>
           </div>
         </div>

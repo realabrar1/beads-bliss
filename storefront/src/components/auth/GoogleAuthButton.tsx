@@ -42,6 +42,7 @@ export default function GoogleAuthButton({
           window.google.accounts.id.initialize({
             client_id: googleClientId,
             callback: handleGoogleCredentialResponse,
+            use_fedcm_for_prompt: false,
           });
         }
       };

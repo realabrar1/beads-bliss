@@ -114,7 +114,7 @@ export default function PrivacyPolicyPage() {
               If you have any questions, concerns, or requests regarding this Privacy Policy or your personal data rights, please contact us at:
             </p>
             <div className="p-4 bg-[#FAF6F0] rounded-2xl border border-[#EFE6D8] font-mono text-xs text-neutral-900">
-              Email: support@arilha.com
+              Email: arilha017@gmail.com
             </div>
           </div>
 

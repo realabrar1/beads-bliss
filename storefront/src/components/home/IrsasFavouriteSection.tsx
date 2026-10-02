@@ -60,7 +60,10 @@ const fallbackFavourites = [
   },
 ];
 
+import { useLanguage } from '@/context/LanguageContext';
+
 export const IrsasFavouriteSection: React.FC = () => {
+  const { t, tProduct, getLocalizedPath } = useLanguage();
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -97,7 +100,7 @@ export const IrsasFavouriteSection: React.FC = () => {
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3 flex-1 pr-4">
             <h2 className="font-serif text-xl sm:text-2xl text-neutral-900 font-medium tracking-tight uppercase whitespace-nowrap">
-              IRSA&apos;S FAVOURITE
+              {t('home.irsas_favourite')}
             </h2>
             <div className="flex-1 flex items-center">
               <span className="h-px bg-[#DED6C7] w-full"></span>
@@ -123,16 +126,16 @@ export const IrsasFavouriteSection: React.FC = () => {
               </button>
             </div>
             <Link
-              href="/collections/irsa-favourite"
+              href={getLocalizedPath('/collections/irsa-favourite')}
               className="text-xs font-serif font-bold text-neutral-800 hover:text-[#B38548] flex items-center space-x-1 transition-colors uppercase shrink-0"
             >
-              <span>Explore All</span>
+              <span>{t('home.explore_all')}</span>
               <span>→</span>
             </Link>
           </div>
         </div>
         <p className="text-xs text-neutral-500">
-          HANDPICKED SIGNATURE EDIT — Personal jewellery pieces curated by Irsa Khan
+          {t('home.irsas_favourite_sub')}
         </p>
       </div>
 
@@ -141,7 +144,8 @@ export const IrsasFavouriteSection: React.FC = () => {
         ref={scrollContainerRef}
         className="flex flex-nowrap overflow-x-auto gap-3.5 sm:gap-5 pb-4 no-scrollbar scroll-smooth snap-x snap-mandatory"
       >
-        {products.map((item: any) => {
+        {products.map((rawItem: any) => {
+          const item = tProduct(rawItem);
           const variant = item.variants?.[0];
           const price = item.price ?? (variant ? variant.price : 1499);
           const mrp = item.mrp ?? (variant ? variant.mrp : price * 1.3);
@@ -158,7 +162,7 @@ export const IrsasFavouriteSection: React.FC = () => {
           return (
             <Link
               key={item.id}
-              href={`/product/${productSlug}`}
+              href={getLocalizedPath(`/product/${productSlug}`)}
               className="group bg-[#F4EEE5] hover:bg-[#EFE7DA] border border-[#EBE3D7] rounded-t-[70px] sm:rounded-t-[90px] rounded-b-3xl p-2.5 pt-2.5 pb-3.5 flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-md shrink-0 snap-start w-52 xs:w-60 sm:w-64 lg:w-[calc((100%-3.5rem)/4.5)]"
             >
               {/* Arched Top Full Card Product Image Container */}

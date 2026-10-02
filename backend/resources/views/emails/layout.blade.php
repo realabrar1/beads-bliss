@@ -151,7 +151,7 @@
 
             <div class="footer">
                 <p style="margin-top: 0;">Need help with your order? Contact ARILHA Support.</p>
-                <p>Email: <a href="mailto:support@arilha.com">support@arilha.com</a></p>
+                <p>Email: <a href="mailto:arilha017@gmail.com">arilha017@gmail.com</a></p>
                 <p style="font-size: 11px; color: #999999; margin-bottom: 0;">&copy; {{ date('Y') }} ARILHA by Irsa Khan. All rights reserved.</p>
             </div>
         </div>

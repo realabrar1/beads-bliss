@@ -223,12 +223,20 @@ class PaymentService
                 }
 
                 // 3. Admin Alert: New Order Placed
-                $adminEmail = env('ADMIN_NOTIFICATION_EMAIL', env('MAIL_FROM_ADDRESS', 'admin@arilha.com'));
+                $adminEmail = env('ADMIN_NOTIFICATION_EMAIL', 'arilha017@gmail.com');
                 \App\Jobs\SendEmailNotificationJob::dispatch(
                     'admin_new_order',
                     $adminEmail,
                     'Admin Concierge',
                     ['order' => $orderData]
+                );
+
+                // Create Live Store Notification for Admin Header
+                \App\Models\StoreNotification::createNotification(
+                    'New Order Received',
+                    "Order #{$order->order_number} placed for ₹" . number_format($order->total, 2) . " by {$customerName}.",
+                    'order',
+                    "/dashboard/orders"
                 );
             } catch (\Throwable $ex) {
                 Log::warning("PaymentService: Failed to queue order confirmation emails: " . $ex->getMessage());

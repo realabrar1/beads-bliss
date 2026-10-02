@@ -134,7 +134,7 @@ class CustomerReturnController extends Controller
             );
 
             // 2. Admin Alert Email
-            $adminEmail = env('ADMIN_NOTIFICATION_EMAIL', env('MAIL_FROM_ADDRESS', 'admin@arilha.com'));
+            $adminEmail = env('ADMIN_NOTIFICATION_EMAIL', 'arilha017@gmail.com');
             \App\Jobs\SendEmailNotificationJob::dispatch(
                 'admin_new_return',
                 $adminEmail,
@@ -144,6 +144,14 @@ class CustomerReturnController extends Controller
                     'return_id' => $returnRequest->id,
                     'return_reason' => $returnRequest->reason,
                 ]
+            );
+
+            // Create Live Store Notification for Admin Header
+            \App\Models\StoreNotification::createNotification(
+                'New Return Request',
+                "Return request #{$returnRequest->id} submitted for Order #{$order->order_number}.",
+                'stock',
+                "/dashboard/returns"
             );
         } catch (\Throwable $ex) {
             \Illuminate\Support\Facades\Log::warning("CustomerReturnController: Failed to dispatch return email: " . $ex->getMessage());

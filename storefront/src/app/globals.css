@@ -13,7 +13,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-serif: var(--font-serif), "Playfair Display", Georgia, serif;
-  --font-sans: var(--font-sans), "Plus Jakarta Sans", -apple-system, sans-serif;
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", "Noto Sans Kannada", "Noto Sans Malayalam", -apple-system, sans-serif;
 }
 
 body {

@@ -8,11 +8,16 @@ import { wishlistService } from '@/services/wishlistService';
 import { analytics } from '@/lib/analytics';
 import { AddToCartButton } from '@/components/ui/AddToCartButton';
 
+import { useLanguage } from '@/context/LanguageContext';
+
 interface ProductCardProps {
   product: Product;
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+export const ProductCard: React.FC<ProductCardProps> = ({ product: rawProduct }) => {
+  const { tProduct, tCategory, getLocalizedPath } = useLanguage();
+  const product = tProduct(rawProduct);
+
   const [isWishlisted, setIsWishlisted] = useState(() =>
     wishlistService.isInWishlist(product.id)
   );
@@ -37,7 +42,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   return (
     <div className="group relative bg-white border border-neutral-200/80 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
       {/* Product Image Box */}
-      <Link href={`/product/${product.slug}`} className="block relative aspect-3/4 bg-neutral-100 overflow-hidden">
+      <Link href={getLocalizedPath(`/product/${product.slug}`)} className="block relative aspect-3/4 bg-neutral-100 overflow-hidden">
         {/* Primary & Secondary Hover Image */}
         <div className="w-full h-full flex items-center justify-center bg-neutral-100 text-neutral-400 font-bold text-xs relative overflow-hidden">
           {product.images && product.images.length > 0 ? (
@@ -90,9 +95,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-3">
         <div className="space-y-1">
           <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest block">
-            {product.category?.name || product.brand || 'WOMEN'}
+            {tCategory(product.category?.name || product.brand || 'WOMEN', product.category?.slug)}
           </span>
-          <Link href={`/product/${product.slug}`}>
+          <Link href={getLocalizedPath(`/product/${product.slug}`)}>
             <h3 className="text-xs sm:text-sm font-bold text-neutral-900 line-clamp-1 group-hover:text-neutral-600 transition-colors">
               {product.name}
             </h3>

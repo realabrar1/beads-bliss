@@ -73,6 +73,10 @@ Route::post('/payments/webhook/razorpay', [PaymentWebhookController::class, 'han
 Route::post('/webhooks/razorpay', [PaymentWebhookController::class, 'handleRazorpay']);
 Route::match(['get', 'post'], '/shipment-updates', [ShiprocketWebhookController::class, 'handleWebhook']);
 Route::match(['get', 'post'], '/shiprocket/webhook', [ShiprocketWebhookController::class, 'handleWebhook']);
+Route::get('/admin/notifications', [\App\Http\Controllers\Api\V1\Admin\NotificationAdminController::class, 'index']);
+Route::post('/admin/notifications/mark-all-read', [\App\Http\Controllers\Api\V1\Admin\NotificationAdminController::class, 'markAllAsRead']);
+Route::post('/admin/notifications/{id}/mark-read', [\App\Http\Controllers\Api\V1\Admin\NotificationAdminController::class, 'markAsRead']);
+Route::delete('/admin/notifications', [\App\Http\Controllers\Api\V1\Admin\NotificationAdminController::class, 'clearAll']);
 Route::post('/newsletter/subscribe', [\App\Http\Controllers\Api\V1\NewsletterController::class, 'subscribe']);
 
 // Public Ingestion Analytics APIs (Exempt from auth, non-blocking)
@@ -399,6 +403,12 @@ Route::middleware(['auth:sanctum', 'admin.access'])->prefix('admin')->group(func
     Route::get('/settings/email-notifications', [EmailNotificationAdminController::class, 'index']);
     Route::put('/settings/email-notifications', [EmailNotificationAdminController::class, 'update']);
     Route::post('/settings/email-notifications/test', [EmailNotificationAdminController::class, 'testConnection']);
+
+    // Admin Store Notifications Header APIs
+    Route::get('/notifications', [\App\Http\Controllers\Api\V1\Admin\NotificationAdminController::class, 'index']);
+    Route::post('/notifications/mark-all-read', [\App\Http\Controllers\Api\V1\Admin\NotificationAdminController::class, 'markAllAsRead']);
+    Route::post('/notifications/{id}/mark-read', [\App\Http\Controllers\Api\V1\Admin\NotificationAdminController::class, 'markAsRead']);
+    Route::delete('/notifications', [\App\Http\Controllers\Api\V1\Admin\NotificationAdminController::class, 'clearAll']);
 
     // Admin Back-In-Stock & Abandoned Cart Reports & Reminders
     Route::get('/back-in-stock', [\App\Http\Controllers\Api\V1\BackInStockController::class, 'adminIndex']);

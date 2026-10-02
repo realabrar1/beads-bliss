@@ -31,8 +31,12 @@ const mobileAnnouncements = [
   { icon: ShieldCheck, text: '100% Genuine | Anti-Tarnish Jewellery' },
 ];
 
+import { LanguageSelector } from './LanguageSelector';
+import { useLanguage } from '@/context/LanguageContext';
+
 export const Header: React.FC = () => {
   const router = useRouter();
+  const { t, getLocalizedPath } = useLanguage();
 
   const [categories, setCategories] = useState<Category[]>([]);
   const [user, setUser] = useState<User | null>(null);
@@ -51,12 +55,18 @@ export const Header: React.FC = () => {
   const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([]);
   const [isSearching, setIsSearching] = useState(false);
 
+  const mobileAnnouncements = [
+    { icon: Gift, text: t('nav.free_gift') },
+    { icon: Truck, text: t('nav.fast_shipping') },
+    { icon: ShieldCheck, text: t('nav.genuine_guarantee') },
+  ];
+
   useEffect(() => {
     const timer = setInterval(() => {
       setMobileAnnouncementIndex((prev) => (prev + 1) % mobileAnnouncements.length);
     }, 3000);
     return () => clearInterval(timer);
-  }, []);
+  }, [mobileAnnouncements.length]);
 
   useEffect(() => {
     setIsMounted(true);
@@ -138,14 +148,14 @@ export const Header: React.FC = () => {
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      router.push(`/shop?search=${encodeURIComponent(searchQuery.trim())}`);
+      router.push(getLocalizedPath(`/shop?search=${encodeURIComponent(searchQuery.trim())}`));
       setIsSearchOpen(false);
       setSuggestions([]);
     }
   };
 
   const handleSelectSuggestion = (slug: string) => {
-    router.push(`/product/${slug}`);
+    router.push(getLocalizedPath(`/product/${slug}`));
     setIsSearchOpen(false);
     setSearchQuery('');
     setSuggestions([]);
@@ -172,43 +182,34 @@ export const Header: React.FC = () => {
             {/* Desktop Left: Shipping Info */}
             <div className="hidden md:flex items-center space-x-1.5">
               <Truck className="w-3.5 h-3.5 text-[#5C5449]" />
-              <span>Fast Shipping</span>
+              <span>{t('nav.fast_shipping')}</span>
             </div>
 
             {/* Desktop Center: Free Gift Offer */}
             <div className="hidden md:flex items-center space-x-1.5">
               <Gift className="w-3.5 h-3.5 text-[#5C5449]" />
-              <span>Free Gift on Orders Above ₹889</span>
+              <span>{t('nav.free_gift')}</span>
             </div>
 
-            {/* Right: Guarantee, Social Links & Dismiss Button */}
-            <div className="flex items-center space-x-4">
+            {/* Right: Guarantee, Social Links & Language Selector & Dismiss Button */}
+            <div className="flex items-center space-x-3 sm:space-x-4">
               <div className="hidden sm:flex items-center space-x-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#5C5449]" />
-                <span>100% Genuine | Anti-Tarnish Jewellery</span>
+                <span>{t('nav.genuine_guarantee')}</span>
               </div>
+              <LanguageSelector compact />
               <div className="hidden lg:flex items-center space-x-2 pl-3 border-l border-[#DED6C7] text-[#6B6357]">
-                <span>Follow Us</span>
+                <span>{t('nav.follow_us')}</span>
                 <span>|</span>
                 <a href="https://www.instagram.com/arilha.co/" target="_blank" rel="noreferrer" className="hover:text-black transition-colors" aria-label="Instagram">
                   <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
                     <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                   </svg>
                 </a>
-                <a href={facebookUrl || 'https://www.facebook.com/profile.php?id=61593964537005'} target="_blank" rel="noreferrer" className="hover:text-black transition-colors" aria-label="Facebook">
-                  <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                    <path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.592 0 9 1.592 9 4.417V8z" />
-                  </svg>
-                </a>
-                <a href="https://www.youtube.com/@arilha_co" target="_blank" rel="noreferrer" className="hover:text-black transition-colors" aria-label="Youtube">
-                  <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                  </svg>
-                </a>
               </div>
               <button
                 onClick={() => setIsAnnouncementVisible(false)}
-                className="p-0.5 text-[#6B6357] hover:text-black transition-colors ml-2"
+                className="p-0.5 text-[#6B6357] hover:text-black transition-colors ml-1"
                 title="Close Announcement Bar"
                 aria-label="Close Announcement Bar"
               >
@@ -233,7 +234,7 @@ export const Header: React.FC = () => {
           </button>
 
           {/* ARILHA Brand Logo Graphic or Uploaded Image Logo */}
-          <Link href="/" className="flex items-center shrink-0 py-1">
+          <Link href={getLocalizedPath('/')} className="flex items-center shrink-0 py-1">
             {logoUrl ? (
               <img
                 src={logoUrl}
@@ -259,7 +260,7 @@ export const Header: React.FC = () => {
             <form onSubmit={handleSearchSubmit} className="relative">
               <input
                 type="text"
-                placeholder="Search for jewellery, categories..."
+                placeholder={t('nav.search')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-5 pr-11 py-2.5 bg-[#F5F3ED] border border-transparent rounded-full text-xs text-neutral-800 placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-[#C59B58] transition-all"
@@ -277,11 +278,11 @@ export const Header: React.FC = () => {
             {searchQuery.trim().length > 0 && (
               <div className="absolute left-0 right-0 top-full mt-2 bg-white border border-[#EFEAE1] shadow-2xl rounded-2xl p-3 z-50 max-h-80 overflow-y-auto space-y-1">
                 {isSearching ? (
-                  <p className="text-[11px] text-neutral-400 p-2 text-center font-bold">Searching products...</p>
+                  <p className="text-[11px] text-neutral-400 p-2 text-center font-bold">{t('nav.search_title')}...</p>
                 ) : suggestions.length > 0 ? (
                   <div>
                     <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400 px-2 block mb-1">
-                      Matching Products ({suggestions.length})
+                      {t('nav.matching_products')} ({suggestions.length})
                     </span>
                     {suggestions.map((item) => (
                       <button
@@ -311,12 +312,12 @@ export const Header: React.FC = () => {
                       onClick={handleSearchSubmit}
                       className="w-full py-2 mt-1 text-center text-xs font-bold text-[#B38548] hover:bg-[#FAF7F2] rounded-xl transition-colors"
                     >
-                      View all results for &quot;{searchQuery}&quot; →
+                      {t('nav.view_all_results')} &quot;{searchQuery}&quot; →
                     </button>
                   </div>
                 ) : (
                   <div className="p-3 text-center space-y-1">
-                    <p className="text-xs text-neutral-500 font-medium">No direct matches for &quot;{searchQuery}&quot;</p>
+                    <p className="text-xs text-neutral-500 font-medium">{t('nav.no_matches')} &quot;{searchQuery}&quot;</p>
                   </div>
                 )}
               </div>
@@ -340,9 +341,9 @@ export const Header: React.FC = () => {
               const isLoggedIn = isMounted && (!!user || !!authService.getStoredToken());
               return (
                 <Link
-                  href={isLoggedIn ? '/account' : '/login'}
+                  href={getLocalizedPath(isLoggedIn ? '/account' : '/login')}
                   className="flex flex-col items-center group text-neutral-800 hover:text-[#B38548] transition-colors"
-                  title={isLoggedIn ? `Account (${user?.name || 'Logged In'})` : 'Sign In / Register'}
+                  title={isLoggedIn ? `${t('nav.account')} (${user?.name || 'Logged In'})` : t('account.sign_in')}
                 >
                   <div className="relative p-0.5">
                     <UserIcon className="w-5 h-5 stroke-[1.5]" />
@@ -350,14 +351,14 @@ export const Header: React.FC = () => {
                       <span className="absolute bottom-0 right-0 w-2 h-2 bg-emerald-500 rounded-full border border-white" />
                     )}
                   </div>
-                  <span className="text-[11px] font-medium mt-0.5 text-neutral-800 group-hover:text-[#B38548]">Account</span>
+                  <span className="text-[11px] font-medium mt-0.5 text-neutral-800 group-hover:text-[#B38548]">{t('nav.account')}</span>
                 </Link>
               );
             })()}
 
             {/* Wishlist Link */}
             <Link
-              href="/wishlist"
+              href={getLocalizedPath('/wishlist')}
               className="flex flex-col items-center group text-neutral-800 hover:text-[#B38548] transition-colors"
             >
               <div className="relative p-0.5">
@@ -368,7 +369,7 @@ export const Header: React.FC = () => {
                   </span>
                 )}
               </div>
-              <span className="text-[11px] font-medium mt-0.5 text-neutral-800 group-hover:text-[#B38548]">Wishlist</span>
+              <span className="text-[11px] font-medium mt-0.5 text-neutral-800 group-hover:text-[#B38548]">{t('nav.wishlist')}</span>
             </Link>
 
             {/* Cart Button */}
@@ -382,7 +383,7 @@ export const Header: React.FC = () => {
                   {cartCount}
                 </span>
               </div>
-              <span className="text-[11px] font-medium mt-0.5 text-neutral-800 group-hover:text-[#B38548]">Cart</span>
+              <span className="text-[11px] font-medium mt-0.5 text-neutral-800 group-hover:text-[#B38548]">{t('nav.cart')}</span>
             </button>
 
           </div>
@@ -394,7 +395,7 @@ export const Header: React.FC = () => {
             <form onSubmit={handleSearchSubmit} className="relative">
               <input
                 type="text"
-                placeholder="Search for jewellery, categories..."
+                placeholder={t('nav.search')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-4 pr-10 py-2 bg-[#F5F3ED] rounded-full text-xs text-neutral-800 focus:outline-none"
@@ -422,3 +423,4 @@ export const Header: React.FC = () => {
     </>
   );
 };
+

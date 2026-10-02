@@ -13,7 +13,7 @@ export default function SettingsPage() {
   const [settings, setSettings] = useState<SystemSettings>({
     store_name: 'ARILHA',
     store_logo: '',
-    store_email: 'support@arilha.com',
+    store_email: 'arilha017@gmail.com',
     store_phone: '+91 98765 43210',
     store_address: 'India',
     store_currency: 'INR',

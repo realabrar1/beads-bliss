@@ -7,10 +7,12 @@ import { categoryService } from '@/services/categoryService';
 import { ProductGrid } from '@/components/ui/ProductGrid';
 import { Product, Category } from '@/types';
 import { Search, Filter, Sparkles, ArrowUpDown, X, RefreshCw } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 function ShopPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const { t, tCategory, getLocalizedPath } = useLanguage();
 
   const searchParam = searchParams.get('search') || '';
   const categoryParam = searchParams.get('category') || searchParams.get('category_slug') || '';
@@ -125,7 +127,7 @@ function ShopPageContent() {
             ARILHA COLLECTION 2026
           </span>
           <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-neutral-900 mt-1">
-            {search ? `Search Results for "${search}"` : categorySlug ? `Category: ${categorySlug.replace('-', ' ')}` : 'Complete Catalog'}
+            {search ? `${t('nav.search_title', 'Search Results')}: "${search}"` : categorySlug ? tCategory(categorySlug.replace('-', ' ')) : t('shop.title', 'Shop All Jewellery')}
           </h1>
         </div>
 
@@ -133,7 +135,7 @@ function ShopPageContent() {
         <form onSubmit={handleSearchSubmit} className="relative w-full md:w-80">
           <input
             type="text"
-            placeholder="Search catalog by name, style, or code..."
+            placeholder={t('nav.search', 'Search for jewellery...')}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full pl-9 pr-8 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-black"
@@ -166,7 +168,7 @@ function ShopPageContent() {
                 : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
             }`}
           >
-            All Products
+            {t('shop.all_categories', 'All Products')}
           </button>
           {categories.map((cat) => (
             <button
@@ -178,7 +180,7 @@ function ShopPageContent() {
                   : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
               }`}
             >
-              {cat.name}
+              {tCategory(cat.name)}
             </button>
           ))}
         </div>
@@ -192,11 +194,11 @@ function ShopPageContent() {
               onChange={handleSortChange}
               className="bg-transparent text-xs font-bold text-neutral-800 focus:outline-none cursor-pointer"
             >
-              <option value="newest">Sort: Newest First</option>
-              <option value="price_asc">Price: Low to High</option>
-              <option value="price_desc">Price: High to Low</option>
-              <option value="best_seller">Bestsellers</option>
-              <option value="featured">Featured</option>
+              <option value="newest">{t('shop.sort_newest', 'Newest First')}</option>
+              <option value="price_asc">{t('shop.sort_price_low', 'Price: Low to High')}</option>
+              <option value="price_desc">{t('shop.sort_price_high', 'Price: High to Low')}</option>
+              <option value="best_seller">{t('shop.sort_bestseller', 'Bestsellers')}</option>
+              <option value="featured">{t('shop.sort_featured', 'Featured')}</option>
             </select>
           </div>
 
@@ -206,7 +208,7 @@ function ShopPageContent() {
               className="p-2 text-neutral-500 hover:text-black hover:bg-neutral-100 rounded-xl text-xs font-bold flex items-center gap-1 transition-colors"
             >
               <RefreshCw className="w-3.5 h-3.5" />
-              <span>Reset</span>
+              <span>{t('shop.reset_filters', 'Reset')}</span>
             </button>
           )}
         </div>
@@ -222,7 +224,7 @@ function ShopPageContent() {
       ) : products.length > 0 ? (
         <div className="space-y-4">
           <p className="text-xs font-bold text-neutral-500">
-            Showing {products.length} product{products.length === 1 ? '' : 's'}
+            {t('shop.showing_items', `Showing ${products.length} products`).replace('{count}', String(products.length))}
           </p>
           <ProductGrid products={products} />
         </div>
@@ -234,7 +236,7 @@ function ShopPageContent() {
               <Search className="w-6 h-6" />
             </div>
             <h3 className="text-lg font-black text-neutral-900 uppercase tracking-tight">
-              No Exact Matches Found
+              {t('shop.no_products_found', 'No Exact Matches Found')}
             </h3>
             <p className="text-xs text-neutral-600">
               We couldn&apos;t find any direct items matching &quot;{search || categorySlug}&quot;. Try checking for spelling errors or clearing your active filters.
@@ -243,7 +245,7 @@ function ShopPageContent() {
               onClick={clearFilters}
               className="px-5 py-2.5 bg-black text-white rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-neutral-800 transition-colors inline-block"
             >
-              View Full Catalog
+              {t('shop.clear_all', 'View Full Catalog')}
             </button>
           </div>
 
@@ -253,10 +255,10 @@ function ShopPageContent() {
               <div className="flex items-center justify-between">
                 <div>
                   <span className="text-[10px] font-black uppercase tracking-widest text-rose-600 block">
-                    RECOMMENDED FOR YOU
+                    {t('home.irsas_favourite', 'RECOMMENDED FOR YOU')}
                   </span>
                   <h2 className="text-xl font-black uppercase tracking-tight text-neutral-900">
-                    You Might Also Like
+                    {t('product.related_products', 'You Might Also Like')}
                   </h2>
                 </div>
               </div>

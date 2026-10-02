@@ -25,9 +25,11 @@ import { cartService, CartPayload } from '@/services/cartService';
 import { addressService, CustomerAddress } from '@/services/addressService';
 import { shippingService, ShippingMethod } from '@/services/shippingService';
 import { checkoutService } from '@/services/checkoutService';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function CheckoutPage() {
   const router = useRouter();
+  const { t } = useLanguage();
 
   const [cart, setCart] = useState<CartPayload | null>(null);
   const [loadingCart, setLoadingCart] = useState(true);
@@ -353,7 +355,7 @@ export default function CheckoutPage() {
         {/* Header Title & Stepper */}
         <div className="text-center space-y-6">
           <h1 className="font-serif text-3xl sm:text-4xl text-neutral-900 font-medium tracking-tight">
-            Checkout
+            {t('checkout.title', 'Secure Checkout')}
           </h1>
 
           <div className="flex items-center justify-center space-x-4 sm:space-x-12 max-w-2xl mx-auto">
@@ -361,21 +363,21 @@ export default function CheckoutPage() {
               <div className="w-9 h-9 rounded-full bg-[#B38548] text-white font-bold text-xs flex items-center justify-center shadow-xs">
                 1
               </div>
-              <span className="text-[11px] font-bold text-neutral-900">Shipping Details</span>
+              <span className="text-[11px] font-bold text-neutral-900">{t('checkout.shipping_address', 'Shipping Details')}</span>
             </div>
             <div className="h-0.5 bg-[#EFE6D8] w-12 sm:w-20 -mt-5"></div>
             <div className="flex flex-col items-center space-y-1">
               <div className="w-9 h-9 rounded-full bg-white border-2 border-[#B38548] text-[#B38548] font-bold text-xs flex items-center justify-center">
                 2
               </div>
-              <span className="text-[11px] font-semibold text-neutral-600">Payment & Free Gift</span>
+              <span className="text-[11px] font-semibold text-neutral-600">{t('checkout.payment_method', 'Payment & Free Gift')}</span>
             </div>
             <div className="h-0.5 bg-[#EFE6D8] w-12 sm:w-20 -mt-5"></div>
             <div className="flex flex-col items-center space-y-1">
               <div className="w-9 h-9 rounded-full bg-white border-2 border-[#EFE6D8] text-neutral-400 font-bold text-xs flex items-center justify-center">
                 3
               </div>
-              <span className="text-[11px] font-semibold text-neutral-400">Order Placed</span>
+              <span className="text-[11px] font-semibold text-neutral-400">{t('checkout.place_order', 'Order Placed')}</span>
             </div>
           </div>
         </div>
@@ -396,7 +398,7 @@ export default function CheckoutPage() {
             <div className="bg-white rounded-3xl p-6 border border-[#EFE6D8] shadow-2xs space-y-4">
               <div className="flex items-center justify-between border-b border-[#F5EDE0] pb-3">
                 <h2 className="font-bold text-xs uppercase tracking-wider text-neutral-900">
-                  1. CUSTOMER & SHIPPING DETAILS
+                  1. {t('checkout.shipping_address', 'CUSTOMER & SHIPPING DETAILS')}
                 </h2>
                 <span className="text-[10px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">
                   Guest Checkout Enabled
@@ -407,7 +409,7 @@ export default function CheckoutPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-[11px] font-semibold text-neutral-700 mb-1">
-                      Full Name <span className="text-rose-600 font-bold">*</span>
+                      {t('checkout.full_name', 'Full Name')} <span className="text-rose-600 font-bold">*</span>
                     </label>
                     <input
                       type="text"
@@ -420,7 +422,7 @@ export default function CheckoutPage() {
                   </div>
                   <div>
                     <label className="block text-[11px] font-semibold text-neutral-700 mb-1">
-                      Email Address <span className="text-rose-600 font-bold">*</span>
+                      {t('checkout.email', 'Email Address')} <span className="text-rose-600 font-bold">*</span>
                     </label>
                     <input
                       type="email"
@@ -436,7 +438,7 @@ export default function CheckoutPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-[11px] font-semibold text-neutral-700 mb-1">
-                      Phone Number <span className="text-rose-600 font-bold">*</span>
+                      {t('checkout.phone', 'Phone Number')} <span className="text-rose-600 font-bold">*</span>
                     </label>
                     <input
                       type="text"
@@ -449,7 +451,7 @@ export default function CheckoutPage() {
                   </div>
                   <div>
                     <label className="block text-[11px] font-semibold text-neutral-700 mb-1">
-                      Pincode <span className="text-rose-600 font-bold">*</span>
+                      {t('checkout.pincode', 'Pincode')} <span className="text-rose-600 font-bold">*</span>
                     </label>
                     <input
                       type="text"
@@ -465,7 +467,7 @@ export default function CheckoutPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-[11px] font-semibold text-neutral-700 mb-1">
-                      City <span className="text-rose-600 font-bold">*</span>
+                      {t('checkout.city', 'City')} <span className="text-rose-600 font-bold">*</span>
                     </label>
                     <input
                       type="text"
@@ -478,7 +480,7 @@ export default function CheckoutPage() {
                   </div>
                   <div>
                     <label className="block text-[11px] font-semibold text-neutral-700 mb-1">
-                      State <span className="text-rose-600 font-bold">*</span>
+                      {t('checkout.state', 'State')} <span className="text-rose-600 font-bold">*</span>
                     </label>
                     <select
                       value={newAddrState}
@@ -500,7 +502,7 @@ export default function CheckoutPage() {
 
                 <div>
                   <label className="block text-[11px] font-semibold text-neutral-700 mb-1">
-                    House No., Building Name, Street <span className="text-rose-600 font-bold">*</span>
+                    {t('checkout.address_line', 'House No., Building Name, Street')} <span className="text-rose-600 font-bold">*</span>
                   </label>
                   <input
                     type="text"
@@ -514,7 +516,7 @@ export default function CheckoutPage() {
 
                 <div>
                   <label className="block text-[11px] font-semibold text-neutral-700 mb-1">
-                    Landmark <span className="text-neutral-400 font-normal">(Optional)</span>
+                    {t('checkout.landmark', 'Landmark')} <span className="text-neutral-400 font-normal">(Optional)</span>
                   </label>
                   <input
                     type="text"
@@ -530,7 +532,7 @@ export default function CheckoutPage() {
             {/* 2. PAYMENT METHOD SELECTION */}
             <div className="bg-white rounded-3xl p-6 border border-[#EFE6D8] shadow-2xs space-y-4">
               <h2 className="font-bold text-xs uppercase tracking-wider text-neutral-900">
-                2. PAYMENT METHOD
+                2. {t('checkout.payment_method', 'PAYMENT METHOD')}
               </h2>
 
               <div className="space-y-3 text-xs">
@@ -569,7 +571,7 @@ export default function CheckoutPage() {
                         className="text-[#B38548]"
                       />
                       <div>
-                        <span className="font-bold text-neutral-900 block">Credit / Debit Card</span>
+                        <span className="font-bold text-neutral-900 block">{t('checkout.online_payment', 'Credit / Debit Card')}</span>
                         <span className="text-[11px] text-neutral-500">Visa, Mastercard, RuPay</span>
                       </div>
                     </div>
@@ -591,7 +593,7 @@ export default function CheckoutPage() {
                         className="text-[#B38548]"
                       />
                       <div>
-                        <span className="font-bold text-neutral-900 block">Cash on Delivery (COD)</span>
+                        <span className="font-bold text-neutral-900 block">{t('checkout.cod', 'Cash on Delivery (COD)')}</span>
                         <span className="text-[11px] text-neutral-500">Pay when delivered to your address</span>
                       </div>
                     </div>
@@ -717,10 +719,10 @@ export default function CheckoutPage() {
                 <Lock className="w-4 h-4" />
                 <span>
                   {placingOrder
-                    ? 'PROCESSING ORDER...'
+                    ? t('checkout.processing', 'PROCESSING ORDER...')
                     : paymentOption === 'COD'
-                    ? `CONFIRM & PLACE ORDER (COD) ₹${(cart?.total || 0).toLocaleString('en-IN')}`
-                    : `PROCEED TO SECURE PAYMENT ₹${(cart?.total || 0).toLocaleString('en-IN')}`}
+                    ? `${t('checkout.place_order', 'CONFIRM & PLACE ORDER')} (COD) ₹${(cart?.total || 0).toLocaleString('en-IN')}`
+                    : `${t('checkout.place_order', 'PROCEED TO SECURE PAYMENT')} ₹${(cart?.total || 0).toLocaleString('en-IN')}`}
                 </span>
               </button>
               <p className="text-[10px] text-center text-neutral-500 mt-2">
@@ -734,7 +736,7 @@ export default function CheckoutPage() {
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-white rounded-3xl p-6 border border-[#EFE6D8] shadow-2xs space-y-4 sticky top-6">
               <h2 className="font-bold text-xs uppercase tracking-wider text-neutral-900 border-b border-[#F5EDE0] pb-3">
-                ORDER SUMMARY ({cart?.item_count || 0} ITEMS)
+                {t('cart.order_summary', 'ORDER SUMMARY')} ({cart?.item_count || 0} ITEMS)
               </h2>
 
               {/* Product Cards List */}
@@ -791,7 +793,7 @@ export default function CheckoutPage() {
               {/* Price Breakdown */}
               <div className="space-y-2 text-xs text-neutral-600 pt-3 border-t border-[#F5EDE0]">
                 <div className="flex justify-between">
-                  <span>Subtotal ({cart?.item_count || 0} items)</span>
+                  <span>{t('cart.subtotal', 'Subtotal')} ({cart?.item_count || 0} items)</span>
                   <span className="font-medium text-neutral-900">
                     ₹{Number(cart?.subtotal || 0).toLocaleString('en-IN')}
                   </span>
@@ -799,27 +801,27 @@ export default function CheckoutPage() {
 
                 {cart?.discount ? (
                   <div className="flex justify-between text-rose-600">
-                    <span>Discount Savings</span>
+                    <span>{t('cart.discount', 'Discount Savings')}</span>
                     <span className="font-semibold">- ₹{cart.discount.toLocaleString('en-IN')}</span>
                   </div>
                 ) : null}
 
                 {cart?.coupon_discount ? (
                   <div className="flex justify-between text-rose-600">
-                    <span>Coupon Discount</span>
+                    <span>{t('cart.discount', 'Coupon Discount')}</span>
                     <span className="font-semibold">- ₹{cart.coupon_discount.toLocaleString('en-IN')}</span>
                   </div>
                 ) : null}
 
                 <div className="flex justify-between">
-                  <span>Shipping</span>
+                  <span>{t('cart.shipping', 'Shipping')}</span>
                   <span className="font-bold text-emerald-600">
-                    {cart?.shipping?.is_free_shipping || cart?.shipping?.amount === 0 ? 'FREE' : `₹${cart?.shipping?.amount || 0}`}
+                    {cart?.shipping?.is_free_shipping || cart?.shipping?.amount === 0 ? t('cart.free', 'FREE') : `₹${cart?.shipping?.amount || 0}`}
                   </span>
                 </div>
 
                 <div className="flex justify-between font-bold text-base text-neutral-900 pt-3 border-t border-[#F5EDE0]">
-                  <span>Total Amount</span>
+                  <span>{t('cart.total', 'Total Amount')}</span>
                   <span className="text-[#B38548]">
                     ₹{Number(cart?.total || cart?.subtotal || 0).toLocaleString('en-IN')}
                   </span>

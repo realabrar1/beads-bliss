@@ -74,7 +74,7 @@ const termsSections = [
   {
     num: "13",
     title: "Contact Information",
-    content: "For any questions or clarification regarding these Terms & Conditions, please contact ARILHA through our Contact Us page or email us at support@arilha.com.",
+    content: "For any questions or clarification regarding these Terms & Conditions, please contact ARILHA through our Contact Us page or email us at arilha017@gmail.com.",
   },
 ];
 
@@ -120,7 +120,7 @@ export default function TermsPage() {
         {/* Contact Footer Note */}
         <div className="bg-[#FAF4EB] p-6 rounded-3xl border border-[#EFE6D8] text-center space-y-2 text-xs text-neutral-600">
           <p>
-            Questions about our Terms & Conditions? Contact us at <a href="mailto:support@arilha.com" className="font-bold text-[#B38548] underline">support@arilha.com</a>.
+            Questions about our Terms & Conditions? Contact us at <a href="mailto:arilha017@gmail.com" className="font-bold text-[#B38548] underline">arilha017@gmail.com</a>.
           </p>
         </div>
 

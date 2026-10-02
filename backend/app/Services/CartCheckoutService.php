@@ -343,15 +343,23 @@ class CartCheckoutService
                     );
                 }
 
-                $adminEmail = env('ADMIN_NOTIFICATION_EMAIL', env('MAIL_FROM_ADDRESS', 'support@arilha.com'));
+                $adminEmail = env('ADMIN_NOTIFICATION_EMAIL', 'arilha017@gmail.com');
                 \App\Jobs\SendEmailNotificationJob::dispatch(
                     'admin_new_order',
                     $adminEmail,
                     'Admin Concierge',
                     ['order' => $orderData]
                 );
+
+                // Create Live Store Notification for Admin Header
+                \App\Models\StoreNotification::createNotification(
+                    'New Order Received',
+                    "Order #{$order->order_number} placed for ₹" . number_format($order->total, 2) . " by {$custName}.",
+                    'order',
+                    "/dashboard/orders"
+                );
             } catch (\Throwable $ex) {
-                \Illuminate\Support\Facades\Log::warning('CartCheckoutService: Email dispatch failed: ' . $ex->getMessage());
+                \Illuminate\Support\Facades\Log::warning('CartCheckoutService: Email/Notification dispatch failed: ' . $ex->getMessage());
             }
 
             return $order->load(['items', 'latestPayment', 'statusHistory']);

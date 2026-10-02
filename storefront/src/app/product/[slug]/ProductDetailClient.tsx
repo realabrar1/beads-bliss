@@ -23,6 +23,7 @@ import { wishlistService } from '@/services/wishlistService';
 import { Product, ProductVariant } from '@/types';
 import { ProductGrid } from '@/components/ui/ProductGrid';
 import { ProductReviewsSection } from '@/components/product/ProductReviewsSection';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface ProductDetailClientProps {
   initialProduct?: Product | null;
@@ -31,6 +32,7 @@ interface ProductDetailClientProps {
 export default function ProductDetailClient({ initialProduct }: ProductDetailClientProps) {
   const params = useParams();
   const router = useRouter();
+  const { t, tProduct, tCategory, getLocalizedPath } = useLanguage();
   const slug = (params.slug as string) || initialProduct?.slug || '';
 
   const [product, setProduct] = useState<Product | null>(initialProduct || null);
@@ -421,25 +423,30 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
     }
   };
 
+  const locProduct = product ? tProduct(product) : null;
+  const productName = locProduct?.name || product?.name || '';
+  const productDescription = locProduct?.description || locProduct?.short_description || product?.description || product?.short_description || '';
+  const categoryName = product?.category ? tCategory(product.category.name) : '';
+
   return (
     <div className="min-h-screen bg-[#FDFBF7] py-4 px-3 sm:px-6 lg:px-8 space-y-8 pb-24 sm:pb-12">
       <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8">
         
         {/* Breadcrumb Navigation */}
         <nav className="text-[11px] text-neutral-500 flex items-center space-x-2 overflow-x-auto whitespace-nowrap scrollbar-none py-1">
-          <Link href="/" className="hover:text-[#B38548]">Home</Link>
+          <Link href={getLocalizedPath('/')} className="hover:text-[#B38548]">{t('nav.home', 'Home')}</Link>
           <span>/</span>
-          <Link href="/women" className="hover:text-[#B38548]">Women</Link>
-          {product.category?.name && (
+          <Link href={getLocalizedPath('/shop')} className="hover:text-[#B38548]">{t('nav.shop', 'Shop')}</Link>
+          {product?.category?.name && (
             <>
               <span>/</span>
-              <Link href={`/women/${product.category.slug}`} className="hover:text-[#B38548]">
-                {product.category.name}
+              <Link href={getLocalizedPath(`/women/${product.category.slug}`)} className="hover:text-[#B38548]">
+                {categoryName}
               </Link>
             </>
           )}
           <span>/</span>
-          <span className="font-semibold text-neutral-900">{product.name}</span>
+          <span className="font-semibold text-neutral-900">{productName}</span>
         </nav>
 
         {/* Product Viewer Grid */}
@@ -454,7 +461,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
             >
               <Image
                 src={hoveredColorImage || selectedImage || displayImages[0]}
-                alt={`${product.name} - ${selectedColor || 'Main View'}`}
+                alt={`${productName} - ${selectedColor || 'Main View'}`}
                 fill
                 priority
                 className={`object-cover transition-transform duration-150 ease-out origin-center pointer-events-none ${
@@ -520,7 +527,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
           <div className="lg:col-span-6 max-w-xl space-y-5 sm:space-y-6">
             <div>
               <h1 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-medium tracking-tight">
-                {product.name}
+                {productName}
               </h1>
 
               {product.rating !== undefined && Number(product.rating) > 0 && (
@@ -731,7 +738,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
                   }`}
                 >
                   <ShoppingBag className="w-4 h-4" />
-                  <span>{isOutOfStock ? 'OUT OF STOCK' : 'ADD TO BAG'}</span>
+                  <span>{isOutOfStock ? t('product.out_of_stock', 'OUT OF STOCK') : t('product.add_to_cart', 'ADD TO BAG')}</span>
                 </button>
 
                 <button
@@ -743,7 +750,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
                       : 'bg-white border border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white'
                   }`}
                 >
-                  BUY NOW
+                  {t('product.buy_now', 'BUY NOW')}
                 </button>
               </div>
 
@@ -758,14 +765,14 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
                   }`}
                 >
                   <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-rose-600 text-rose-600' : ''}`} />
-                  <span>{isWishlisted ? 'Saved in Wishlist' : 'Add to Wishlist'}</span>
+                  <span>{isWishlisted ? t('product.saved_wishlist', 'Saved in Wishlist') : t('nav.wishlist', 'Add to Wishlist')}</span>
                 </button>
                 <button
                   onClick={handleShare}
                   className="flex items-center space-x-1 hover:text-neutral-900 transition-colors"
                 >
                   <Share2 className="w-4 h-4 text-neutral-700" />
-                  <span>Share</span>
+                  <span>{t('product.share', 'Share')}</span>
                 </button>
               </div>
             </div>
@@ -773,7 +780,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
             {addedToast && (
               <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold p-3 rounded-xl flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                <span>Added to your bag successfully! Header bag count updated.</span>
+                <span>{t('product.added_to_cart', 'Added to your bag successfully!')}</span>
               </div>
             )}
 
@@ -787,39 +794,39 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
         </div>
 
         <div className="border-t border-[#EFE6D8] pt-10 space-y-8">
-          <div className="flex border-b border-[#EFE6D8] space-x-8 text-xs font-bold uppercase tracking-wider text-neutral-500">
+          <div className="flex border-b border-[#EFE6D8] space-x-8 text-xs font-bold uppercase tracking-wider text-neutral-500 overflow-x-auto scrollbar-none">
             <button
               onClick={() => setActiveTab('description')}
-              className={`pb-3 border-b-2 transition-all ${activeTab === 'description' ? 'border-[#B38548] text-[#B38548]' : 'border-transparent hover:text-neutral-800'}`}
+              className={`pb-3 border-b-2 transition-all whitespace-nowrap ${activeTab === 'description' ? 'border-[#B38548] text-[#B38548]' : 'border-transparent hover:text-neutral-800'}`}
             >
-              DESCRIPTION
+              {t('product.description', 'DESCRIPTION')}
             </button>
             <button
               onClick={() => setActiveTab('details')}
-              className={`pb-3 border-b-2 transition-all ${activeTab === 'details' ? 'border-[#B38548] text-[#B38548]' : 'border-transparent hover:text-neutral-800'}`}
+              className={`pb-3 border-b-2 transition-all whitespace-nowrap ${activeTab === 'details' ? 'border-[#B38548] text-[#B38548]' : 'border-transparent hover:text-neutral-800'}`}
             >
-              DETAILS
+              {t('product.specifications', 'DETAILS')}
             </button>
             <button
               onClick={() => setActiveTab('size_fit')}
-              className={`pb-3 border-b-2 transition-all ${activeTab === 'size_fit' ? 'border-[#B38548] text-[#B38548]' : 'border-transparent hover:text-neutral-800'}`}
+              className={`pb-3 border-b-2 transition-all whitespace-nowrap ${activeTab === 'size_fit' ? 'border-[#B38548] text-[#B38548]' : 'border-transparent hover:text-neutral-800'}`}
             >
-              SIZE & FIT
+              {t('product.size_guide', 'SIZE & FIT')}
             </button>
             <button
               onClick={() => setActiveTab('shipping')}
-              className={`pb-3 border-b-2 transition-all ${activeTab === 'shipping' ? 'border-[#B38548] text-[#B38548]' : 'border-transparent hover:text-neutral-800'}`}
+              className={`pb-3 border-b-2 transition-all whitespace-nowrap ${activeTab === 'shipping' ? 'border-[#B38548] text-[#B38548]' : 'border-transparent hover:text-neutral-800'}`}
             >
-              SHIPPING & RETURNS
+              {t('product.free_shipping', 'SHIPPING & RETURNS')}
             </button>
             <button
               onClick={() => {
                 setActiveTab('reviews');
                 document.getElementById('reviews-section')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className={`pb-3 border-b-2 transition-all ${activeTab === 'reviews' ? 'border-[#B38548] text-[#B38548]' : 'border-transparent hover:text-neutral-800'}`}
+              className={`pb-3 border-b-2 transition-all whitespace-nowrap ${activeTab === 'reviews' ? 'border-[#B38548] text-[#B38548]' : 'border-transparent hover:text-neutral-800'}`}
             >
-              REVIEWS & RATINGS ({product.review_count || 0})
+              {t('product.reviews_title', 'REVIEWS')} ({product.review_count || 0})
             </button>
           </div>
 
@@ -828,13 +835,13 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
               {activeTab === 'description' && (
                 <div className="space-y-4">
                   <p>
-                    {product.description || product.short_description || `Elevate your wardrobe with our signature ${product.name}. Crafted from premium breathable fabrics for superior comfort, exquisite drape, and timeless elegance.`}
+                    {productDescription || `Elevate your wardrobe with our signature ${productName}. Handcrafted anti-tarnish premium jewellery for timeless elegance.`}
                   </p>
                   <ul className="space-y-2 list-disc list-inside font-medium text-neutral-800">
-                    <li>Authentic ARILHA Craftsmanship & Design</li>
-                    <li>Premium Anti-Tarnish & Waterproof Quality</li>
-                    <li>Designed for Celebrations, Festive & Everyday Wear</li>
-                    <li>Durable Plating & Intricate Handcrafted Finish</li>
+                    <li>{t('product.bullet_craftsmanship', 'Authentic ARILHA Craftsmanship & Design')}</li>
+                    <li>{t('product.bullet_anti_tarnish', 'Premium Anti-Tarnish & Waterproof Quality')}</li>
+                    <li>{t('product.bullet_occasions', 'Designed for Celebrations, Festive & Everyday Wear')}</li>
+                    <li>{t('product.bullet_durable', 'Durable Plating & Intricate Handcrafted Finish')}</li>
                   </ul>
                 </div>
               )}
@@ -845,14 +852,14 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
                     <span className="font-bold text-neutral-400 uppercase text-[10px]">Product Code / SKU</span>
                     <span className="font-bold text-neutral-900">{product.sku || `ARL-${product.id}`}</span>
 
-                    <span className="font-bold text-neutral-400 uppercase text-[10px]">Brand / Collection</span>
-                    <span className="font-bold text-neutral-900">{product.brand || 'ARILHA'}</span>
+                    <span className="font-bold text-neutral-400 uppercase text-[10px]">Brand</span>
+                    <span className="font-bold text-neutral-900">ARILHA</span>
 
                     <span className="font-bold text-neutral-400 uppercase text-[10px]">Category</span>
-                    <span className="font-bold text-neutral-900">{product.category?.name || 'Women Apparel'}</span>
+                    <span className="font-bold text-neutral-900">{categoryName || 'Jewellery'}</span>
 
-                    <span className="font-bold text-neutral-400 uppercase text-[10px]">Material & Care</span>
-                    <span className="font-bold text-neutral-900">Dry Clean Only</span>
+                    <span className="font-bold text-neutral-400 uppercase text-[10px]">{t('product.care', 'Care')}</span>
+                    <span className="font-bold text-neutral-900">{t('product.care_detail', 'Anti-Tarnish | Wipe with soft cloth')}</span>
 
                     <span className="font-bold text-neutral-400 uppercase text-[10px]">Country of Origin</span>
                     <span className="font-bold text-neutral-900">India</span>
@@ -863,15 +870,13 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
               {activeTab === 'size_fit' && (
                 <div className="space-y-3">
                   <p className="font-semibold text-neutral-800">
-                    Fit Type: <span className="font-bold text-neutral-900">Regular Fit (True to Size)</span>
+                    Fit Type: <span className="font-bold text-neutral-900">Regular Fit</span>
                   </p>
                   <div className="p-3 bg-white border border-[#EFE6D8] rounded-2xl space-y-2">
-                    <span className="font-bold text-neutral-900 text-[11px] block">Size Chart Guide (Inches)</span>
+                    <span className="font-bold text-neutral-900 text-[11px] block">{t('product.size_guide', 'Size Guide')}</span>
                     <div className="grid grid-cols-4 gap-2 text-center text-[10px] font-bold">
-                      <div className="bg-neutral-100 p-1.5 rounded">S: Bust 34&quot;</div>
-                      <div className="bg-neutral-100 p-1.5 rounded">M: Bust 36&quot;</div>
-                      <div className="bg-neutral-100 p-1.5 rounded">L: Bust 38&quot;</div>
-                      <div className="bg-neutral-100 p-1.5 rounded">XL: Bust 40&quot;</div>
+                      <div className="bg-neutral-100 p-1.5 rounded">Standard Size</div>
+                      <div className="bg-neutral-100 p-1.5 rounded">Adjustable Chain</div>
                     </div>
                   </div>
                 </div>
@@ -882,9 +887,9 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
                   <div className="p-3.5 bg-[#FAF4EB] border border-[#EFE6D8] rounded-2xl space-y-2">
                     <div className="flex items-center space-x-2 text-neutral-900 font-bold">
                       <Truck className="w-4 h-4 text-[#B38548]" />
-                      <span>Dispatch & Delivery Timeline</span>
+                      <span>{t('product.free_shipping', 'Dispatch & Delivery')}</span>
                     </div>
-                    <p className="text-neutral-600">Dispatched within 24-48 hours. Delivered in 3-5 business days across India.</p>
+                    <p className="text-neutral-600">{t('product.cod_available', 'Dispatched within 24-48 hours across India.')}</p>
                   </div>
                 </div>
               )}
@@ -893,12 +898,12 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
         </div>
 
         {/* Dedicated Product Reviews & Ratings Section */}
-        <ProductReviewsSection productId={product.id} productName={product.name} />
+        <ProductReviewsSection productId={product.id} productName={productName} />
 
         {relatedProducts.length > 0 && (
           <div className="border-t border-[#EFE6D8] pt-10 space-y-6">
             <h2 className="font-serif text-xl sm:text-2xl font-bold text-neutral-900">
-              You May Also Like
+              {t('product.related_products', 'You May Also Like')}
             </h2>
             <ProductGrid products={relatedProducts} />
           </div>
