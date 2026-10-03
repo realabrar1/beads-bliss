@@ -404,40 +404,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. FEATURED COLLECTIONS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-        <div className="text-center">
-          <h2 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-medium tracking-tight">
-            FEATURED COLLECTIONS
-          </h2>
-        </div>
-
-        <div className="flex md:grid md:grid-cols-4 gap-4 sm:gap-6 overflow-x-auto pb-4 no-scrollbar scroll-smooth snap-x snap-mandatory px-4 -mx-4 sm:px-0 sm:mx-0">
-          {featuredCollections.map((col, idx) => (
-            <Link key={idx} href={col.link} className="relative h-72 sm:h-80 rounded-2xl overflow-hidden group shadow-xs shrink-0 snap-center w-72 sm:w-auto bg-neutral-900 block cursor-pointer">
-              <Image
-                src={col.image}
-                alt={col.title}
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-6 flex flex-col justify-end text-white">
-                <h3 className="font-sans font-bold text-sm tracking-wider uppercase mb-1">
-                  {col.title}
-                </h3>
-                <p className="text-[11px] text-neutral-200 line-clamp-2 mb-4 font-normal">
-                  {col.subtitle}
-                </p>
-                <div>
-                  <span className="inline-block px-4 py-2 bg-white text-neutral-900 font-bold text-[10px] uppercase tracking-wider rounded-lg group-hover:bg-[#B38548] group-hover:text-white transition-colors">
-                    EXPLORE
-                  </span>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      {/* 4. FOR EVERY YOU (LIFESTYLE / CATEGORY OVERLAPPING 3D CAROUSEL) */}
+      <LifestyleCarousel />
 
       {/* 5. TRADITIONAL & KUNDAN JEWELLERY COLLECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8 pt-4">
@@ -614,8 +582,40 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* LIFESTYLE / CATEGORY OVERLAPPING 3D CAROUSEL */}
-      <LifestyleCarousel />
+      {/* FEATURED COLLECTIONS */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+        <div className="text-center">
+          <h2 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-medium tracking-tight">
+            FEATURED COLLECTIONS
+          </h2>
+        </div>
+
+        <div className="flex md:grid md:grid-cols-4 gap-4 sm:gap-6 overflow-x-auto pb-4 no-scrollbar scroll-smooth snap-x snap-mandatory px-4 -mx-4 sm:px-0 sm:mx-0">
+          {featuredCollections.map((col, idx) => (
+            <Link key={idx} href={col.link} className="relative h-72 sm:h-80 rounded-2xl overflow-hidden group shadow-xs shrink-0 snap-center w-72 sm:w-auto bg-neutral-900 block cursor-pointer">
+              <Image
+                src={col.image}
+                alt={col.title}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-6 flex flex-col justify-end text-white">
+                <h3 className="font-sans font-bold text-sm tracking-wider uppercase mb-1">
+                  {col.title}
+                </h3>
+                <p className="text-[11px] text-neutral-200 line-clamp-2 mb-4 font-normal">
+                  {col.subtitle}
+                </p>
+                <div>
+                  <span className="inline-block px-4 py-2 bg-[#ffffff] text-neutral-900 font-bold text-[10px] uppercase tracking-wider rounded-lg group-hover:bg-[#B38548] group-hover:text-white transition-colors">
+                    EXPLORE
+                  </span>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* WATCHES CLICKABLE BANNER SECTION */}
       {settings.watch_banner_status !== 'DISABLED' && (
