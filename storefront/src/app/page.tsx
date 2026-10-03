@@ -13,6 +13,7 @@ import { IrsasFavouriteSection } from '@/components/home/IrsasFavouriteSection';
 import { TestimonialsSection } from '@/components/home/TestimonialsSection';
 import { LifestyleCarousel } from '@/components/home/LifestyleCarousel';
 import { AddToCartButton } from '@/components/ui/AddToCartButton';
+import { WishlistButton } from '@/components/ui/WishlistButton';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -376,9 +377,7 @@ export default async function HomePage() {
                   <span className="absolute top-2 left-2 bg-neutral-900 text-white font-bold text-[9px] px-2 py-0.5 rounded-md uppercase tracking-wider z-10">
                     NEW
                   </span>
-                  <button className="absolute top-2 right-2 p-1.5 bg-white/90 hover:bg-white text-neutral-700 hover:text-[#B38548] rounded-full shadow-xs transition-colors z-10">
-                    <Heart className="w-3.5 h-3.5" />
-                  </button>
+                  <WishlistButton product={item} />
                 </div>
                 <div className="p-3">
                   <h3 className="font-serif text-xs text-neutral-900 font-medium line-clamp-1 group-hover:text-[#B38548] transition-colors">
@@ -457,9 +456,7 @@ export default async function HomePage() {
                       {item.tag}
                     </span>
                   )}
-                  <button className="absolute top-2 right-2 p-1.5 bg-white/90 hover:bg-white text-neutral-700 hover:text-[#B38548] rounded-full shadow-xs transition-colors z-10">
-                    <Heart className="w-3.5 h-3.5" />
-                  </button>
+                  <WishlistButton product={item} />
                 </div>
                 <div className="p-3">
                   <h3 className="font-serif text-xs text-neutral-900 font-medium line-clamp-1 group-hover:text-[#B38548] transition-colors">
@@ -554,9 +551,7 @@ export default async function HomePage() {
                       {item.tag}
                     </span>
                   )}
-                  <button className="absolute top-2 right-2 p-1.5 bg-white/90 hover:bg-white text-neutral-700 hover:text-[#B38548] rounded-full shadow-xs transition-colors z-10">
-                    <Heart className="w-3.5 h-3.5" />
-                  </button>
+                  <WishlistButton product={item} />
                 </div>
                 <div className="p-3">
                   <h3 className="font-serif text-xs text-neutral-900 font-medium line-clamp-1 group-hover:text-[#B38548] transition-colors">
