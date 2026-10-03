@@ -17,8 +17,15 @@ class CMSPublicController extends Controller
             return '';
         }
 
-        // Return external URLs as is
-        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+        // Handle HTTP to HTTPS conversion for production arilha domain to avoid mixed content errors
+        if (str_starts_with($path, 'http://')) {
+            if (str_contains($path, 'arilha.com')) {
+                $path = str_replace('http://', 'https://', $path);
+            }
+            return $path;
+        }
+
+        if (str_starts_with($path, 'https://')) {
             return $path;
         }
 
@@ -29,14 +36,17 @@ class CMSPublicController extends Controller
 
         // If path already starts with storage/ or /storage/
         if (str_starts_with($path, '/storage/')) {
-            return asset(ltrim($path, '/'));
+            $fullUrl = asset(ltrim($path, '/'));
+            return str_replace('http://api.arilha.com', 'https://api.arilha.com', $fullUrl);
         }
         if (str_starts_with($path, 'storage/')) {
-            return asset($path);
+            $fullUrl = asset($path);
+            return str_replace('http://api.arilha.com', 'https://api.arilha.com', $fullUrl);
         }
 
         // Default storage path resolution
-        return asset('storage/' . ltrim($path, '/'));
+        $fullUrl = asset('storage/' . ltrim($path, '/'));
+        return str_replace('http://api.arilha.com', 'https://api.arilha.com', $fullUrl);
     }
 
     /**

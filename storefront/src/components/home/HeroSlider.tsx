@@ -124,11 +124,14 @@ export const HeroSlider: React.FC = () => {
     >
       {/* 100% Full Width Hero Slider Stage */}
       <div
-        className="relative w-full h-[320px] sm:h-[450px] lg:h-[340px] cursor-pointer"
+        className="relative w-full h-[320px] sm:h-[450px] lg:h-[480px] cursor-pointer"
         onClick={() => slide?.link && router.push(getLocalizedPath(slide.link))}
       >
         {slides.map((s, idx) => {
           const isActive = idx === currentSlide;
+          const desktopImgUrl = s.image;
+          const mobileImgUrl = s.mobileImage || s.image;
+
           return (
             <div
               key={s.id || idx}
@@ -139,10 +142,11 @@ export const HeroSlider: React.FC = () => {
               {/* Desktop Image */}
               <div className="hidden sm:block absolute inset-0">
                 <Image
-                  src={s.image}
+                  src={desktopImgUrl}
                   alt={s.title || 'Hero Banner'}
                   fill
                   priority={idx === 0}
+                  unoptimized
                   className="object-cover object-top filter brightness-[0.92]"
                 />
               </div>
@@ -150,10 +154,11 @@ export const HeroSlider: React.FC = () => {
               {/* Mobile Image */}
               <div className="sm:hidden absolute inset-0">
                 <Image
-                  src={s.mobileImage || s.image}
+                  src={mobileImgUrl}
                   alt={s.title || 'Hero Banner'}
                   fill
                   priority={idx === 0}
+                  unoptimized
                   className="object-cover object-top filter brightness-[0.92]"
                 />
               </div>
