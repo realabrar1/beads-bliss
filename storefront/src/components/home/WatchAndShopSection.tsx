@@ -70,25 +70,28 @@ export const WatchAndShopSection: React.FC = () => {
   if (reels.length === 0) return null;
 
   return (
-    <section className="py-5 sm:py-20 bg-white border-t border-b border-[#EFE6D8] text-neutral-900 relative">
+    <section className="py-8 sm:py-16 bg-[#FAF6F0] border-t border-b border-[#EFE6D8] text-neutral-900 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
 
-        {/* Section Header Matching Store Aesthetic */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 text-center md:text-left">
-          <div>
-            <span className="text-[10px] font-sans font-bold tracking-[0.2em] text-[#B38548] uppercase block">
-              {t('home.fashion_in_motion')}
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-medium tracking-tight mt-1 uppercase">
-              {t('home.watch_and_shop')}
-            </h2>
-            <div className="flex items-center justify-center md:justify-start space-x-2 mt-2">
-              <span className="h-px bg-[#C59B58] w-8"></span>
-              <span className="text-[#B38548] text-xs">🪷</span>
-              <span className="h-px bg-[#C59B58] w-8"></span>
-            </div>
+        {/* Section Header Matching User's Design Image */}
+        <div className="flex flex-col items-center justify-center text-center">
+          <span className="text-[11px] sm:text-xs font-sans font-semibold tracking-[0.25em] text-[#B38548] uppercase block">
+            {t('home.fashion_in_motion')}
+          </span>
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#B38548] font-normal tracking-wide mt-1.5 uppercase">
+            {t('home.watch_and_shop')}
+          </h2>
+          <div className="flex items-center justify-center space-x-3 mt-3.5 w-full max-w-xs sm:max-w-sm mx-auto">
+            <span className="h-px bg-[#B38548]/50 flex-1"></span>
+            <svg className="w-16 h-5 text-[#B38548] shrink-0" viewBox="0 0 100 24" fill="currentColor">
+              <path d="M50 2 C51.5 5.5, 53.5 8, 56.5 9.5 C59.5 11, 63 10.5 65.5 9 C67.5 7.8, 68 5.5, 66.5 4 C65 2.5, 62.5 3.5, 63.5 5.5 C64.2 7, 62.8 8.2 61 7.5 C58 6.5 55.5 4, 50 2 Z" />
+              <path d="M50 2 C48.5 5.5, 46.5 8, 43.5 9.5 C40.5 11, 37 10.5 34.5 9 C32.5 7.8, 32 5.5, 33.5 4 C35 2.5, 37.5 3.5, 36.5 5.5 C35.8 7, 37.2 8.2 39 7.5 C42 6.5 44.5 4, 50 2 Z" />
+              <path d="M50 1 C51.2 3, 52 5, 52 7 C52 9, 50 11, 50 11 C50 11, 48 9, 48 7 C48 5, 48.8 3, 50 1 Z" />
+              <path d="M50 22 C52.5 18.5, 55.5 16.5, 59.5 16 C63.5 15.5, 67 17.5, 69.5 19 C71.5 20.2, 72.5 18.5, 71 17 C69.5 15.5, 66.5 14.5, 64.5 15.2 C60.5 16.5, 56.5 19, 50 22 Z" />
+              <path d="M50 22 C47.5 18.5, 44.5 16.5, 40.5 16 C36.5 15.5, 33 17.5, 30.5 19 C28.5 20.2, 27.5 18.5, 29 17 C30.5 15.5, 33.5 14.5, 35.5 15.2 C49.5 16.5, 43.5 19, 50 22 Z" />
+            </svg>
+            <span className="h-px bg-[#B38548]/50 flex-1"></span>
           </div>
-
         </div>
 
         {/* 9:16 Vertical Video Reels Carousel */}
