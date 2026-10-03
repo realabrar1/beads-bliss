@@ -142,13 +142,29 @@ export const WatchAndShopSection: React.FC = () => {
                   <Link
                     href={getLocalizedPath(reel.product_url)}
                     onClick={(e) => e.stopPropagation()}
-                    className="flex items-center justify-between w-full py-2 px-3 bg-white/20 hover:bg-white/35 backdrop-blur-md border border-white/30 hover:border-amber-300/70 text-white rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all duration-300 shadow-lg hover:shadow-amber-500/10 group-hover:bg-white/30"
+                    className="Btn-Container mt-2"
                   >
-                    <span className="flex items-center gap-1.5 truncate">
-                      <ShoppingBag className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                      <span className="truncate">{reel.button_text || t('home.view_product')}</span>
+                    <span className="text">{reel.button_text || t('home.view_product')}</span>
+                    <span className="icon-Container">
+                      <svg
+                        width="14"
+                        height="17"
+                        viewBox="0 0 16 19"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <circle cx="1.61321" cy="1.61321" r="1.5" fill="black"></circle>
+                        <circle cx="5.73583" cy="1.61321" r="1.5" fill="black"></circle>
+                        <circle cx="5.73583" cy="5.5566" r="1.5" fill="black"></circle>
+                        <circle cx="9.85851" cy="5.5566" r="1.5" fill="black"></circle>
+                        <circle cx="9.85851" cy="9.5" r="1.5" fill="black"></circle>
+                        <circle cx="13.9811" cy="9.5" r="1.5" fill="black"></circle>
+                        <circle cx="5.73583" cy="13.4434" r="1.5" fill="black"></circle>
+                        <circle cx="9.85851" cy="13.4434" r="1.5" fill="black"></circle>
+                        <circle cx="1.61321" cy="17.3868" r="1.5" fill="black"></circle>
+                        <circle cx="5.73583" cy="17.3868" r="1.5" fill="black"></circle>
+                      </svg>
                     </span>
-                    <ArrowRight className="w-3.5 h-3.5 shrink-0 text-amber-200" />
                   </Link>
                 </div>
               </div>
@@ -213,17 +229,33 @@ export const WatchAndShopSection: React.FC = () => {
                 </h3>
               </div>
 
-              {/* Direct View Product Liquid Glass Link */}
+              {/* Direct View Product Link */}
               <Link
                 href={activeModalReel.product_url}
                 onClick={closeReelModal}
-                className="flex items-center justify-between w-full py-3.5 px-5 bg-white/25 hover:bg-white/40 backdrop-blur-md border border-white/40 text-white rounded-2xl text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-2xl hover:border-amber-300/80"
+                className="Btn-Container w-full max-w-[220px] mx-auto"
               >
-                <span className="flex items-center gap-2">
-                  <ShoppingBag className="w-4 h-4 text-amber-300" />
-                  <span>{activeModalReel.button_text || 'View Product'}</span>
+                <span className="text">{activeModalReel.button_text || 'View Product'}</span>
+                <span className="icon-Container">
+                  <svg
+                    width="14"
+                    height="17"
+                    viewBox="0 0 16 19"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle cx="1.61321" cy="1.61321" r="1.5" fill="black"></circle>
+                    <circle cx="5.73583" cy="1.61321" r="1.5" fill="black"></circle>
+                    <circle cx="5.73583" cy="5.5566" r="1.5" fill="black"></circle>
+                    <circle cx="9.85851" cy="5.5566" r="1.5" fill="black"></circle>
+                    <circle cx="9.85851" cy="9.5" r="1.5" fill="black"></circle>
+                    <circle cx="13.9811" cy="9.5" r="1.5" fill="black"></circle>
+                    <circle cx="5.73583" cy="13.4434" r="1.5" fill="black"></circle>
+                    <circle cx="9.85851" cy="13.4434" r="1.5" fill="black"></circle>
+                    <circle cx="1.61321" cy="17.3868" r="1.5" fill="black"></circle>
+                    <circle cx="5.73583" cy="17.3868" r="1.5" fill="black"></circle>
+                  </svg>
                 </span>
-                <ArrowRight className="w-4 h-4 text-amber-200" />
               </Link>
             </div>
           </div>

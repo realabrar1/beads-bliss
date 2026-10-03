@@ -69,3 +69,75 @@ body {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
 }
+
+/* From Uiverse.io by vinodjangid07 - Custom View Product Button */
+.Btn-Container {
+  display: flex;
+  width: 100%;
+  height: 40px;
+  background-color: #1d2129;
+  border-radius: 40px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+  justify-content: space-between;
+  align-items: center;
+  border: none;
+  cursor: pointer;
+  padding-left: 12px;
+  padding-right: 2px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.Btn-Container:hover {
+  background-color: #12151b;
+  box-shadow: 0px 6px 14px rgba(245, 154, 255, 0.25);
+}
+
+.icon-Container {
+  width: 34px;
+  height: 34px;
+  background-color: #f59aff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2.5px solid #1d2129;
+  flex-shrink: 0;
+}
+
+.Btn-Container .text {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  padding-right: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icon-Container svg {
+  transition-duration: 0.5s;
+}
+
+.Btn-Container:hover .icon-Container svg {
+  transition-duration: 0.5s;
+  animation: arrow 1s linear infinite;
+}
+
+@keyframes arrow {
+  0% {
+    opacity: 0;
+    margin-left: 0px;
+  }
+  100% {
+    opacity: 1;
+    margin-left: 8px;
+  }
+}
+
