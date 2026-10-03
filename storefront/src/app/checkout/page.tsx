@@ -681,7 +681,11 @@ export default function CheckoutPage() {
                     <span>COD orders below ₹500 are not eligible for the free gift.</span>
                   </div>
                   <p className="text-[11px] text-rose-700">
-                    🎁 Want a FREE gift? Switch to <button onClick={() => handlePaymentOptionChange('UPI')} className="font-bold underline text-rose-900">UPI/Card Payment</button> or add more items to reach ₹500.
+                    🎁 Want a FREE gift? {onlineEnabled ? (
+                      <>Switch to <button type="button" onClick={() => handlePaymentOptionChange('UPI')} className="font-bold underline text-rose-900 hover:text-[#B38548] cursor-pointer">UPI/Card Payment</button> or add more items to reach ₹500.</>
+                    ) : (
+                      <>Add more items to reach ₹500.</>
+                    )}
                   </p>
                 </div>
               )}
