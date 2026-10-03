@@ -271,12 +271,12 @@ export default async function HomePage() {
   return (
     <div className="space-y-8 sm:space-y-16 pb-16">
       <PromoPopupModal />
-      
+
       {/* 1. HERO SLIDER */}
       <HeroSlider />
 
       {/* 2. SHOP BY COLLECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-4 sm:space-y-6 -mt-8 sm:-mt-12">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-4 sm:space-y-6 mt-8 sm:-mt-12">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3 flex-1 pr-4">
             <h2 className="font-serif text-xl sm:text-2xl text-neutral-900 font-medium tracking-tight uppercase whitespace-nowrap">
