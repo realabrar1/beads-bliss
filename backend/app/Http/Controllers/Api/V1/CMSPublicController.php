@@ -17,7 +17,7 @@ class CMSPublicController extends Controller
             return '';
         }
 
-        // Handle HTTP to HTTPS conversion for production arilha domain to avoid mixed content errors
+        // Convert HTTP to HTTPS for production arilha domain to avoid mixed content image blocking
         if (str_starts_with($path, 'http://')) {
             if (str_contains($path, 'arilha.com')) {
                 $path = str_replace('http://', 'https://', $path);
@@ -34,19 +34,15 @@ class CMSPublicController extends Controller
             return '/' . ltrim($path, '/');
         }
 
-        // If path already starts with storage/ or /storage/
-        if (str_starts_with($path, '/storage/')) {
-            $fullUrl = asset(ltrim($path, '/'));
-            return str_replace('http://api.arilha.com', 'https://api.arilha.com', $fullUrl);
-        }
-        if (str_starts_with($path, 'storage/')) {
-            $fullUrl = asset($path);
-            return str_replace('http://api.arilha.com', 'https://api.arilha.com', $fullUrl);
+        // Storage path resolution
+        $cleanPath = (str_starts_with($path, 'storage/') || str_starts_with($path, '/storage/')) ? ltrim($path, '/') : 'storage/' . ltrim($path, '/');
+        $fullUrl = asset($cleanPath);
+
+        if (str_starts_with($fullUrl, 'http://') && str_contains($fullUrl, 'arilha.com')) {
+            $fullUrl = str_replace('http://', 'https://', $fullUrl);
         }
 
-        // Default storage path resolution
-        $fullUrl = asset('storage/' . ltrim($path, '/'));
-        return str_replace('http://api.arilha.com', 'https://api.arilha.com', $fullUrl);
+        return $fullUrl;
     }
 
     /**
