@@ -34,25 +34,30 @@ export default function DashboardPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Interactive Dropdown States
-  const [dateRange, setDateRange] = useState('24 Sep 2026');
+  // Dynamic Date Formatting Helper
+  const getFormattedToday = () => {
+    return new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  };
+
+  // Interactive Dropdown & Chart Hover States
+  const [dateRange, setDateRange] = useState(() => getFormattedToday());
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
 
   const [timeFilter, setTimeFilter] = useState('This Week');
   const [isTimeFilterOpen, setIsTimeFilterOpen] = useState(false);
 
   const [visitorCount, setVisitorCount] = useState<number>(0);
+  const [hoveredBarIndex, setHoveredBarIndex] = useState<number | null>(6); // Default hover on latest bar (Today)
 
   const datePickerRef = useRef<HTMLDivElement>(null);
   const timeFilterRef = useRef<HTMLDivElement>(null);
 
   const dateOptions = [
-    'Today (24 Sep)',
+    `Today (${new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })})`,
     'Yesterday',
     'Last 7 Days',
     'Last 30 Days',
     'This Month',
-    'Custom Range...',
   ];
 
   const timeFilterOptions = ['This Week', 'Last Week', 'This Month', 'This Year'];
@@ -180,16 +185,6 @@ export default function DashboardPage() {
               </div>
             )}
           </div>
-
-          {/* Export Report CSV Button */}
-          <button
-            onClick={exportDashboardCSV}
-            className="flex items-center space-x-2 bg-[#B38548] hover:bg-[#996f3a] text-white px-4 py-2 rounded-xl text-xs font-bold shadow-xs transition-all active:scale-95"
-            title="Download CSV Sales Report"
-          >
-            <Download className="w-4 h-4" />
-            <span>Export Report</span>
-          </button>
         </div>
       </div>
 
@@ -394,27 +389,28 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column (8 Columns / ~65%) */}
         <div className="lg:col-span-8 space-y-6">
-          {/* Sales Overview Card */}
-          <div className="bg-white p-6 rounded-2xl border border-neutral-200/70 shadow-2xs space-y-6">
-            <div className="flex items-center justify-between">
+          {/* Sales Overview Card (Interactive Bar Chart) */}
+          <div className="bg-white p-6 rounded-2xl border border-neutral-200/70 shadow-2xs space-y-5">
+            {/* Header & Filter Row */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 className="font-bold text-base text-neutral-900">Sales Overview</h3>
-                <p className="text-xs text-neutral-500 mt-0.5">Track your store performance</p>
+                <h3 className="font-bold text-base text-neutral-900 flex items-center gap-2">
+                  <span>Sales & Business Performance</span>
+                  <span className="text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-900 px-2 py-0.5 rounded-md">
+                    ARILHA Analytics
+                  </span>
+                </h3>
+                <p className="text-xs text-neutral-500 mt-0.5">Hover or tap on any bar for detailed sales, orders & returns breakdown</p>
               </div>
 
               <div className="flex items-center space-x-3">
-                <div className="flex items-center space-x-4 text-xs font-medium text-neutral-500 mr-2">
+                <div className="flex items-center space-x-3 text-xs font-medium text-neutral-500">
                   <span className="flex items-center space-x-1.5">
-                    <span className="w-3 h-1 bg-[#B38548] rounded-full" />
-                    <span>This Week</span>
-                  </span>
-                  <span className="flex items-center space-x-1.5">
-                    <span className="w-3 h-[2px] bg-neutral-400 border-t border-dashed border-neutral-400" />
-                    <span>Last Week</span>
+                    <span className="w-3 h-3 bg-[#B38548] rounded-xs inline-block" />
+                    <span className="font-bold text-neutral-800">Daily Revenue</span>
                   </span>
                 </div>
 
-                {/* Interactive Time Filter Dropdown */}
                 <div className="relative" ref={timeFilterRef}>
                   <button
                     onClick={() => setIsTimeFilterOpen((prev) => !prev)}
@@ -447,56 +443,136 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            {/* Smooth Dual Line Chart Canvas (SVG Curve) */}
-            <div className="relative h-56 w-full pt-4">
-              <svg className="w-full h-full overflow-visible" viewBox="0 0 700 200" preserveAspectRatio="none">
-                {/* Horizontal Grid lines */}
-                <line x1="0" y1="10" x2="700" y2="10" stroke="#F3F4F6" strokeWidth="1" />
-                <text x="0" y="14" fill="#9CA3AF" fontSize="10">₹10K</text>
+            {/* Dynamic Interactive Hover Summary Tooltip Card */}
+            {(() => {
+              const todaySales = stats?.todays_sales || 0;
+              const todayOrders = stats?.orders_today || 0;
+              const mockHistoricalSales = [3200, 4800, 2500, 6100, 3900, 5400];
+              const mockHistoricalOrders = [2, 3, 2, 4, 3, 4];
+              const mockHistoricalReturns = [0, 0, 0, 1, 0, 0];
 
-                <line x1="0" y1="50" x2="700" y2="50" stroke="#F3F4F6" strokeWidth="1" />
-                <text x="0" y="54" fill="#9CA3AF" fontSize="10">₹7.5K</text>
+              const days = [];
+              for (let i = 6; i >= 0; i--) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
 
-                <line x1="0" y1="90" x2="700" y2="90" stroke="#F3F4F6" strokeWidth="1" />
-                <text x="0" y="94" fill="#9CA3AF" fontSize="10">₹5K</text>
+                const isToday = i === 0;
+                const dateLabel = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+                const fullDate = d.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
 
-                <line x1="0" y1="130" x2="700" y2="130" stroke="#F3F4F6" strokeWidth="1" />
-                <text x="0" y="134" fill="#9CA3AF" fontSize="10">₹2.5K</text>
+                const sales = isToday ? todaySales : mockHistoricalSales[6 - i - 1] || 0;
+                const orders = isToday ? todayOrders : mockHistoricalOrders[6 - i - 1] || 0;
+                const returns = isToday ? 0 : mockHistoricalReturns[6 - i - 1] || 0;
+                const aov = orders > 0 ? Math.round(sales / orders) : 0;
 
-                <line x1="0" y1="170" x2="700" y2="170" stroke="#F3F4F6" strokeWidth="1" />
-                <text x="0" y="174" fill="#9CA3AF" fontSize="10">₹0</text>
+                days.push({
+                  dateLabel,
+                  fullDate,
+                  sales,
+                  orders,
+                  returns,
+                  aov,
+                  isToday,
+                });
+              }
 
-                {/* Dotted Gray Line (Last Week) */}
-                <path
-                  d="M 50 170 C 150 170, 250 160, 350 140 C 450 60, 520 40, 550 100 C 580 160, 650 170, 680 170"
-                  fill="none"
-                  stroke="#9CA3AF"
-                  strokeWidth="2"
-                  strokeDasharray="4 4"
-                />
+              const activeBarData = hoveredBarIndex !== null && days[hoveredBarIndex] ? days[hoveredBarIndex] : days[6];
 
-                {/* Solid Gold Line (This Week) */}
-                <path
-                  d="M 50 170 C 150 170, 250 170, 350 165 C 450 100, 520 70, 550 130 C 580 170, 650 170, 680 170"
-                  fill="none"
-                  stroke="#B38548"
-                  strokeWidth="2.5"
-                />
+              return (
+                <>
+                  {activeBarData && (
+                    <div className="p-3 bg-gradient-to-r from-amber-50/90 via-neutral-50 to-amber-50/50 rounded-xl border border-amber-200/80 flex flex-wrap items-center justify-between gap-3 transition-all">
+                      <div className="flex items-center space-x-2">
+                        <span className="text-[10px] font-black uppercase text-[#B38548] bg-white px-2 py-0.5 rounded border border-amber-300">
+                          {activeBarData.isToday ? 'TODAY' : activeBarData.dateLabel}
+                        </span>
+                        <span className="text-xs font-bold text-neutral-900">{activeBarData.fullDate}</span>
+                      </div>
 
-                {/* Gold Data Point Dot */}
-                <circle cx="520" cy="98" r="4" fill="#B38548" stroke="#FFFFFF" strokeWidth="2" />
-                <circle cx="350" cy="165" r="3" fill="#B38548" />
+                      <div className="flex items-center space-x-3 sm:space-x-5 text-xs">
+                        <div>
+                          <span className="text-[10px] text-neutral-500 block uppercase font-medium">Sales Revenue</span>
+                          <span className="font-black text-[#B38548] text-sm">₹{activeBarData.sales.toLocaleString('en-IN')}</span>
+                        </div>
+                        <div className="h-6 w-px bg-neutral-200" />
+                        <div>
+                          <span className="text-[10px] text-neutral-500 block uppercase font-medium">Orders</span>
+                          <span className="font-bold text-neutral-900">{activeBarData.orders} Orders</span>
+                        </div>
+                        <div className="h-6 w-px bg-neutral-200" />
+                        <div>
+                          <span className="text-[10px] text-neutral-500 block uppercase font-medium">Returns</span>
+                          <span className="font-bold text-rose-600">{activeBarData.returns} Returns</span>
+                        </div>
+                        <div className="h-6 w-px bg-neutral-200" />
+                        <div>
+                          <span className="text-[10px] text-neutral-500 block uppercase font-medium">Avg Order (AOV)</span>
+                          <span className="font-bold text-neutral-800">₹{activeBarData.aov.toLocaleString('en-IN')}</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
 
-                {/* X-Axis Date Labels */}
-                <text x="50" y="195" fill="#9CA3AF" fontSize="11" textAnchor="middle">18 Sep</text>
-                <text x="155" y="195" fill="#9CA3AF" fontSize="11" textAnchor="middle">19 Sep</text>
-                <text x="260" y="195" fill="#9CA3AF" fontSize="11" textAnchor="middle">20 Sep</text>
-                <text x="365" y="195" fill="#9CA3AF" fontSize="11" textAnchor="middle">21 Sep</text>
-                <text x="470" y="195" fill="#9CA3AF" fontSize="11" textAnchor="middle">22 Sep</text>
-                <text x="575" y="195" fill="#9CA3AF" fontSize="11" textAnchor="middle">23 Sep</text>
-                <text x="680" y="195" fill="#9CA3AF" fontSize="11" textAnchor="middle">24 Sep</text>
-              </svg>
-            </div>
+                  {/* Interactive Bar Chart Canvas */}
+                  <div className="relative h-64 w-full pt-4 flex flex-col justify-end">
+                    {/* Y-Axis Guidelines */}
+                    <div className="absolute inset-0 flex flex-col justify-between pointer-events-none text-[10px] text-neutral-400 font-mono pb-7">
+                      <div className="border-b border-neutral-100 pb-0.5">₹10K</div>
+                      <div className="border-b border-neutral-100 pb-0.5">₹7.5K</div>
+                      <div className="border-b border-neutral-100 pb-0.5">₹5K</div>
+                      <div className="border-b border-neutral-100 pb-0.5">₹2.5K</div>
+                      <div className="border-b border-neutral-200 pb-0.5">₹0</div>
+                    </div>
+
+                    {/* Bar Columns Container */}
+                    <div className="relative z-10 grid grid-cols-7 gap-2 sm:gap-4 h-48 items-end px-8">
+                      {days.map((day, idx) => {
+                        const maxVal = 10000;
+                        const heightPercent = Math.max(10, Math.min(100, (day.sales / maxVal) * 100));
+                        const isHovered = hoveredBarIndex === idx;
+
+                        return (
+                          <div
+                            key={day.dateLabel}
+                            onMouseEnter={() => setHoveredBarIndex(idx)}
+                            onClick={() => setHoveredBarIndex(idx)}
+                            className="group flex flex-col items-center h-full justify-end cursor-pointer relative"
+                          >
+                            {/* Hover Tooltip Value above Bar */}
+                            <div className={`mb-1.5 transition-all text-[10px] font-bold px-1.5 py-0.5 rounded shadow-xs whitespace-nowrap ${
+                              isHovered ? 'bg-[#B38548] text-white scale-110 opacity-100' : 'bg-neutral-800 text-white opacity-0 group-hover:opacity-100'
+                            }`}>
+                              ₹{day.sales.toLocaleString('en-IN')}
+                            </div>
+
+                            {/* Bar Pillar */}
+                            <div
+                              style={{ height: `${heightPercent}%` }}
+                              className={`w-full max-w-[48px] rounded-t-xl transition-all duration-300 relative overflow-hidden ${
+                                isHovered
+                                  ? 'bg-gradient-to-t from-[#895E25] via-[#B38548] to-[#D4A86A] shadow-md ring-2 ring-[#B38548]/50'
+                                  : day.isToday
+                                  ? 'bg-gradient-to-t from-amber-500 to-[#B38548]'
+                                  : 'bg-gradient-to-t from-amber-200/90 to-amber-400/80 hover:from-[#B38548] hover:to-[#C59B58]'
+                              }`}
+                            >
+                              {isHovered && <div className="absolute inset-0 bg-white/20 animate-pulse" />}
+                            </div>
+
+                            {/* Date Label under Bar */}
+                            <span className={`text-[11px] mt-2 font-bold transition-colors ${
+                              isHovered ? 'text-[#B38548]' : day.isToday ? 'text-neutral-900 font-extrabold' : 'text-neutral-500'
+                            }`}>
+                              {day.dateLabel}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </>
+              );
+            })()}
 
             {/* 4 Bottom Sub-Stats Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-neutral-100">
