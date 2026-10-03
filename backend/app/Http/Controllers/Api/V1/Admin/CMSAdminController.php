@@ -108,14 +108,14 @@ class CMSAdminController extends Controller
         ]);
 
         $id = DB::table('hero_banners')->insertGetId([
-            'title' => $request->input('title'),
-            'subtitle' => $request->input('subtitle'),
+            'title' => $request->input('title') ?? '',
+            'subtitle' => $request->input('subtitle') ?? '',
             'image_url' => $request->input('image_url'),
-            'mobile_image_url' => $request->input('mobile_image_url', $request->input('image_url')),
-            'button_text' => $request->input('button_text', 'SHOP NOW'),
-            'button_url' => $request->input('button_url', '/shop'),
-            'sort_order' => $request->input('sort_order', 0),
-            'status' => $request->input('status', 'ACTIVE'),
+            'mobile_image_url' => $request->input('mobile_image_url') ?: $request->input('image_url'),
+            'button_text' => $request->input('button_text', 'SHOP NOW') ?? 'SHOP NOW',
+            'button_url' => $request->input('button_url', '/shop') ?? '/shop',
+            'sort_order' => $request->input('sort_order', 0) ?? 0,
+            'status' => $request->input('status', 'ACTIVE') ?? 'ACTIVE',
             'created_at' => now(),
             'updated_at' => now(),
         ]);
@@ -135,6 +135,12 @@ class CMSAdminController extends Controller
         }
 
         $data = $request->only(['title', 'subtitle', 'image_url', 'mobile_image_url', 'button_text', 'button_url', 'sort_order', 'status']);
+        if (array_key_exists('title', $data) && is_null($data['title'])) {
+            $data['title'] = '';
+        }
+        if (array_key_exists('subtitle', $data) && is_null($data['subtitle'])) {
+            $data['subtitle'] = '';
+        }
         $data['updated_at'] = now();
 
         DB::table('hero_banners')->where('id', $id)->update($data);
