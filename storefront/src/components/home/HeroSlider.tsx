@@ -21,22 +21,8 @@ interface Slide {
 export const HeroSlider: React.FC = () => {
   const router = useRouter();
   const { t, getLocalizedPath } = useLanguage();
-  const [slides, setSlides] = useState<Slide[]>([
-    {
-      id: 1,
-      image: '/images/hero1_image.png',
-      mobileImage: '/images/hero1_image.png',
-      buttonText: t('home.hero_cta'),
-      link: '/collections/diwali',
-    },
-    {
-      id: 2,
-      image: '/images/hero2_image.png',
-      mobileImage: '/images/hero2_image.png',
-      buttonText: t('home.hero_cta'),
-      link: '/collections/earrings',
-    },
-  ]);
+  const [slides, setSlides] = useState<Slide[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [touchStart, setTouchStart] = useState<number | null>(null);
@@ -44,23 +30,29 @@ export const HeroSlider: React.FC = () => {
 
   useEffect(() => {
     let isMounted = true;
-    cmsService.getHeroBanners().then((res) => {
-      if (!isMounted) return;
-      const rawData = res.data || (Array.isArray(res) ? res : null);
-      if (res.success && Array.isArray(rawData) && rawData.length > 0) {
-        const formatted = rawData.map((b: any) => ({
-          id: b.id,
-          image: b.image_url,
-          mobileImage: b.mobile_image_url || b.image_url,
-          tag: b.subtitle || '',
-          title: b.title || '',
-          description: '',
-          buttonText: b.button_text || t('home.hero_cta') || 'SHOP NOW',
-          link: b.button_url || '/shop',
-        }));
-        setSlides(formatted);
-      }
-    }).catch(console.error);
+    cmsService
+      .getHeroBanners()
+      .then((res) => {
+        if (!isMounted) return;
+        const rawData = res.data || (Array.isArray(res) ? res : null);
+        if (res.success && Array.isArray(rawData) && rawData.length > 0) {
+          const formatted = rawData.map((b: any) => ({
+            id: b.id,
+            image: b.image_url,
+            mobileImage: b.mobile_image_url || b.image_url,
+            tag: b.subtitle || '',
+            title: b.title || '',
+            description: '',
+            buttonText: b.button_text || t('home.hero_cta') || 'SHOP NOW',
+            link: b.button_url || '/shop',
+          }));
+          setSlides(formatted);
+        }
+      })
+      .catch(console.error)
+      .finally(() => {
+        if (isMounted) setIsLoading(false);
+      });
 
     return () => {
       isMounted = false;
@@ -107,6 +99,20 @@ export const HeroSlider: React.FC = () => {
 
   const slide = slides[currentSlide] || slides[0];
 
+  if (isLoading) {
+    return (
+      <section className="relative w-full overflow-hidden bg-[#FAF6F0]">
+        <div className="w-full h-[320px] sm:h-[450px] lg:h-[340px] bg-neutral-200 animate-pulse flex items-center justify-center">
+          <div className="w-8 h-8 border-2 border-[#B38548] border-t-transparent rounded-full animate-spin" />
+        </div>
+      </section>
+    );
+  }
+
+  if (slides.length === 0 || !slide) {
+    return null;
+  }
+
   return (
     <section
       className="relative w-full overflow-hidden bg-[#FAF6F0]"
@@ -117,14 +123,18 @@ export const HeroSlider: React.FC = () => {
       onTouchEnd={handleTouchEnd}
     >
       {/* 100% Full Width Hero Slider Stage */}
-      <div className="relative w-full h-[320px] sm:h-[450px] lg:h-[340px] cursor-pointer" onClick={() => router.push(getLocalizedPath(slide.link))}>
+      <div
+        className="relative w-full h-[320px] sm:h-[450px] lg:h-[340px] cursor-pointer"
+        onClick={() => slide?.link && router.push(getLocalizedPath(slide.link))}
+      >
         {slides.map((s, idx) => {
           const isActive = idx === currentSlide;
           return (
             <div
-              key={s.id}
-              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
-                }`}
+              key={s.id || idx}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+              }`}
             >
               {/* Desktop Image */}
               <div className="hidden sm:block absolute inset-0">
@@ -177,8 +187,6 @@ export const HeroSlider: React.FC = () => {
         })}
       </div>
 
-
-
       {/* Bottom Indicator Dots */}
       {slides.length > 1 && (
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center space-x-3">
@@ -189,8 +197,9 @@ export const HeroSlider: React.FC = () => {
                 e.stopPropagation();
                 setCurrentSlide(idx);
               }}
-              className={`h-2.5 rounded-full transition-all ${idx === currentSlide ? 'w-8 bg-[#B38548]' : 'w-2.5 bg-white/60 hover:bg-white'
-                }`}
+              className={`h-2.5 rounded-full transition-all ${
+                idx === currentSlide ? 'w-8 bg-[#B38548]' : 'w-2.5 bg-white/60 hover:bg-white'
+              }`}
               aria-label={`Go to slide ${idx + 1}`}
             />
           ))}
@@ -199,3 +208,4 @@ export const HeroSlider: React.FC = () => {
     </section>
   );
 };
+
