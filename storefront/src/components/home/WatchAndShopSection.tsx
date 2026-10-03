@@ -123,9 +123,8 @@ export const WatchAndShopSection: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
 
                 {/* Top Reel Badge */}
-                <div className="absolute top-3 left-3 z-10 flex items-center space-x-1.5 bg-black/50 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/20 text-[10px] font-bold text-amber-300 uppercase tracking-wider">
-                  <Play className="w-2.5 h-2.5 fill-amber-300" />
-                  <span>{t('home.tap_to_play')}</span>
+                <div className="absolute top-3 left-3 z-10 p-1.5 bg-black/50 backdrop-blur-xs text-amber-300 rounded-full border border-white/20">
+                  <Play className="w-3 h-3 fill-amber-300" />
                 </div>
 
                 {/* Expand Fullscreen Icon */}
