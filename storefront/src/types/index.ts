@@ -23,6 +23,23 @@ export interface Category {
   children?: Category[];
 }
 
+export interface Collection {
+  id: number;
+  name: string;
+  slug: string;
+  image_url?: string | null;
+  banner_url?: string | null;
+  show_in_hero?: boolean;
+  hero_subtitle?: string | null;
+  hero_button_text?: string | null;
+  description?: string | null;
+  seo_title?: string | null;
+  seo_description?: string | null;
+  sort_order?: number;
+  status: 'ACTIVE' | 'DISABLED';
+  products?: Product[];
+}
+
 export interface ProductVariant {
   id: number;
   product_id: number;

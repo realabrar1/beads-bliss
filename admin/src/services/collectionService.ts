@@ -8,6 +8,9 @@ export interface Collection {
   description?: string | null;
   image_url?: string | null;
   banner_url?: string | null;
+  show_in_hero?: boolean;
+  hero_subtitle?: string | null;
+  hero_button_text?: string | null;
   seo_title?: string | null;
   seo_description?: string | null;
   status: 'ACTIVE' | 'DISABLED';

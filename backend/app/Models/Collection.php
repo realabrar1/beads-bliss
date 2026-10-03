@@ -15,10 +15,17 @@ class Collection extends Model
         'description',
         'image_url',
         'banner_url',
+        'show_in_hero',
+        'hero_subtitle',
+        'hero_button_text',
         'seo_title',
         'seo_description',
         'status',
         'sort_order',
+    ];
+
+    protected $casts = [
+        'show_in_hero' => 'boolean',
     ];
 
     public function products()

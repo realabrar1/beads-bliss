@@ -48,6 +48,9 @@ class CollectionAdminController extends Controller
             'description' => 'nullable|string',
             'image_url' => 'nullable|string',
             'banner_url' => 'nullable|string',
+            'show_in_hero' => 'nullable|boolean',
+            'hero_subtitle' => 'nullable|string|max:255',
+            'hero_button_text' => 'nullable|string|max:100',
             'seo_title' => 'nullable|string|max:255',
             'seo_description' => 'nullable|string',
             'status' => 'required|in:ACTIVE,DISABLED',
@@ -64,6 +67,9 @@ class CollectionAdminController extends Controller
             'description' => $request->input('description'),
             'image_url' => $request->input('image_url'),
             'banner_url' => $request->input('banner_url'),
+            'show_in_hero' => $request->boolean('show_in_hero'),
+            'hero_subtitle' => $request->input('hero_subtitle'),
+            'hero_button_text' => $request->input('hero_button_text'),
             'seo_title' => $request->input('seo_title'),
             'seo_description' => $request->input('seo_description'),
             'status' => $request->input('status', 'ACTIVE'),
@@ -94,6 +100,9 @@ class CollectionAdminController extends Controller
             'description' => 'nullable|string',
             'image_url' => 'nullable|string',
             'banner_url' => 'nullable|string',
+            'show_in_hero' => 'nullable|boolean',
+            'hero_subtitle' => 'nullable|string|max:255',
+            'hero_button_text' => 'nullable|string|max:100',
             'seo_title' => 'nullable|string|max:255',
             'seo_description' => 'nullable|string',
             'status' => 'required|in:ACTIVE,DISABLED',
@@ -107,11 +116,15 @@ class CollectionAdminController extends Controller
             'description',
             'image_url',
             'banner_url',
+            'hero_subtitle',
+            'hero_button_text',
             'seo_title',
             'seo_description',
             'status',
             'sort_order',
         ]);
+
+        $data['show_in_hero'] = $request->boolean('show_in_hero');
 
         if ($request->filled('slug')) {
             $data['slug'] = Str::slug($request->input('slug'));

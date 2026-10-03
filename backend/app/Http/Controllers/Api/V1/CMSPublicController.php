@@ -93,26 +93,57 @@ class CMSPublicController extends Controller
             ->orderBy('sort_order', 'asc')
             ->get();
 
-        $formatted = $banners->map(function ($b) {
+        $formattedBanners = $banners->map(function ($b) {
             $img = $this->formatUrl($b->image_url);
             $mobileImg = !empty($b->mobile_image_url) ? $this->formatUrl($b->mobile_image_url) : $img;
             return [
-                'id' => $b->id,
+                'id' => (int) $b->id,
                 'title' => $b->title ?? '',
                 'subtitle' => $b->subtitle ?? '',
                 'image_url' => $img,
                 'mobile_image_url' => $mobileImg,
                 'button_text' => $b->button_text ?? 'SHOP NOW',
                 'button_url' => $b->button_url ?? '/shop',
-                'sort_order' => $b->sort_order,
+                'sort_order' => (int) $b->sort_order,
                 'is_active' => 1,
                 'status' => 'ACTIVE',
             ];
+        })->toArray();
+
+        // Fetch active collections marked for Homepage Hero Banner
+        $collectionHeroBanners = DB::table('collections')
+            ->where('status', 'ACTIVE')
+            ->where('show_in_hero', true)
+            ->whereNotNull('banner_url')
+            ->where('banner_url', '!=', '')
+            ->orderBy('sort_order', 'asc')
+            ->get();
+
+        $formattedCollections = $collectionHeroBanners->map(function ($c) {
+            $img = $this->formatUrl($c->banner_url ?: $c->image_url);
+            return [
+                'id' => 100000 + (int) $c->id,
+                'title' => $c->name ?? '',
+                'subtitle' => $c->hero_subtitle ?? $c->description ?? 'EXCLUSIVE COLLECTION',
+                'image_url' => $img,
+                'mobile_image_url' => $img,
+                'button_text' => !empty($c->hero_button_text) ? $c->hero_button_text : 'EXPLORE COLLECTION',
+                'button_url' => '/collections/' . $c->slug,
+                'sort_order' => (int) ($c->sort_order ?: 1),
+                'is_active' => 1,
+                'status' => 'ACTIVE',
+            ];
+        })->toArray();
+
+        $allSlides = array_merge($formattedBanners, $formattedCollections);
+
+        usort($allSlides, function ($a, $b) {
+            return ($a['sort_order'] ?? 0) <=> ($b['sort_order'] ?? 0);
         });
 
         return response()->json([
             'success' => true,
-            'data' => $formatted,
+            'data' => array_values($allSlides),
         ], 200);
     }
 

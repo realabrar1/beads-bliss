@@ -44,10 +44,19 @@ export interface Collection {
   id: number;
   name: string;
   slug: string;
+  image_url?: string | null;
   banner_url?: string | null;
+  show_in_hero?: boolean;
+  hero_subtitle?: string | null;
+  hero_button_text?: string | null;
   description?: string | null;
-  is_featured: boolean;
+  seo_title?: string | null;
+  seo_description?: string | null;
+  sort_order?: number;
+  is_featured?: boolean;
   status: 'ACTIVE' | 'DISABLED';
+  products_count?: number;
+  products?: Product[];
 }
 
 export interface ProductVariant {
