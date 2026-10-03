@@ -447,22 +447,33 @@ export default function DashboardPage() {
             {(() => {
               const todaySales = stats?.todays_sales || 0;
               const todayOrders = stats?.orders_today || 0;
-              const mockHistoricalSales = [3200, 4800, 2500, 6100, 3900, 5400];
-              const mockHistoricalOrders = [2, 3, 2, 4, 3, 4];
-              const mockHistoricalReturns = [0, 0, 0, 1, 0, 0];
+              const recentOrdersList = stats?.recent_orders || [];
 
               const days = [];
               for (let i = 6; i >= 0; i--) {
                 const d = new Date();
                 d.setDate(d.getDate() - i);
+                const dateStr = d.toISOString().split('T')[0];
 
                 const isToday = i === 0;
                 const dateLabel = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
                 const fullDate = d.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
 
-                const sales = isToday ? todaySales : mockHistoricalSales[6 - i - 1] || 0;
-                const orders = isToday ? todayOrders : mockHistoricalOrders[6 - i - 1] || 0;
-                const returns = isToday ? 0 : mockHistoricalReturns[6 - i - 1] || 0;
+                // Filter real orders from backend matching this day
+                const dayOrders = recentOrdersList.filter((o) => {
+                  if (!o.created_at) return false;
+                  return o.created_at.startsWith(dateStr);
+                });
+
+                let sales = dayOrders.reduce((sum, o) => sum + (Number(o.total_amount) || 0), 0);
+                let orders = dayOrders.length;
+                let returns = 0;
+
+                if (isToday) {
+                  sales = Math.max(sales, todaySales);
+                  orders = Math.max(orders, todayOrders);
+                }
+
                 const aov = orders > 0 ? Math.round(sales / orders) : 0;
 
                 days.push({
@@ -580,7 +591,9 @@ export default function DashboardPage() {
               <div className="bg-neutral-50/70 p-3 rounded-xl border border-neutral-100 flex items-center justify-between">
                 <div>
                   <span className="text-[10px] font-semibold text-neutral-400 block">Average Order Value</span>
-                  <span className="text-sm font-black text-neutral-900 mt-0.5 block">₹0</span>
+                  <span className="text-sm font-black text-neutral-900 mt-0.5 block">
+                    ₹{stats?.orders_today && stats.orders_today > 0 ? Math.round((stats.todays_sales || 0) / stats.orders_today).toLocaleString('en-IN') : '0'}
+                  </span>
                 </div>
                 <div className="p-2 bg-sky-100/60 text-sky-600 rounded-lg">
                   <BarChart2 className="w-4 h-4" />
