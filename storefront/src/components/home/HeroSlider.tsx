@@ -43,21 +43,28 @@ export const HeroSlider: React.FC = () => {
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
 
   useEffect(() => {
+    let isMounted = true;
     cmsService.getHeroBanners().then((res) => {
-      if (res.success && res.data && res.data.length > 0) {
-        const formatted = res.data.map((b) => ({
+      if (!isMounted) return;
+      const rawData = res.data || (Array.isArray(res) ? res : null);
+      if (res.success && Array.isArray(rawData) && rawData.length > 0) {
+        const formatted = rawData.map((b: any) => ({
           id: b.id,
           image: b.image_url,
           mobileImage: b.mobile_image_url || b.image_url,
           tag: b.subtitle || '',
           title: b.title || '',
           description: '',
-          buttonText: b.button_text || t('home.hero_cta'),
+          buttonText: b.button_text || t('home.hero_cta') || 'SHOP NOW',
           link: b.button_url || '/shop',
         }));
         setSlides(formatted);
       }
-    });
+    }).catch(console.error);
+
+    return () => {
+      isMounted = false;
+    };
   }, [t]);
 
   useEffect(() => {

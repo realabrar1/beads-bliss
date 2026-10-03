@@ -114,8 +114,13 @@ class CMSPublicController extends Controller
         $collectionHeroBanners = DB::table('collections')
             ->where('status', 'ACTIVE')
             ->where('show_in_hero', true)
-            ->whereNotNull('banner_url')
-            ->where('banner_url', '!=', '')
+            ->where(function ($query) {
+                $query->where(function ($q) {
+                    $q->whereNotNull('banner_url')->where('banner_url', '!=', '');
+                })->orWhere(function ($q) {
+                    $q->whereNotNull('image_url')->where('image_url', '!=', '');
+                });
+            })
             ->orderBy('sort_order', 'asc')
             ->get();
 
