@@ -1607,6 +1607,8 @@ DROP TABLE IF EXISTS `products`;
 CREATE TABLE `products` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `category_id` bigint unsigned NOT NULL,
+  `product_type` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `size_type` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `collection_id` bigint unsigned DEFAULT NULL,
   `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `slug` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
