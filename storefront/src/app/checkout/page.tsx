@@ -25,6 +25,7 @@ import { cartService, CartPayload } from '@/services/cartService';
 import { addressService, CustomerAddress } from '@/services/addressService';
 import { shippingService, ShippingMethod } from '@/services/shippingService';
 import { checkoutService } from '@/services/checkoutService';
+import { cmsService } from '@/services/cmsService';
 import { useLanguage } from '@/context/LanguageContext';
 
 export default function CheckoutPage() {
@@ -33,6 +34,10 @@ export default function CheckoutPage() {
 
   const [cart, setCart] = useState<CartPayload | null>(null);
   const [loadingCart, setLoadingCart] = useState(true);
+
+  // Payment Method Settings (Admin controlled)
+  const [codEnabled, setCodEnabled] = useState(true);
+  const [onlineEnabled, setOnlineEnabled] = useState(true);
 
   // Address State
   const [addresses, setAddresses] = useState<CustomerAddress[]>([]);
@@ -105,11 +110,27 @@ export default function CheckoutPage() {
           }
         }
 
-        const [cartRes, addrRes, shipRes] = await Promise.all([
+        const [cartRes, addrRes, shipRes, settingsRes] = await Promise.all([
           checkoutService.getSummary('', undefined, 'UPI'),
           addressService.getAddresses().catch(() => ({ success: false, data: [] })),
           shippingService.getMethods().catch(() => ({ success: false, data: { methods: [], free_shipping_threshold: 1499 } })),
+          cmsService.getSettings().catch(() => ({ success: false, data: {} })),
         ]);
+
+        if (settingsRes.success && settingsRes.data) {
+          const settingsObj: Record<string, any> = settingsRes.data;
+          const isCodOn = settingsObj.cod_enabled !== 'false' && settingsObj.cod_enabled !== false;
+          const isOnlineOn = settingsObj.online_payment_enabled !== 'false' && settingsObj.online_payment_enabled !== false;
+
+          setCodEnabled(isCodOn);
+          setOnlineEnabled(isOnlineOn);
+
+          if (!isOnlineOn && isCodOn) {
+            setPaymentOption('COD');
+          } else if (!isCodOn && isOnlineOn) {
+            setPaymentOption('UPI');
+          }
+        }
 
         if (cartRes.success && cartRes.data) {
           setCart(cartRes.data);
@@ -541,76 +562,88 @@ export default function CheckoutPage() {
               <div className="space-y-3 text-xs">
                 
                 {/* UPI Option */}
-                <label className={`block p-4 rounded-2xl border cursor-pointer transition-all ${paymentOption === 'UPI' ? 'border-[#B38548] bg-[#FAF4EB]' : 'border-[#EFE6D8]'}`}>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                      <input
-                        type="radio"
-                        name="payment"
-                        checked={paymentOption === 'UPI'}
-                        onChange={() => handlePaymentOptionChange('UPI')}
-                        className="text-[#B38548]"
-                      />
-                      <div>
-                        <span className="font-bold text-neutral-900 block">UPI</span>
-                        <span className="text-[11px] text-neutral-500">Google Pay, PhonePe, Paytm, BHIM</span>
+                {onlineEnabled && (
+                  <label className={`block p-4 rounded-2xl border cursor-pointer transition-all ${paymentOption === 'UPI' ? 'border-[#B38548] bg-[#FAF4EB]' : 'border-[#EFE6D8]'}`}>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-3">
+                        <input
+                          type="radio"
+                          name="payment"
+                          checked={paymentOption === 'UPI'}
+                          onChange={() => handlePaymentOptionChange('UPI')}
+                          className="text-[#B38548]"
+                        />
+                        <div>
+                          <span className="font-bold text-neutral-900 block">UPI</span>
+                          <span className="text-[11px] text-neutral-500">Google Pay, PhonePe, Paytm, BHIM</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-1 font-bold text-[10px] text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
+                        🎁 Free Gift Eligible
                       </div>
                     </div>
-                    <div className="flex items-center space-x-1 font-bold text-[10px] text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
-                      🎁 Free Gift Eligible
-                    </div>
-                  </div>
-                </label>
+                  </label>
+                )}
 
                 {/* Card Option */}
-                <label className={`block p-4 rounded-2xl border cursor-pointer transition-all ${paymentOption === 'CARD' ? 'border-[#B38548] bg-[#FAF4EB]' : 'border-[#EFE6D8]'}`}>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                      <input
-                        type="radio"
-                        name="payment"
-                        checked={paymentOption === 'CARD'}
-                        onChange={() => handlePaymentOptionChange('CARD')}
-                        className="text-[#B38548]"
-                      />
-                      <div>
-                        <span className="font-bold text-neutral-900 block">{t('checkout.online_payment', 'Credit / Debit Card')}</span>
-                        <span className="text-[11px] text-neutral-500">Visa, Mastercard, RuPay</span>
+                {onlineEnabled && (
+                  <label className={`block p-4 rounded-2xl border cursor-pointer transition-all ${paymentOption === 'CARD' ? 'border-[#B38548] bg-[#FAF4EB]' : 'border-[#EFE6D8]'}`}>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-3">
+                        <input
+                          type="radio"
+                          name="payment"
+                          checked={paymentOption === 'CARD'}
+                          onChange={() => handlePaymentOptionChange('CARD')}
+                          className="text-[#B38548]"
+                        />
+                        <div>
+                          <span className="font-bold text-neutral-900 block">{t('checkout.online_payment', 'Credit / Debit Card')}</span>
+                          <span className="text-[11px] text-neutral-500">Visa, Mastercard, RuPay</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-1 font-bold text-[10px] text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
+                        🎁 Free Gift Eligible
                       </div>
                     </div>
-                    <div className="flex items-center space-x-1 font-bold text-[10px] text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
-                      🎁 Free Gift Eligible
-                    </div>
-                  </div>
-                </label>
+                  </label>
+                )}
 
                 {/* COD Option */}
-                <label className={`block p-4 rounded-2xl border cursor-pointer transition-all ${paymentOption === 'COD' ? 'border-[#B38548] bg-[#FAF4EB]' : 'border-[#EFE6D8]'}`}>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                      <input
-                        type="radio"
-                        name="payment"
-                        checked={paymentOption === 'COD'}
-                        onChange={() => handlePaymentOptionChange('COD')}
-                        className="text-[#B38548]"
-                      />
-                      <div>
-                        <span className="font-bold text-neutral-900 block">{t('checkout.cod', 'Cash on Delivery (COD)')}</span>
-                        <span className="text-[11px] text-neutral-500">Pay when delivered to your address</span>
+                {codEnabled && (
+                  <label className={`block p-4 rounded-2xl border cursor-pointer transition-all ${paymentOption === 'COD' ? 'border-[#B38548] bg-[#FAF4EB]' : 'border-[#EFE6D8]'}`}>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-3">
+                        <input
+                          type="radio"
+                          name="payment"
+                          checked={paymentOption === 'COD'}
+                          onChange={() => handlePaymentOptionChange('COD')}
+                          className="text-[#B38548]"
+                        />
+                        <div>
+                          <span className="font-bold text-neutral-900 block">{t('checkout.cod', 'Cash on Delivery (COD)')}</span>
+                          <span className="text-[11px] text-neutral-500">Pay when delivered to your address</span>
+                        </div>
                       </div>
+                      {(cart?.subtotal || 0) < 500 ? (
+                        <span className="text-[10px] text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full font-semibold">
+                          No free gift under ₹500
+                        </span>
+                      ) : (
+                        <span className="text-[10px] text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full font-bold">
+                          🎁 Free Gift Unlocked
+                        </span>
+                      )}
                     </div>
-                    {(cart?.subtotal || 0) < 500 ? (
-                      <span className="text-[10px] text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full font-semibold">
-                        No free gift under ₹500
-                      </span>
-                    ) : (
-                      <span className="text-[10px] text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full font-bold">
-                        🎁 Free Gift Unlocked
-                      </span>
-                    )}
+                  </label>
+                )}
+
+                {!codEnabled && !onlineEnabled && (
+                  <div className="p-4 bg-rose-50 border border-rose-200 rounded-2xl text-rose-800 text-xs font-semibold text-center">
+                    Payment options are currently undergoing maintenance. Please try again shortly.
                   </div>
-                </label>
+                )}
               </div>
             </div>
 

@@ -213,6 +213,21 @@ class CartCheckoutService
 
             $payMethod = strtoupper($checkoutData['payment_method'] ?? 'COD');
 
+            // Authoritative server-side validation for COD & Online Payment settings
+            $codSetting = \Illuminate\Support\Facades\DB::table('settings')->where('key_name', 'cod_enabled')->value('value_content');
+            $isCodEnabled = filter_var($codSetting ?? 'true', FILTER_VALIDATE_BOOLEAN);
+
+            if ($payMethod === 'COD' && !$isCodEnabled) {
+                throw new \Symfony\Component\HttpKernel\Exception\HttpException(422, 'Cash on Delivery (COD) is currently disabled by store management. Please choose an online payment method.');
+            }
+
+            $onlineSetting = \Illuminate\Support\Facades\DB::table('settings')->where('key_name', 'online_payment_enabled')->value('value_content');
+            $isOnlineEnabled = filter_var($onlineSetting ?? 'true', FILTER_VALIDATE_BOOLEAN);
+
+            if ($payMethod !== 'COD' && !$isOnlineEnabled) {
+                throw new \Symfony\Component\HttpKernel\Exception\HttpException(422, 'Online Payment is currently disabled by store management. Please select Cash on Delivery.');
+            }
+
             $shippingMethodId = $checkoutData['shipping_method_id'] ?? null;
             $shippingCalc = $this->shippingService->calculateShipping($shippingMethodId, $netSubtotal, $payMethod);
             $shippingAmount = $shippingCalc['amount'];

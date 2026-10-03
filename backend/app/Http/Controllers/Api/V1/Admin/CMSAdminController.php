@@ -25,7 +25,8 @@ class CMSAdminController extends Controller
                 $value = asset('storage/' . ltrim($value, '/'));
             }
             $settings[$s->key_name] = $value;
-        }
+        $settings['cod_enabled'] = $settings['cod_enabled'] ?? 'true';
+        $settings['online_payment_enabled'] = $settings['online_payment_enabled'] ?? 'true';
 
         // Decode JSON settings for admin CMS loaders
         if (isset($settings['homepage_shop_categories']) && is_string($settings['homepage_shop_categories'])) {

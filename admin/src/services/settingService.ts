@@ -18,7 +18,8 @@ export interface SystemSettings {
   social_whatsapp?: string;
   social_youtube?: string;
   social_pinterest?: string;
-  social_twitter?: string;
+  cod_enabled?: string;
+  online_payment_enabled?: string;
   [key: string]: any;
 }
 

@@ -251,6 +251,106 @@ export default function SettingsPage() {
         </div>
       </Card>
 
+      {/* Payment Settings: Cash on Delivery (COD) & Online Payment Management */}
+      <Card title="Payment Settings" subtitle="Enable or Disable Cash on Delivery (COD) and Online Payment methods for customer checkout">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr className="border-b border-neutral-200 bg-neutral-50 text-neutral-600 font-bold uppercase tracking-wider">
+                <th className="py-3 px-4">Payment Method</th>
+                <th className="py-3 px-4">Status</th>
+                <th className="py-3 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-neutral-100">
+              {/* Cash on Delivery Row */}
+              <tr className="hover:bg-neutral-50/60 transition-colors">
+                <td className="py-4 px-4 font-semibold text-neutral-900">
+                  <div className="flex items-center space-x-2">
+                    <span className="text-base">💵</span>
+                    <div>
+                      <span className="block font-bold">Cash on Delivery (COD)</span>
+                      <span className="text-[11px] text-neutral-500 font-normal">Allow customers to pay cash when order is delivered</span>
+                    </div>
+                  </div>
+                </td>
+                <td className="py-4 px-4">
+                  {settings.cod_enabled !== 'false' ? (
+                    <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span>🟢</span>
+                      <span>Enabled</span>
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                      <span>🔴</span>
+                      <span>Disabled</span>
+                    </span>
+                  )}
+                </td>
+                <td className="py-4 px-4 text-right">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const nextVal = settings.cod_enabled === 'false' ? 'true' : 'false';
+                      setSettings({ ...settings, cod_enabled: nextVal });
+                    }}
+                    className={`px-4 py-2 rounded-xl font-bold text-xs transition-all shadow-2xs ${
+                      settings.cod_enabled !== 'false'
+                        ? 'bg-rose-100 text-rose-800 hover:bg-rose-200 border border-rose-300'
+                        : 'bg-emerald-600 text-white hover:bg-emerald-700 border border-emerald-700'
+                    }`}
+                  >
+                    {settings.cod_enabled !== 'false' ? 'Disable COD' : 'Enable COD'}
+                  </button>
+                </td>
+              </tr>
+
+              {/* Online Payment Row */}
+              <tr className="hover:bg-neutral-50/60 transition-colors">
+                <td className="py-4 px-4 font-semibold text-neutral-900">
+                  <div className="flex items-center space-x-2">
+                    <span className="text-base">💳</span>
+                    <div>
+                      <span className="block font-bold">Online Payment</span>
+                      <span className="text-[11px] text-neutral-500 font-normal">Accept UPI, Credit/Debit Cards & NetBanking via Razorpay</span>
+                    </div>
+                  </div>
+                </td>
+                <td className="py-4 px-4">
+                  {settings.online_payment_enabled !== 'false' ? (
+                    <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span>🟢</span>
+                      <span>Enabled</span>
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                      <span>🔴</span>
+                      <span>Disabled</span>
+                    </span>
+                  )}
+                </td>
+                <td className="py-4 px-4 text-right">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const nextVal = settings.online_payment_enabled === 'false' ? 'true' : 'false';
+                      setSettings({ ...settings, online_payment_enabled: nextVal });
+                    }}
+                    className={`px-4 py-2 rounded-xl font-bold text-xs transition-all shadow-2xs ${
+                      settings.online_payment_enabled !== 'false'
+                        ? 'bg-rose-100 text-rose-800 hover:bg-rose-200 border border-rose-300'
+                        : 'bg-emerald-600 text-white hover:bg-emerald-700 border border-emerald-700'
+                    }`}
+                  >
+                    {settings.online_payment_enabled !== 'false' ? 'Disable Online Payment' : 'Enable Online Payment'}
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </Card>
+
       {/* Announcement Bar & Shipping Threshold */}
       <Card title="Announcement Bar & Shipping Rules">
         <div className="space-y-4">
