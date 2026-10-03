@@ -13,8 +13,9 @@ import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
 import { useToast } from '@/components/ui/Toast';
-import { ChevronDown, ChevronUp, ImagePlus, Trash2, ArrowLeft, CheckCircle2, Plus, Sparkles, Palette, Layers } from 'lucide-react';
+import { ChevronDown, ChevronUp, ImagePlus, Trash2, ArrowLeft, Plus, Sparkles, Palette, Layers } from 'lucide-react';
 import Link from 'next/link';
+import { JEWELLERY_PRODUCT_TYPES, getProductTypeConfig } from '@/utils/jewellerySizes';
 
 export interface ColorGroup {
   id: string;
@@ -34,18 +35,14 @@ export interface SizeStockItem {
 }
 
 const PRESET_COLORS = [
-  { name: 'Royal Blue', code: '#002366' },
+  { name: 'Royal Gold', code: '#D4AF37' },
+  { name: 'Rose Gold', code: '#B76E79' },
+  { name: 'Silver / Rhodium', code: '#C0C0C0' },
+  { name: 'Antique Gold', code: '#996515' },
+  { name: 'Kundan Green', code: '#2E7D32' },
   { name: 'Ruby Red', code: '#E0115F' },
-  { name: 'Emerald Green', code: '#2E7D32' },
-  { name: 'Mustard Yellow', code: '#FBC02D' },
-  { name: 'Black', code: '#000000' },
-  { name: 'Ivory White', code: '#FFFFFF' },
-  { name: 'Blush Pink', code: '#FF69B4' },
-  { name: 'Gold', code: '#D4AF37' },
-  { name: 'Beige', code: '#E6D7C3' },
-  { name: 'Maroon', code: '#800000' },
-  { name: 'Navy Blue', code: '#000080' },
-  { name: 'Purple', code: '#7B1FA2' },
+  { name: 'Pearl White', code: '#F8F6F0' },
+  { name: 'Midnight Black', code: '#000000' },
 ];
 
 export default function AddProductPage() {
@@ -90,14 +87,15 @@ export default function AddProductPage() {
     seo_description: '',
   });
 
+  // Jewellery Product Type & Size State
+  const [productType, setProductType] = useState<string>('ring');
+  const [sizes, setSizes] = useState<string[]>(['6', '7', '8']);
+  const [customSizeInput, setCustomSizeInput] = useState('');
+
   // Colors & Images State
   const [colorGroups, setColorGroups] = useState<ColorGroup[]>([
-    { id: '1', name: 'Royal Blue', code: '#002366', images: [] },
+    { id: '1', name: 'Royal Gold', code: '#D4AF37', images: [] },
   ]);
-
-  // Sizes State
-  const [sizes, setSizes] = useState<string[]>(['S', 'M', 'L', 'XL']);
-  const [customSizeInput, setCustomSizeInput] = useState('');
 
   // New Custom Color Inputs
   const [customColorName, setCustomColorName] = useState('');
@@ -105,6 +103,8 @@ export default function AddProductPage() {
 
   // Matrix Stock Data
   const [matrixData, setMatrixData] = useState<{ [key: string]: { price: number; mrp: number; stock: number; sku: string } }>({});
+
+  const typeConfig = getProductTypeConfig(productType);
 
   useEffect(() => {
     categoryService
@@ -128,6 +128,26 @@ export default function AddProductPage() {
       });
   }, []);
 
+  const handleProductTypeChange = (newType: string) => {
+    setProductType(newType);
+    const cfg = getProductTypeConfig(newType);
+    if (cfg.sizeType === 'one_size') {
+      setSizes(['One Size']);
+    } else if (cfg.sizeType === 'ring_size') {
+      setSizes(['6', '7', '8']);
+    } else if (cfg.sizeType === 'bracelet_size') {
+      setSizes(['7"', '7.5"']);
+    } else if (cfg.sizeType === 'necklace_length' || cfg.sizeType === 'chain_length') {
+      setSizes(['16"', '18"']);
+    } else if (cfg.sizeType === 'choker_length') {
+      setSizes(['14"', '16"']);
+    } else if (cfg.sizeType === 'anklet_size') {
+      setSizes(['8"', '9"']);
+    } else {
+      setSizes(cfg.defaultSizes);
+    }
+  };
+
   // Update Matrix Data when colors or sizes change
   useEffect(() => {
     const newMatrix: { [key: string]: { price: number; mrp: number; stock: number; sku: string } } = { ...matrixData };
@@ -140,7 +160,7 @@ export default function AddProductPage() {
         if (!newMatrix[key]) {
           const colorClean = c.name.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
           const sizeClean = sz.toUpperCase().replace(/[^A-Z0-9]/g, '');
-          const sku = `FEM-${colorClean}-${sizeClean}-${Math.floor(100 + Math.random() * 900)}`;
+          const sku = `ARL-${colorClean}-${sizeClean || 'ONE'}-${Math.floor(100 + Math.random() * 900)}`;
           newMatrix[key] = {
             price: basePrice,
             mrp: baseMrp,
@@ -174,6 +194,16 @@ export default function AddProductPage() {
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/(^-|-$)+/g, '');
     setFormData((prev) => ({ ...prev, name, slug }));
+
+    // Auto-detect product type from name if possible
+    const lower = name.toLowerCase();
+    if (lower.includes('ring')) handleProductTypeChange('ring');
+    else if (lower.includes('bracelet') || lower.includes('bangle')) handleProductTypeChange('bracelet');
+    else if (lower.includes('necklace')) handleProductTypeChange('necklace');
+    else if (lower.includes('chain')) handleProductTypeChange('chain');
+    else if (lower.includes('anklet')) handleProductTypeChange('anklet');
+    else if (lower.includes('choker')) handleProductTypeChange('choker');
+    else if (lower.includes('earring') || lower.includes('jhumka') || lower.includes('stud') || lower.includes('hoop')) handleProductTypeChange('earrings');
   };
 
   // Color Group Handlers
@@ -237,7 +267,7 @@ export default function AddProductPage() {
             prev.map((cg) => (cg.id === colorId ? { ...cg, images: cg.images.filter((img) => img.url !== localPreviewUrl) } : cg))
           );
         }
-      } catch (err) {
+      } catch {
         showToast('Image upload failed.', 'error');
         setColorGroups((prev) =>
           prev.map((cg) => (cg.id === colorId ? { ...cg, images: cg.images.filter((img) => img.url !== localPreviewUrl) } : cg))
@@ -253,8 +283,8 @@ export default function AddProductPage() {
   };
 
   // Size Handlers
-  const addSize = (sizeName?: string) => {
-    const sz = (sizeName || customSizeInput).trim();
+  const addCustomSize = () => {
+    const sz = customSizeInput.trim();
     if (!sz) return;
     if (sizes.includes(sz)) {
       showToast(`Size "${sz}" already exists.`, 'error');
@@ -265,12 +295,16 @@ export default function AddProductPage() {
     showToast(`Added size "${sz}".`, 'success');
   };
 
-  const removeSize = (sz: string) => {
-    if (sizes.length <= 1) {
-      showToast('Product must have at least 1 size.', 'error');
-      return;
+  const toggleSizeCheckbox = (sz: string) => {
+    if (sizes.includes(sz)) {
+      if (sizes.length <= 1) {
+        showToast('At least 1 size option must be selected.', 'error');
+        return;
+      }
+      setSizes((prev) => prev.filter((s) => s !== sz));
+    } else {
+      setSizes((prev) => [...prev, sz]);
     }
-    setSizes((prev) => prev.filter((s) => s !== sz));
   };
 
   const handleMatrixChange = (key: string, field: 'price' | 'mrp' | 'stock' | 'sku', value: any) => {
@@ -309,14 +343,14 @@ export default function AddProductPage() {
     setIsSubmitting(true);
     try {
       const uniqueSuffix = Date.now().toString().slice(-6);
-      const mainSku = `FMR-${formData.slug ? formData.slug.toUpperCase().slice(0, 10) : 'PROD'}-${uniqueSuffix}`;
+      const mainSku = `ARL-${formData.slug ? formData.slug.toUpperCase().slice(0, 10) : 'PROD'}-${uniqueSuffix}`;
 
       // Build compiled images payload
       const allImagesPayload: { image_url: string; color_name: string; is_primary: boolean; sort_order: number }[] = [];
       let sortCounter = 1;
 
       colorGroups.forEach((cg) => {
-        cg.images.forEach((img, idx) => {
+        cg.images.forEach((img) => {
           allImagesPayload.push({
             image_url: img.url,
             color_name: cg.name,
@@ -326,7 +360,7 @@ export default function AddProductPage() {
         });
       });
 
-      // Build compiled variants payload (Color + Size matrix)
+      // Build compiled variants payload (Color + Jewellery Size matrix)
       const allVariantsPayload: any[] = [];
       colorGroups.forEach((cg) => {
         sizes.forEach((sz) => {
@@ -335,11 +369,11 @@ export default function AddProductPage() {
             price: Number(formData.price) || 1499,
             mrp: Number(formData.mrp) || 1999,
             stock: 20,
-            sku: `${mainSku}-${cg.name.toUpperCase().slice(0, 3)}-${sz.toUpperCase()}`,
+            sku: `${mainSku}-${cg.name.toUpperCase().slice(0, 3)}-${sz.toUpperCase().replace(/[^A-Z0-9]/g, '')}`,
           };
 
           allVariantsPayload.push({
-            sku: item.sku || `${mainSku}-${cg.name.toUpperCase().slice(0, 3)}-${sz.toUpperCase()}`,
+            sku: item.sku || `${mainSku}-${cg.name.toUpperCase().slice(0, 3)}-${sz.toUpperCase().replace(/[^A-Z0-9]/g, '')}`,
             color: cg.name,
             color_code: cg.code,
             size: sz,
@@ -355,6 +389,8 @@ export default function AddProductPage() {
         name: formData.name,
         slug: formData.slug || `product-${uniqueSuffix}`,
         category_id: Number(formData.category_id),
+        product_type: productType,
+        size_type: typeConfig.sizeType,
         collection_ids: selectedCollectionIds,
         description: formData.description,
         short_description: formData.short_description,
@@ -373,7 +409,7 @@ export default function AddProductPage() {
 
       const res = await productService.createProduct(payload);
       if (res.success) {
-        showToast('Product with Color Variants created successfully!', 'success');
+        showToast('Jewellery product created successfully!', 'success');
         router.push('/dashboard/products');
       } else {
         const errorMsg = res.errors
@@ -398,8 +434,8 @@ export default function AddProductPage() {
           </Button>
         </Link>
         <div>
-          <h1 className="text-xl font-black text-neutral-900 tracking-tight">Add New Product with Color Variants</h1>
-          <p className="text-xs text-neutral-500">Configure color options, separate color photos &amp; Color+Size stock matrix</p>
+          <h1 className="text-xl font-black text-neutral-900 tracking-tight">Add New Jewellery Product</h1>
+          <p className="text-xs text-neutral-500">Configure jewellery type, sizing rules &amp; color variant photos</p>
         </div>
       </div>
 
@@ -411,7 +447,7 @@ export default function AddProductPage() {
             onClick={() => toggleSection('basic')}
             className="w-full flex items-center justify-between font-bold text-base text-neutral-900 border-b border-neutral-100 pb-3"
           >
-            <span>1. Basic Product Details</span>
+            <span>1. Basic Product &amp; Jewellery Type</span>
             {openSections.basic ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
           </button>
 
@@ -419,7 +455,7 @@ export default function AddProductPage() {
             <div className="space-y-4 pt-4">
               <Input
                 label="Product Name"
-                placeholder="e.g. Designer Anarkali Suit Set"
+                placeholder="e.g. Royal Kundan Choker Set, Solitaire Diamond Ring"
                 value={formData.name}
                 onChange={handleNameChange}
                 required
@@ -442,15 +478,29 @@ export default function AddProductPage() {
                 />
               </div>
 
+              {/* Product Type (Jewellery Sizing System) Dropdown */}
+              <div className="p-3.5 bg-[#FAF6F0] rounded-xl border border-[#B38548]/30 space-y-1.5">
+                <Select
+                  label="Product Type / Sizing System"
+                  options={JEWELLERY_PRODUCT_TYPES.map((pt) => ({
+                    value: pt.id,
+                    label: `${pt.name} — (${pt.sizeTypeName})`,
+                  }))}
+                  value={productType}
+                  onChange={(e) => handleProductTypeChange(e.target.value)}
+                  required
+                />
+                <p className="text-[11px] text-neutral-500">
+                  Selecting <strong className="text-[#B38548]">{typeConfig.name}</strong> will dynamically show only {typeConfig.sizeTypeName} options in the store.
+                </p>
+              </div>
+
               {/* Collections Multi-Select Checklist */}
-              <div className="space-y-2 p-3 bg-[#FAF6F0] rounded-xl border border-[#B38548]/30">
+              <div className="space-y-2 p-3 bg-neutral-50 rounded-xl border border-neutral-200">
                 <label className="font-bold text-xs text-neutral-900 flex items-center space-x-1.5">
                   <Layers className="w-4 h-4 text-[#B38548]" />
-                  <span>Assigned Collections (Select Multiple)</span>
+                  <span>Assigned Collections</span>
                 </label>
-                <p className="text-[11px] text-neutral-500">
-                  Select all collections this product should belong to (e.g. Earrings, Diwali Edit, New Arrivals, Best Sellers).
-                </p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">
                   {collections.map((col) => {
                     const isChecked = selectedCollectionIds.includes(col.id);
@@ -500,17 +550,17 @@ export default function AddProductPage() {
               </div>
 
               <Textarea
-                label="Short Description (Summary)"
+                label="Short Description"
                 rows={2}
-                placeholder="Brief highlight displayed on catalog cards..."
+                placeholder="Brief summary shown on product cards..."
                 value={formData.short_description}
                 onChange={(e) => setFormData((p) => ({ ...p, short_description: e.target.value }))}
               />
 
               <Textarea
-                label="Full Product Description & Care Info"
+                label="Full Product Description &amp; Care Details"
                 rows={4}
-                placeholder="Detailed fabric info, embroidery specifications, washing care..."
+                placeholder="Metals, gemstones, plating details, and jewellery care guidance..."
                 value={formData.description}
                 onChange={(e) => setFormData((p) => ({ ...p, description: e.target.value }))}
               />
@@ -541,7 +591,7 @@ export default function AddProductPage() {
                 />
 
                 <Input
-                  label="Base Maximum Retail Price (MRP ₹)"
+                  label="Base MRP (₹)"
                   type="number"
                   value={formData.mrp}
                   onChange={(e) => setFormData((p) => ({ ...p, mrp: e.target.value }))}
@@ -593,7 +643,7 @@ export default function AddProductPage() {
           >
             <div className="flex items-center space-x-2">
               <Palette className="w-5 h-5 text-[#B38548]" />
-              <span>3. Color Variants &amp; Separate Color Photos</span>
+              <span>3. Color Variants &amp; Product Photos</span>
               <span className="text-xs bg-[#B38548] text-white px-2 py-0.5 rounded-full font-bold">
                 {colorGroups.length} {colorGroups.length === 1 ? 'Color' : 'Colors'}
               </span>
@@ -607,7 +657,7 @@ export default function AddProductPage() {
               <div className="p-3.5 bg-neutral-50 rounded-2xl border border-neutral-200 space-y-2 text-xs">
                 <span className="font-bold text-neutral-900 flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4 text-[#B38548]" />
-                  Click to Add Popular Color Options:
+                  Click to Add Jewellery Color Option:
                 </span>
                 <div className="flex flex-wrap gap-2 pt-1">
                   {PRESET_COLORS.map((pc) => (
@@ -680,10 +730,10 @@ export default function AddProductPage() {
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
                         <label className="text-xs font-bold text-neutral-700 block">
-                          Upload Product Photos for <span className="text-[#B38548] font-black">{cg.name}</span>:
+                          Upload Photos for <span className="text-[#B38548] font-black">{cg.name}</span>:
                         </label>
                         <span className="text-[10px] text-neutral-500 font-semibold">
-                          1st Photo = Main Template | 2nd Photo = Hover View
+                          1st Photo = Main | 2nd Photo = Hover
                         </span>
                       </div>
 
@@ -698,21 +748,6 @@ export default function AddProductPage() {
                             >
                               <Trash2 className="w-3 h-3" />
                             </button>
-                            {idx === 0 && (
-                              <span className="absolute bottom-1.5 left-1.5 bg-[#B38548] text-white text-[9px] font-black px-1.5 py-0.5 rounded shadow">
-                                1ST: MAIN
-                              </span>
-                            )}
-                            {idx === 1 && (
-                              <span className="absolute bottom-1.5 left-1.5 bg-neutral-900 text-white text-[9px] font-black px-1.5 py-0.5 rounded shadow">
-                                2ND: HOVER
-                              </span>
-                            )}
-                            {idx > 1 && (
-                              <span className="absolute bottom-1.5 left-1.5 bg-neutral-700/80 text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow">
-                                #{idx + 1}
-                              </span>
-                            )}
                           </div>
                         ))}
 
@@ -736,7 +771,7 @@ export default function AddProductPage() {
           )}
         </Card>
 
-        {/* 4. Color + Size Stock Matrix Table */}
+        {/* 4. Jewellery Size Selection & Stock Matrix Table */}
         <Card className="!p-4 sm:!p-6">
           <button
             type="button"
@@ -744,7 +779,7 @@ export default function AddProductPage() {
             className="w-full flex items-center justify-between font-bold text-base text-neutral-900 border-b border-neutral-100 pb-3"
           >
             <div className="flex items-center space-x-2">
-              <span>4. Stock &amp; Price Matrix (Color + Size Combinations)</span>
+              <span>4. Jewellery Sizes &amp; Stock Matrix</span>
               <span className="text-xs bg-emerald-700 text-white px-2 py-0.5 rounded-full font-bold">
                 {colorGroups.length * sizes.length} Variants
               </span>
@@ -754,37 +789,67 @@ export default function AddProductPage() {
 
           {openSections.matrix && (
             <div className="space-y-6 pt-4 text-xs">
-              {/* Size Selector Strip */}
-              <div className="p-3.5 bg-neutral-50 rounded-2xl border border-neutral-200 space-y-2">
-                <span className="font-bold text-neutral-900 block">Clothing Sizes Available:</span>
-                <div className="flex flex-wrap gap-2">
-                  {sizes.map((sz) => (
-                    <span key={sz} className="px-3 py-1 bg-white border border-neutral-300 rounded-xl font-bold flex items-center space-x-1.5">
-                      <span>{sz}</span>
-                      {sizes.length > 1 && (
-                        <button type="button" onClick={() => removeSize(sz)} className="text-neutral-400 hover:text-rose-600">
-                          ×
-                        </button>
-                      )}
-                    </span>
-                  ))}
+              {/* Dynamic Jewellery Size Selection Box */}
+              <div className="p-4 bg-[#FAF6F0] rounded-2xl border border-[#B38548]/30 space-y-3">
+                <div className="flex items-center justify-between border-b border-[#B38548]/20 pb-2">
+                  <span className="font-bold text-sm text-neutral-900">
+                    Available {typeConfig.sizeTypeName}s ({typeConfig.name}):
+                  </span>
+                  <span className="text-[11px] text-[#B38548] font-bold">
+                    Select sizes available for this item
+                  </span>
                 </div>
 
-                <div className="flex items-center gap-2 pt-2">
-                  <input
-                    type="text"
-                    placeholder="Add size (e.g. S, M, L, XL, XXL)..."
-                    value={customSizeInput}
-                    onChange={(e) => setCustomSizeInput(e.target.value)}
-                    className="flex-1 px-3 py-1.5 bg-white border border-neutral-300 rounded-xl font-bold text-xs"
-                  />
-                  <Button type="button" size="sm" onClick={() => addSize()} leftIcon={<Plus className="w-3.5 h-3.5" />}>
-                    Add Size
-                  </Button>
-                </div>
+                {typeConfig.sizeType === 'one_size' ? (
+                  <div className="flex items-center space-x-2 py-1">
+                    <span className="px-3 py-1.5 bg-[#B38548] text-white rounded-xl font-bold text-xs shadow-xs">
+                      One Size
+                    </span>
+                    <span className="text-xs text-neutral-600 font-medium">
+                      (No size selection required for customer)
+                    </span>
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap gap-2.5 pt-1">
+                    {typeConfig.defaultSizes.map((sz) => {
+                      const isChecked = sizes.includes(sz);
+                      return (
+                        <button
+                          key={sz}
+                          type="button"
+                          onClick={() => toggleSizeCheckbox(sz)}
+                          className={`px-3.5 py-1.5 rounded-xl border text-xs font-bold transition-all flex items-center space-x-2 ${
+                            isChecked
+                              ? 'bg-[#B38548] text-white border-[#B38548] shadow-xs'
+                              : 'bg-white text-neutral-700 border-neutral-300 hover:border-[#B38548]'
+                          }`}
+                        >
+                          <span>{isChecked ? '☑' : '☐'}</span>
+                          <span>{sz}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {/* Custom Size Addition if applicable */}
+                {typeConfig.sizeType === 'custom' && (
+                  <div className="flex items-center gap-2 pt-2 border-t border-[#B38548]/20">
+                    <input
+                      type="text"
+                      placeholder="Enter custom size (e.g. 17 cm, 42 cm)..."
+                      value={customSizeInput}
+                      onChange={(e) => setCustomSizeInput(e.target.value)}
+                      className="flex-1 px-3 py-1.5 bg-white border border-neutral-300 rounded-xl font-bold text-xs"
+                    />
+                    <Button type="button" size="sm" onClick={addCustomSize} leftIcon={<Plus className="w-3.5 h-3.5" />}>
+                      Add Size
+                    </Button>
+                  </div>
+                )}
               </div>
 
-              {/* Apply Bulk Stock Tool */}
+              {/* Bulk Stock Tool */}
               <div className="flex items-center justify-between p-3 bg-emerald-50 rounded-xl border border-emerald-200">
                 <span className="font-bold text-emerald-900">Bulk Stock Tool:</span>
                 <div className="flex items-center space-x-2">
@@ -805,87 +870,91 @@ export default function AddProductPage() {
                 </div>
               </div>
 
-              {/* Color + Size Combination Stock Matrix */}
-              <div className="space-y-6">
-                {colorGroups.map((cg) => (
-                  <div key={cg.id} className="border border-neutral-200 rounded-2xl overflow-hidden">
-                    <div className="bg-neutral-100 px-4 py-2.5 border-b border-neutral-200 flex items-center justify-between">
-                      <div className="flex items-center space-x-2">
-                        <span className="w-3.5 h-3.5 rounded-full border border-black/20" style={{ backgroundColor: cg.code }} />
-                        <span className="font-bold text-neutral-900">{cg.name} Inventory Matrix</span>
-                      </div>
-                    </div>
-
-                    <div className="divide-y divide-neutral-200 bg-white">
-                      {sizes.map((sz) => {
+              {/* Matrix Table */}
+              <div className="overflow-x-auto border border-neutral-200 rounded-2xl">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-neutral-100 text-neutral-700 font-bold border-b border-neutral-200">
+                      <th className="p-3">Color</th>
+                      <th className="p-3">Size ({typeConfig.sizeTypeName})</th>
+                      <th className="p-3">SKU</th>
+                      <th className="p-3">Selling Price (₹)</th>
+                      <th className="p-3">MRP (₹)</th>
+                      <th className="p-3">Stock Qty</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {colorGroups.flatMap((cg) =>
+                      sizes.map((sz) => {
                         const key = `${cg.name}_${sz}`;
-                        const item = matrixData[key] || { price: 1499, mrp: 1999, stock: 20, sku: '' };
-                        return (
-                          <div key={sz} className="p-3 grid grid-cols-2 sm:grid-cols-5 gap-3 items-center">
-                            <div>
-                              <span className="text-[10px] font-bold text-neutral-400 block uppercase">Combination</span>
-                              <span className="font-bold text-neutral-900">{cg.name} / {sz}</span>
-                            </div>
+                        const item = matrixData[key] || {
+                          price: Number(formData.price) || 1499,
+                          mrp: Number(formData.mrp) || 1999,
+                          stock: 20,
+                          sku: '',
+                        };
 
-                            <div>
-                              <span className="text-[10px] font-bold text-neutral-400 block uppercase">SKU Code</span>
+                        return (
+                          <tr key={key} className="border-b border-neutral-100 hover:bg-neutral-50/80">
+                            <td className="p-3 font-bold">
+                              <div className="flex items-center space-x-2">
+                                <span className="w-3.5 h-3.5 rounded-full border border-black/20" style={{ backgroundColor: cg.code }} />
+                                <span>{cg.name}</span>
+                              </div>
+                            </td>
+                            <td className="p-3 font-bold text-[#B38548]">{sz}</td>
+                            <td className="p-3">
                               <input
                                 type="text"
                                 value={item.sku}
                                 onChange={(e) => handleMatrixChange(key, 'sku', e.target.value)}
-                                className="w-full p-1.5 bg-neutral-50 border border-neutral-300 rounded font-mono text-[11px]"
+                                className="w-36 px-2 py-1 bg-white border border-neutral-300 rounded font-mono text-[11px]"
                               />
-                            </div>
-
-                            <div>
-                              <span className="text-[10px] font-bold text-neutral-400 block uppercase">Price (₹)</span>
+                            </td>
+                            <td className="p-3">
                               <input
                                 type="number"
                                 value={item.price}
                                 onChange={(e) => handleMatrixChange(key, 'price', Number(e.target.value))}
-                                className="w-full p-1.5 bg-white border border-neutral-300 rounded font-bold"
+                                className="w-24 px-2 py-1 bg-white border border-neutral-300 rounded font-bold"
                               />
-                            </div>
-
-                            <div>
-                              <span className="text-[10px] font-bold text-neutral-400 block uppercase">MRP (₹)</span>
+                            </td>
+                            <td className="p-3">
                               <input
                                 type="number"
                                 value={item.mrp}
                                 onChange={(e) => handleMatrixChange(key, 'mrp', Number(e.target.value))}
-                                className="w-full p-1.5 bg-white border border-neutral-300 rounded"
+                                className="w-24 px-2 py-1 bg-white border border-neutral-300 rounded"
                               />
-                            </div>
-
-                            <div>
-                              <span className="text-[10px] font-bold text-neutral-400 block uppercase">Stock Qty</span>
+                            </td>
+                            <td className="p-3">
                               <input
                                 type="number"
                                 value={item.stock}
                                 onChange={(e) => handleMatrixChange(key, 'stock', Number(e.target.value))}
-                                className="w-full p-1.5 bg-white border border-neutral-300 rounded font-bold text-emerald-700"
+                                className="w-20 px-2 py-1 bg-white border border-neutral-300 rounded font-bold"
                               />
-                            </div>
-                          </div>
+                            </td>
+                          </tr>
                         );
-                      })}
-                    </div>
-                  </div>
-                ))}
+                      })
+                    )}
+                  </tbody>
+                </table>
               </div>
             </div>
           )}
         </Card>
 
-        {/* Sticky Mobile/Desktop Action Bar */}
-        <div className="fixed bottom-14 lg:bottom-4 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-neutral-200 px-4 py-3 shadow-2xl flex items-center justify-end space-x-3">
+        {/* Submit Actions */}
+        <div className="flex justify-end space-x-3 pt-4">
           <Link href="/dashboard/products">
-            <Button variant="outline" size="sm">
+            <Button type="button" variant="outline">
               Cancel
             </Button>
           </Link>
-          <Button type="submit" isLoading={isSubmitting} size="sm" leftIcon={<CheckCircle2 className="w-4 h-4" />}>
-            Publish Product with Colors
+          <Button type="submit" isLoading={isSubmitting} leftIcon={<Sparkles className="w-4 h-4" />}>
+            Save Jewellery Product
           </Button>
         </div>
       </form>

@@ -163,7 +163,7 @@ function OrderSuccessContent() {
                         <div className="flex-1 min-w-0 text-xs">
                           <h4 className="font-bold text-neutral-900 truncate">{item.product_name_snapshot}</h4>
                           <p className="text-[11px] text-neutral-500 mt-0.5">
-                            Size: {item.size_snapshot || 'Standard'} {item.color_snapshot ? `| ${item.color_snapshot}` : ''}
+                            Color: {item.color_snapshot || 'Standard'} | Size: {item.size_snapshot || 'One Size'}
                           </p>
                           <p className="text-[11px] text-neutral-500">Qty: {item.quantity}</p>
                         </div>

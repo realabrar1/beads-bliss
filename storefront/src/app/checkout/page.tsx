@@ -794,7 +794,7 @@ export default function CheckoutPage() {
                       <div className="flex-1 text-xs">
                         <h3 className="font-bold text-neutral-900 line-clamp-1">{item.product_name}</h3>
                         <p className="text-[11px] text-neutral-500 mt-0.5">
-                          {item.color || 'Standard'} / {item.size || 'M'}
+                          Color: {item.color || 'Standard'} | Size: {item.size || 'One Size'}
                         </p>
                         <p className="text-[11px] text-neutral-500">Qty: {item.quantity}</p>
                       </div>

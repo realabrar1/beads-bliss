@@ -126,7 +126,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
               <div className="py-16 text-center">
                 <ShoppingBag className="w-14 h-14 text-gray-300 mx-auto mb-3" />
                 <p className="text-gray-900 font-bold text-base mb-1">Your bag is empty</p>
-                <p className="text-xs sm:text-sm text-gray-500 mb-6">Explore our ethnic & western collections to add items.</p>
+                <p className="text-xs sm:text-sm text-gray-500 mb-6">Explore our jewellery and accessories collections to add items.</p>
                 <button
                   onClick={onClose}
                   className="inline-flex items-center px-6 py-2.5 text-xs sm:text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-full transition-colors"

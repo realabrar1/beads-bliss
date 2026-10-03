@@ -19,6 +19,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { Modal } from '@/components/ui/Modal';
 import { useToast } from '@/components/ui/Toast';
 import { ArrowLeft, Plus, Sparkles, Trash2, Edit3, Save, Layers, Upload, ImagePlus, CheckCircle2 } from 'lucide-react';
+import { JEWELLERY_PRODUCT_TYPES, getProductTypeConfig } from '@/utils/jewellerySizes';
 
 export default function EditProductClient() {
   const params = useParams();
@@ -35,6 +36,10 @@ export default function EditProductClient() {
   const [isSavingProduct, setIsSavingProduct] = useState(false);
   const [isUploadingImage, setIsUploadingImage] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Jewellery Sizing State
+  const [productType, setProductType] = useState<string>('ring');
+  const typeConfig = getProductTypeConfig(productType);
 
   // Form Fields
   const [formData, setFormData] = useState({
@@ -109,6 +114,17 @@ export default function EditProductClient() {
           description: p.description || '',
           short_description: p.short_description || '',
         });
+
+        if (p.product_type) {
+          setProductType(p.product_type);
+          if (p.variants && p.variants.length > 0) {
+            const existingSizes = Array.from(new Set(p.variants.map((v) => v.size)));
+            setSelectedSizes(existingSizes);
+          } else {
+            const cfg = getProductTypeConfig(p.product_type);
+            setSelectedSizes(cfg.defaultSizes);
+          }
+        }
 
         if (p.images && p.images.length > 0) {
           setProductImages(
@@ -190,6 +206,8 @@ export default function EditProductClient() {
           brand: formData.brand,
           gender: formData.gender,
           status: formData.status,
+          product_type: productType,
+          size_type: typeConfig.sizeType,
           category_id: formData.category_id ? Number(formData.category_id) : null,
           collection_ids: selectedCollectionIds,
           description: formData.description,
@@ -372,6 +390,20 @@ export default function EditProductClient() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <Select
+              label="Product Type (Sizing System)"
+              value={productType}
+              onChange={(e) => {
+                setProductType(e.target.value);
+                const cfg = getProductTypeConfig(e.target.value);
+                setSelectedSizes(cfg.defaultSizes);
+              }}
+              options={JEWELLERY_PRODUCT_TYPES.map((pt) => ({
+                label: `${pt.name} — (${pt.sizeTypeName})`,
+                value: pt.id,
+              }))}
+              required
+            />
             <Select
               label="Category"
               value={formData.category_id}
@@ -638,16 +670,18 @@ export default function EditProductClient() {
           />
 
           <div>
-            <label className="block text-xs font-bold text-neutral-700 mb-1">Select Available Sizes</label>
+            <label className="block text-xs font-bold text-neutral-700 mb-1">
+              Select Available {typeConfig.sizeTypeName}s ({typeConfig.name})
+            </label>
             <div className="flex flex-wrap gap-2">
-              {['XS', 'S', 'M', 'L', 'XL', 'XXL', 'FREE SIZE'].map((sz) => (
+              {typeConfig.defaultSizes.map((sz) => (
                 <button
                   key={sz}
                   type="button"
                   onClick={() => toggleSize(sz)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
                     selectedSizes.includes(sz)
-                      ? 'bg-black text-white border-black'
+                      ? 'bg-[#B38548] text-white border-[#B38548]'
                       : 'bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100'
                   }`}
                 >

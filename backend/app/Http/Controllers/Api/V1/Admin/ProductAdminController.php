@@ -71,6 +71,8 @@ class ProductAdminController extends Controller
     {
         $request->validate([
             'category_id' => 'required|exists:categories,id',
+            'product_type' => 'nullable|string|max:50',
+            'size_type' => 'nullable|string|max:50',
             'name' => 'required|string|max:255',
             'sku' => 'required|string|unique:products,sku',
             'brand' => 'nullable|string|max:100',
@@ -87,6 +89,8 @@ class ProductAdminController extends Controller
 
         $product = Product::create([
             'category_id' => $request->input('category_id'),
+            'product_type' => $request->input('product_type', 'earrings'),
+            'size_type' => $request->input('size_type', 'one_size'),
             'name' => $request->input('name'),
             'slug' => Str::slug($request->input('name')) . '-' . Str::random(5),
             'sku' => $request->input('sku'),
@@ -104,11 +108,11 @@ class ProductAdminController extends Controller
         // Attach variants if provided
         if ($request->has('variants') && is_array($request->input('variants'))) {
             foreach ($request->input('variants') as $v) {
-                $varSku = !empty($v['sku']) ? $v['sku'] : ($product->sku . '-' . Str::slug($v['color'] ?? 'MULTI') . '-' . strtoupper($v['size'] ?? 'FREE') . '-' . Str::random(3));
+                $varSku = !empty($v['sku']) ? $v['sku'] : ($product->sku . '-' . Str::slug($v['color'] ?? 'MULTI') . '-' . strtoupper(Str::slug($v['size'] ?? 'ONE-SIZE')) . '-' . Str::random(3));
                 $variant = ProductVariant::create([
                     'product_id' => $product->id,
                     'sku' => $varSku,
-                    'size' => $v['size'] ?? 'Free Size',
+                    'size' => $v['size'] ?? 'One Size',
                     'color' => $v['color'] ?? 'Multicolor',
                     'color_code' => $v['color_code'] ?? null,
                     'mrp' => $v['mrp'] ?? 1999,
@@ -143,6 +147,8 @@ class ProductAdminController extends Controller
 
         $request->validate([
             'category_id' => 'nullable|exists:categories,id',
+            'product_type' => 'nullable|string|max:50',
+            'size_type' => 'nullable|string|max:50',
             'name' => 'required|string|max:255',
             'sku' => 'required|string|unique:products,sku,' . $id,
             'brand' => 'nullable|string|max:100',
@@ -158,6 +164,8 @@ class ProductAdminController extends Controller
 
         $product->update([
             'category_id' => $request->input('category_id', $product->category_id),
+            'product_type' => $request->input('product_type', $product->product_type ?: 'earrings'),
+            'size_type' => $request->input('size_type', $product->size_type ?: 'one_size'),
             'name' => $request->input('name'),
             'sku' => $request->input('sku'),
             'brand' => $request->input('brand', $product->brand),

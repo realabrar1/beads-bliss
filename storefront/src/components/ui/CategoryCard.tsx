@@ -40,7 +40,7 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({ category }) => {
         </div>
 
         <p className="text-[11px] text-neutral-300 line-clamp-1">
-          {category.description || (isTraditional ? 'Sarees, Kurtis & Ethnic Sets' : 'Dresses, Tops & Chic Trends')}
+          {category.description || (isTraditional ? 'Chokers, Kundan & Festive Ensembles' : 'Rings, Earrings & Contemporary Jewellery')}
         </p>
       </div>
     </Link>

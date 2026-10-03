@@ -62,6 +62,8 @@ export interface ProductReview {
 export interface Product {
   id: number;
   category_id: number;
+  product_type?: string | null;
+  size_type?: string | null;
   name: string;
   slug: string;
   sku: string;

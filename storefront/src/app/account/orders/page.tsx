@@ -183,7 +183,7 @@ export default function CustomerOrdersPage() {
           <ShoppingBag className="w-12 h-12 text-[#D4A86A] mx-auto opacity-70" />
           <h3 className="text-base font-serif font-bold text-neutral-900">You haven't placed any orders yet</h3>
           <p className="text-xs text-neutral-500 max-w-sm mx-auto">
-            Discover our luxury collection of Ethnic Sarees, Co-ord Sets, and Dresses.
+            Discover our luxury collection of Kundan Chokers, Rings, Earrings, and Festive Jewellery.
           </p>
           <Link
             href="/shop"

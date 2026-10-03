@@ -24,6 +24,8 @@ import { Product, ProductVariant } from '@/types';
 import { ProductGrid } from '@/components/ui/ProductGrid';
 import { ProductReviewsSection } from '@/components/product/ProductReviewsSection';
 import { useLanguage } from '@/context/LanguageContext';
+import { getJewellerySizingConfig } from '@/utils/jewellerySizes';
+import { JewellerySizeGuideModal } from '@/components/product/JewellerySizeGuideModal';
 
 interface ProductDetailClientProps {
   initialProduct?: Product | null;
@@ -46,6 +48,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [selectedColor, setSelectedColor] = useState<string>('');
   const [selectedSize, setSelectedSize] = useState<string>('');
+  const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false);
   const [hoveredColorImage, setHoveredColorImage] = useState<string | null>(null);
   const [notifyEmail, setNotifyEmail] = useState('');
   const [isSubmittingNotify, setIsSubmittingNotify] = useState(false);
@@ -305,7 +308,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
   }, [selectedColor, colorOptions, displayImages]);
 
   const availableSizes = React.useMemo(() => {
-    if (!product?.variants) return ['M'];
+    if (!product?.variants || product.variants.length === 0) return ['One Size'];
     const matchingVars = product.variants.filter((v) => v.color === selectedColor);
     if (matchingVars.length === 0) {
       return Array.from(new Set(product.variants.map((v) => v.size)));
@@ -313,11 +316,19 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
     return Array.from(new Set(matchingVars.map((v) => v.size)));
   }, [product?.variants, selectedColor]);
 
+  const sizingConfig = React.useMemo(() => {
+    return getJewellerySizingConfig(product?.product_type, product?.name, availableSizes);
+  }, [product?.product_type, product?.name, availableSizes]);
+
   useEffect(() => {
-    if (availableSizes.length > 0 && (!selectedSize || !availableSizes.includes(selectedSize))) {
+    if (sizingConfig.sizeType === 'one_size') {
+      setSelectedSize('One Size');
+    } else if (availableSizes.length === 1) {
+      setSelectedSize(availableSizes[0]);
+    } else if (availableSizes.length > 0 && selectedSize && !availableSizes.includes(selectedSize)) {
       setSelectedSize(availableSizes[0]);
     }
-  }, [availableSizes]);
+  }, [availableSizes, sizingConfig]);
 
   const activeVariant = React.useMemo(() => {
     if (!product?.variants) return null;
@@ -356,6 +367,10 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
   }
 
   const handleAddToCart = async () => {
+    if (sizingConfig.sizeType !== 'one_size' && availableSizes.length > 1 && !selectedSize) {
+      alert(sizingConfig.validationError);
+      return;
+    }
     if (!activeVariant?.id) return;
     if (isOutOfStock) {
       alert('Sorry, this variant is currently out of stock.');
@@ -374,6 +389,10 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
   };
 
   const handleBuyNow = async () => {
+    if (sizingConfig.sizeType !== 'one_size' && availableSizes.length > 1 && !selectedSize) {
+      alert(sizingConfig.validationError);
+      return;
+    }
     if (!activeVariant?.id) return;
     if (isOutOfStock) {
       alert('Sorry, this variant is currently out of stock.');
@@ -639,37 +658,49 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
             <div className="space-y-2">
               <div className="flex justify-between items-center text-xs">
                 <label className="font-bold text-neutral-900">
-                  SIZE: {selectedSize && <span className="text-[#B38548] font-bold">{selectedSize}</span>}
+                  {sizingConfig.label}: {selectedSize && <span className="text-[#B38548] font-bold">{selectedSize}</span>}
                 </label>
-                <button className="text-[#B38548] hover:underline font-semibold flex items-center gap-1">
-                  <Ruler className="w-3.5 h-3.5" />
-                  <span>Size Guide</span>
-                </button>
+                {sizingConfig.hasSizeGuide && (
+                  <button
+                    type="button"
+                    onClick={() => setIsSizeGuideOpen(true)}
+                    className="text-[#B38548] hover:underline font-semibold flex items-center gap-1 cursor-pointer"
+                  >
+                    <Ruler className="w-3.5 h-3.5" />
+                    <span>What&apos;s My Size?</span>
+                  </button>
+                )}
               </div>
 
-              <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
-                {availableSizes.map((s) => {
+              {sizingConfig.sizeType === 'one_size' || (availableSizes.length === 1 && (availableSizes[0] === 'One Size' || availableSizes[0] === 'Free Size')) ? (
+                <div className="py-2.5 px-4 bg-[#FAF3E7] border border-[#EFE6D8] rounded-xl text-xs font-bold text-[#B38548] inline-block shadow-2xs">
+                  One Size (Standard)
+                </div>
+              ) : (
+                <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
+                  {availableSizes.map((s) => {
                   const matchingVar = product.variants?.find((v) => v.color === selectedColor && v.size === s);
                   const isSelected = selectedSize === s;
                   const varOutOfStock = matchingVar ? matchingVar.stock <= 0 : false;
 
-                  return (
-                    <button
-                      key={s}
-                      onClick={() => setSelectedSize(s)}
-                      className={`relative py-2.5 text-xs font-bold rounded-xl border transition-all ${
-                        isSelected
-                          ? 'border-[#B38548] bg-[#FAF3E7] text-[#B38548] shadow-xs'
-                          : varOutOfStock
-                          ? 'border-neutral-200 bg-neutral-100 text-neutral-400 opacity-70 line-through'
-                          : 'border-[#EFE6D8] bg-white text-neutral-700 hover:border-neutral-400'
-                      }`}
-                    >
-                      {s}
-                    </button>
-                  );
-                })}
-              </div>
+                    return (
+                      <button
+                        key={s}
+                        onClick={() => setSelectedSize(s)}
+                        className={`relative py-2.5 text-xs font-bold rounded-xl border transition-all ${
+                          isSelected
+                            ? 'border-[#B38548] bg-[#FAF3E7] text-[#B38548] shadow-xs'
+                            : varOutOfStock
+                            ? 'border-neutral-200 bg-neutral-100 text-neutral-400 opacity-70 line-through'
+                            : 'border-[#EFE6D8] bg-white text-neutral-700 hover:border-neutral-400'
+                        }`}
+                      >
+                        {s}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
               {isOutOfStock && (
                 <div className="space-y-3 pt-1">
@@ -871,22 +902,29 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
 
               {activeTab === 'size_fit' && (
                 <div className="space-y-3">
-                  <p className="font-semibold text-neutral-800">
-                    Fit Type: <span className="font-bold text-neutral-900">Regular Fit</span>
+                  <p className="font-semibold text-neutral-800 text-xs">
+                    Sizing System: <span className="font-bold text-[#B38548]">{sizingConfig.label}</span>
                   </p>
-                  <div className="p-3 bg-white border border-[#EFE6D8] rounded-2xl space-y-2">
-                    <span className="font-bold text-neutral-900 text-[11px] block">{t('product.size_guide', 'Size Guide')}</span>
-                    <div className="grid grid-cols-4 gap-2 text-center text-[10px] font-bold">
-                      <div className="bg-neutral-100 p-1.5 rounded">Standard Size</div>
-                      <div className="bg-neutral-100 p-1.5 rounded">Adjustable Chain</div>
-                    </div>
+                  <div className="p-4 bg-white border border-[#EFE6D8] rounded-2xl space-y-3">
+                    <span className="font-bold text-neutral-900 text-xs block">ARILHA Jewellery Size &amp; Fit Guidance</span>
+                    <p className="text-xs text-neutral-600">
+                      Crafted for comfort and elegance. If you are unsure of your ring, bracelet, or chain measurement, use our official Jewellery Size Guide.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setIsSizeGuideOpen(true)}
+                      className="px-4 py-2 bg-[#FAF3E7] hover:bg-[#F5E8D4] text-[#B38548] font-bold text-xs rounded-xl border border-[#EFE6D8] transition-colors flex items-center space-x-2"
+                    >
+                      <Ruler className="w-4 h-4" />
+                      <span>Open Sizing Guide Chart</span>
+                    </button>
                   </div>
                 </div>
               )}
 
               {activeTab === 'shipping' && (
                 <div className="space-y-3">
-                  <div className="p-3.5 bg-[#FAF4EB] border border-[#EFE6D8] rounded-2xl space-y-2">
+                  <div className="p-3.5 bg-[#FAF4EB] border border-[#EFE6D8] rounded-2xl space-y-2 text-xs">
                     <div className="flex items-center space-x-2 text-neutral-900 font-bold">
                       <Truck className="w-4 h-4 text-[#B38548]" />
                       <span>{t('product.free_shipping', 'Dispatch & Delivery')}</span>
@@ -912,6 +950,12 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
         )}
 
       </div>
+
+      <JewellerySizeGuideModal
+        isOpen={isSizeGuideOpen}
+        onClose={() => setIsSizeGuideOpen(false)}
+        productType={sizingConfig.productType}
+      />
     </div>
   );
 }

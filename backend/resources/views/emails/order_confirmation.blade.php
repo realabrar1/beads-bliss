@@ -28,7 +28,7 @@
         <tr>
             <td>
                 <strong>{{ $item['product_name_snapshot'] ?? $item['product_name'] ?? $item['name'] ?? 'Item' }}</strong><br>
-                <span style="font-size: 11px; color: #777;">Variant: {{ $item['color_snapshot'] ?? $item['color'] ?? 'Standard' }} / {{ $item['size_snapshot'] ?? $item['size'] ?? 'M' }}</span>
+                <span style="font-size: 11px; color: #777;">Variant: {{ $item['color_snapshot'] ?? $item['color'] ?? 'Standard' }} / Size: {{ $item['size_snapshot'] ?? $item['size'] ?? 'One Size' }}</span>
             </td>
             <td style="text-align: center;">{{ $item['quantity'] }}</td>
             <td style="text-align: right;">₹{{ number_format($item['total_amount'] ?? $item['line_total'] ?? ($item['unit_price'] * $item['quantity']), 2) }}</td>
