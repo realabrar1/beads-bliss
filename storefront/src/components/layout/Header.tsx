@@ -99,15 +99,19 @@ export const Header: React.FC = () => {
     window.addEventListener('storage', updateCounts);
     window.addEventListener('storage', updateAuthUser);
     window.addEventListener('arilha-cart-updated', updateCounts);
+    window.addEventListener('arilha-wishlist-updated', updateCounts);
     window.addEventListener('arilha-auth-updated', updateAuthUser);
     window.addEventListener('femmeera-cart-updated', updateCounts);
+    window.addEventListener('femmeera-wishlist-updated', updateCounts);
     window.addEventListener('femmeera-auth-updated', updateAuthUser);
     return () => {
       window.removeEventListener('storage', updateCounts);
       window.removeEventListener('storage', updateAuthUser);
       window.removeEventListener('arilha-cart-updated', updateCounts);
+      window.removeEventListener('arilha-wishlist-updated', updateCounts);
       window.removeEventListener('arilha-auth-updated', updateAuthUser);
       window.removeEventListener('femmeera-cart-updated', updateCounts);
+      window.removeEventListener('femmeera-wishlist-updated', updateCounts);
       window.removeEventListener('femmeera-auth-updated', updateAuthUser);
     };
   }, []);

@@ -306,44 +306,44 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Top 4 KPI Metric Cards Grid (Single Row Grid on All Devices) */}
-      <div className="grid grid-cols-4 gap-2 sm:gap-4">
+      {/* Top 4 KPI Metric Cards Grid */}
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Total Sales */}
         <Link href="/dashboard/orders" className="block group min-w-0">
-          <div className="bg-white p-2.5 sm:p-5 rounded-2xl border border-neutral-200/70 shadow-2xs hover:border-[#B38548] hover:shadow-md transition-all flex flex-col justify-between h-full">
-            <div className="flex items-start justify-between gap-1">
+          <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-neutral-200/70 shadow-2xs hover:border-[#B38548] hover:shadow-md transition-all flex flex-col justify-between h-full">
+            <div className="flex items-start justify-between gap-1.5">
               <div className="min-w-0">
-                <span className="text-[10px] sm:text-xs font-semibold text-neutral-500 group-hover:text-[#B38548] transition-colors truncate block">Total Sales</span>
-                <p className="text-base sm:text-2xl lg:text-3xl font-black text-neutral-900 mt-1 sm:mt-2 tracking-tight truncate">
+                <span className="text-xs font-semibold text-neutral-500 group-hover:text-[#B38548] transition-colors truncate block">Total Sales</span>
+                <p className="text-lg sm:text-2xl lg:text-3xl font-black text-neutral-900 mt-1 tracking-tight truncate">
                   ₹{stats?.todays_sales ? stats.todays_sales.toLocaleString('en-IN') : '0'}
                 </p>
               </div>
-              <div className="p-1.5 sm:p-2.5 bg-emerald-50 text-emerald-600 rounded-xl shrink-0">
-                <IndianRupee className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
+              <div className="p-2 sm:p-2.5 bg-emerald-50 text-emerald-600 rounded-xl shrink-0">
+                <IndianRupee className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
             </div>
-            <div className="flex items-center text-[9px] sm:text-xs font-semibold text-emerald-600 mt-2 sm:mt-4 truncate">
-              <TrendingUp className="w-3 h-3 sm:w-3.5 sm:h-3.5 mr-0.5 sm:mr-1 shrink-0" />
-              <span className="truncate">0% vs yesterday</span>
+            <div className="flex items-center text-xs font-semibold text-emerald-600 mt-3 sm:mt-4 truncate">
+              <TrendingUp className="w-3.5 h-3.5 mr-1 shrink-0" />
+              <span>0% vs yesterday</span>
             </div>
           </div>
         </Link>
 
         {/* Orders Today */}
         <Link href="/dashboard/orders" className="block group min-w-0">
-          <div className="bg-white p-2.5 sm:p-5 rounded-2xl border border-neutral-200/70 shadow-2xs hover:border-sky-500 hover:shadow-md transition-all flex flex-col justify-between h-full">
-            <div className="flex items-start justify-between gap-1">
+          <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-neutral-200/70 shadow-2xs hover:border-sky-500 hover:shadow-md transition-all flex flex-col justify-between h-full">
+            <div className="flex items-start justify-between gap-1.5">
               <div className="min-w-0">
-                <span className="text-[10px] sm:text-xs font-semibold text-neutral-500 group-hover:text-sky-600 transition-colors truncate block">Orders Today</span>
-                <p className="text-base sm:text-2xl lg:text-3xl font-black text-neutral-900 mt-1 sm:mt-2 tracking-tight truncate">
+                <span className="text-xs font-semibold text-neutral-500 group-hover:text-sky-600 transition-colors truncate block">Orders Today</span>
+                <p className="text-lg sm:text-2xl lg:text-3xl font-black text-neutral-900 mt-1 tracking-tight truncate">
                   {stats?.orders_today || 0}
                 </p>
               </div>
-              <div className="p-1.5 sm:p-2.5 bg-sky-50 text-sky-600 rounded-xl shrink-0">
-                <ShoppingBag className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
+              <div className="p-2 sm:p-2.5 bg-sky-50 text-sky-600 rounded-xl shrink-0">
+                <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
             </div>
-            <p className="text-[9px] sm:text-xs font-medium text-neutral-500 mt-2 sm:mt-4 truncate">
+            <p className="text-xs font-medium text-neutral-500 mt-3 sm:mt-4 truncate">
               {stats?.pending_orders || 0} pending
             </p>
           </div>
@@ -351,19 +351,19 @@ export default function DashboardPage() {
 
         {/* Customers */}
         <Link href="/dashboard/customers" className="block group min-w-0">
-          <div className="bg-white p-2.5 sm:p-5 rounded-2xl border border-neutral-200/70 shadow-2xs hover:border-purple-500 hover:shadow-md transition-all flex flex-col justify-between h-full">
-            <div className="flex items-start justify-between gap-1">
+          <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-neutral-200/70 shadow-2xs hover:border-purple-500 hover:shadow-md transition-all flex flex-col justify-between h-full">
+            <div className="flex items-start justify-between gap-1.5">
               <div className="min-w-0">
-                <span className="text-[10px] sm:text-xs font-semibold text-neutral-500 group-hover:text-purple-600 transition-colors truncate block">Customers</span>
-                <p className="text-base sm:text-2xl lg:text-3xl font-black text-neutral-900 mt-1 sm:mt-2 tracking-tight truncate">
+                <span className="text-xs font-semibold text-neutral-500 group-hover:text-purple-600 transition-colors truncate block">Customers</span>
+                <p className="text-lg sm:text-2xl lg:text-3xl font-black text-neutral-900 mt-1 tracking-tight truncate">
                   {stats?.total_customers ? stats.total_customers.toLocaleString('en-IN') : 0}
                 </p>
               </div>
-              <div className="p-1.5 sm:p-2.5 bg-purple-50 text-purple-600 rounded-xl shrink-0">
-                <Users className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
+              <div className="p-2 sm:p-2.5 bg-purple-50 text-purple-600 rounded-xl shrink-0">
+                <Users className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
             </div>
-            <p className="text-[9px] sm:text-xs font-medium text-purple-600 mt-2 sm:mt-4 truncate">
+            <p className="text-xs font-medium text-purple-600 mt-3 sm:mt-4 truncate">
               0 new this week
             </p>
           </div>
@@ -371,19 +371,19 @@ export default function DashboardPage() {
 
         {/* Low Stock Items */}
         <Link href="/dashboard/inventory" className="block group min-w-0">
-          <div className="bg-white p-2.5 sm:p-5 rounded-2xl border border-neutral-200/70 shadow-2xs hover:border-orange-500 hover:shadow-md transition-all flex flex-col justify-between h-full">
-            <div className="flex items-start justify-between gap-1">
+          <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-neutral-200/70 shadow-2xs hover:border-orange-500 hover:shadow-md transition-all flex flex-col justify-between h-full">
+            <div className="flex items-start justify-between gap-1.5">
               <div className="min-w-0">
-                <span className="text-[10px] sm:text-xs font-semibold text-neutral-500 group-hover:text-orange-600 transition-colors truncate block">Low Stock</span>
-                <p className="text-base sm:text-2xl lg:text-3xl font-black text-neutral-900 mt-1 sm:mt-2 tracking-tight truncate">
+                <span className="text-xs font-semibold text-neutral-500 group-hover:text-orange-600 transition-colors truncate block">Low Stock</span>
+                <p className="text-lg sm:text-2xl lg:text-3xl font-black text-neutral-900 mt-1 tracking-tight truncate">
                   {stats?.low_stock_products || 0}
                 </p>
               </div>
-              <div className="p-1.5 sm:p-2.5 bg-orange-50 text-orange-600 rounded-xl shrink-0">
-                <AlertTriangle className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
+              <div className="p-2 sm:p-2.5 bg-orange-50 text-orange-600 rounded-xl shrink-0">
+                <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
             </div>
-            <p className="text-[9px] sm:text-xs font-medium text-orange-600 mt-2 sm:mt-4 truncate">
+            <p className="text-xs font-medium text-orange-600 mt-3 sm:mt-4 truncate">
               Below limit
             </p>
           </div>
