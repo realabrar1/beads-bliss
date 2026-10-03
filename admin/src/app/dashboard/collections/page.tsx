@@ -341,7 +341,7 @@ export default function CollectionsPage() {
             <table className="w-full text-left text-xs text-neutral-600">
               <thead className="bg-neutral-50 border-b border-neutral-200 uppercase text-[10px] font-black text-neutral-400 tracking-wider">
                 <tr>
-                  <th className="py-3 px-4">Image</th>
+                  <th className="py-3 px-4">Card / Hero Banner</th>
                   <th className="py-3 px-4">Collection</th>
                   <th className="py-3 px-4">URL Slug</th>
                   <th className="py-3 px-4 text-center">Products</th>
@@ -354,15 +354,25 @@ export default function CollectionsPage() {
                 {filteredCollections.map((col) => (
                   <tr key={col.id} className="hover:bg-neutral-50/70 transition-colors">
                     <td className="py-3 px-4">
-                      {col.image_url ? (
-                        <div className="relative w-12 h-12 rounded-lg overflow-hidden border border-neutral-200 bg-neutral-100 shrink-0">
-                          <Image src={col.image_url} alt={col.name} fill className="object-cover" />
-                        </div>
-                      ) : (
-                        <div className="w-12 h-12 rounded-lg bg-neutral-100 flex items-center justify-center text-neutral-400 font-bold text-[10px]">
-                          NO IMG
-                        </div>
-                      )}
+                      <div className="flex items-center space-x-2">
+                        {col.image_url ? (
+                          <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-neutral-200 bg-neutral-100 shrink-0" title="Card Image">
+                            <Image src={col.image_url} alt={col.name} fill className="object-cover" />
+                          </div>
+                        ) : (
+                          <div className="w-10 h-10 rounded-lg bg-neutral-100 flex items-center justify-center text-neutral-400 font-bold text-[9px]">
+                            NO THUMB
+                          </div>
+                        )}
+
+                        {col.banner_url ? (
+                          <div className="relative w-16 h-10 rounded-lg overflow-hidden border border-neutral-200 bg-neutral-100 shrink-0" title="Hero Banner Header">
+                            <Image src={col.banner_url} alt="Hero Banner" fill className="object-cover" />
+                          </div>
+                        ) : (
+                          <span className="text-[10px] text-neutral-400 italic">No Banner</span>
+                        )}
+                      </div>
                     </td>
 
                     <td className="py-3 px-4">
@@ -507,24 +517,44 @@ export default function CollectionsPage() {
               </div>
             </div>
 
-            {/* Banner Cover Image */}
-            <div className="space-y-1.5 border border-neutral-200 p-3 rounded-xl bg-neutral-50/50">
-              <label className="font-bold text-neutral-700 block">Banner Cover Image (Page Header)</label>
-              {bannerUrl && (
-                <div className="relative w-full h-24 rounded-lg overflow-hidden border border-neutral-200 shrink-0 mb-2">
-                  <Image src={bannerUrl} alt="Banner Preview" fill className="object-cover" />
+            {/* Optional Collection Hero Banner Image */}
+            <div className="space-y-2 border border-[#B38548]/30 p-3.5 rounded-xl bg-[#FAF6F0]">
+              <div className="flex items-center justify-between">
+                <label className="font-bold text-xs text-neutral-900 block">
+                  Optional Hero Banner Cover Image (Page Header)
+                </label>
+                <span className="text-[10px] font-bold text-[#B38548]">Full-Width Banner</span>
+              </div>
+              <p className="text-[11px] text-neutral-500">
+                Upload a wide high-resolution banner image (e.g. 1600 × 600 px) to display as the header cover when customers view this collection.
+              </p>
+              {bannerUrl ? (
+                <div className="relative w-full h-28 rounded-xl overflow-hidden border border-neutral-300 shrink-0 my-2 group">
+                  <Image src={bannerUrl} alt="Hero Banner Preview" fill className="object-cover" />
+                  <button
+                    type="button"
+                    onClick={() => setBannerUrl('')}
+                    className="absolute top-2 right-2 p-1 bg-rose-600 hover:bg-rose-700 text-white rounded-full text-xs shadow-md transition-colors"
+                    title="Remove Hero Banner Image"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ) : (
+                <div className="py-3.5 text-center border-2 border-dashed border-[#B38548]/30 rounded-xl bg-white/80 my-2">
+                  <span className="text-xs text-neutral-500 font-medium">No Hero Banner Uploaded (Default background will be used)</span>
                 </div>
               )}
               <div className="flex items-center space-x-2">
                 <Input
-                  placeholder="https://..."
+                  placeholder="https://image-link.com or click Upload..."
                   value={bannerUrl}
                   onChange={(e) => setBannerUrl(e.target.value)}
                   className="!py-1 text-xs flex-1"
                 />
-                <label className="cursor-pointer px-3 py-1.5 bg-neutral-900 text-white hover:bg-neutral-800 rounded-lg font-bold flex items-center space-x-1 shrink-0 text-xs">
+                <label className="cursor-pointer px-3.5 py-1.5 bg-[#B38548] hover:bg-[#966C32] text-white rounded-lg font-bold flex items-center space-x-1.5 shrink-0 text-xs shadow-2xs transition-colors">
                   <Upload className="w-3.5 h-3.5" />
-                  <span>{isUploadingBanner ? '...' : 'Upload'}</span>
+                  <span>{isUploadingBanner ? 'Uploading...' : 'Upload Banner'}</span>
                   <input
                     type="file"
                     accept="image/*"
