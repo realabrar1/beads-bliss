@@ -131,7 +131,7 @@ export const HeroSlider: React.FC = () => {
       onTouchEnd={handleTouchEnd}
     >
       {/* 100% Full Width Hero Slider Stage */}
-      <div className="relative w-full h-[320px] sm:h-[450px] lg:h-[340px] cursor-pointer" onClick={() => slide?.link && router.push(getLocalizedPath(slide.link))}>
+      <div className="relative w-full aspect-[4/3] xs:aspect-[16/11] sm:aspect-[16/8] lg:h-[360px] cursor-pointer max-w-full overflow-hidden" onClick={() => slide?.link && router.push(getLocalizedPath(slide.link))}>
         {slides.map((s, idx) => {
           const isActive = idx === currentSlide;
           return (
@@ -166,22 +166,22 @@ export const HeroSlider: React.FC = () => {
 
               {/* Overlay Content */}
               {(s.title || s.tag || s.description) && (
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-8 sm:p-16 lg:p-24 text-white">
-                  <div className="max-w-7xl mx-auto w-full space-y-4">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-12 lg:p-20 text-white">
+                  <div className="max-w-7xl mx-auto w-full space-y-2 sm:space-y-4">
                     {s.tag && (
-                      <span className="text-xs sm:text-sm font-sans font-bold tracking-[0.25em] text-[#E8C68A] uppercase block">
+                      <span className="text-[10px] xs:text-xs sm:text-sm font-sans font-bold tracking-[0.2em] text-[#E8C68A] uppercase block">
                         {s.tag}
                       </span>
                     )}
 
                     {s.title && (
-                      <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-medium tracking-tight leading-tight max-w-2xl">
+                      <h1 className="font-serif text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-medium tracking-tight leading-tight max-w-2xl">
                         {s.title}
                       </h1>
                     )}
 
                     {s.description && (
-                      <p className="text-sm sm:text-base text-neutral-200 max-w-lg leading-relaxed font-sans">
+                      <p className="text-xs sm:text-base text-neutral-200 max-w-lg leading-relaxed font-sans line-clamp-2">
                         {s.description}
                       </p>
                     )}

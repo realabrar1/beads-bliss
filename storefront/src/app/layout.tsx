@@ -76,6 +76,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`h-full ${playfair.variable} ${jakarta.variable}`}>
       <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
         <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
         <link rel="apple-touch-icon" sizes="180x180" href="/favicon.svg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -86,7 +87,7 @@ export default function RootLayout({
         <link rel="alternate" hrefLang="kn" href="https://arilha.com/kn" />
         <link rel="alternate" hrefLang="ml" href="https://arilha.com/ml" />
       </head>
-      <body className="flex flex-col min-h-screen bg-[#FDFBF7] text-neutral-900 antialiased selection:bg-[#B38548] selection:text-white font-sans">
+      <body className="flex flex-col min-h-screen bg-[#FDFBF7] text-neutral-900 antialiased selection:bg-[#B38548] selection:text-white font-sans max-w-full w-full overflow-x-hidden">
         <Suspense fallback={null}>
           <LanguageProvider>
             <AnalyticsTrackerProvider>
@@ -95,7 +96,7 @@ export default function RootLayout({
               <JsonLd type="Organization" />
               <JsonLd type="WebSite" />
               <Header />
-              <main className="flex-1 pb-16 sm:pb-0">{children}</main>
+              <main className="flex-1 pb-20 sm:pb-0 min-w-0 max-w-full overflow-x-hidden">{children}</main>
               <Footer />
               <MobileBottomNav />
             </AnalyticsTrackerProvider>

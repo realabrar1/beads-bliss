@@ -16,6 +16,24 @@
   --font-sans: var(--font-sans), "Plus Jakarta Sans", "Noto Sans Kannada", "Noto Sans Malayalam", -apple-system, sans-serif;
 }
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  -webkit-text-size-adjust: 100%;
+}
+
+img, svg, video, canvas, audio, iframe, embed, object {
+  max-width: 100%;
+  height: auto;
+}
+
 body {
   background-color: var(--background);
   color: var(--foreground);

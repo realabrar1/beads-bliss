@@ -277,13 +277,13 @@ export default async function HomePage() {
       <HeroSlider />
 
       {/* 2. SHOP BY COLLECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-4 sm:space-y-6 mt-8 sm:-mt-12">
+      <section className="max-w-7xl mx-auto px-3 sm:px-6 space-y-3 sm:space-y-6 mt-6 sm:-mt-12 w-full max-w-full overflow-hidden">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3 flex-1 pr-4">
-            <h2 className="font-serif text-xl sm:text-2xl text-neutral-900 font-medium tracking-tight uppercase whitespace-nowrap">
+          <div className="flex items-center space-x-2 sm:space-x-3 flex-1 pr-2">
+            <h2 className="font-serif text-base xs:text-xl sm:text-2xl text-neutral-900 font-medium tracking-tight uppercase whitespace-nowrap">
               SHOP BY COLLECTION
             </h2>
-            <div className="flex-1 flex items-center">
+            <div className="flex-1 flex items-center min-w-0">
               <span className="h-px bg-[#DED6C7] w-full"></span>
               <span className="text-[#C59B58] text-xs pl-1">✦</span>
             </div>
@@ -297,7 +297,7 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <div className="flex flex-nowrap overflow-x-auto sm:grid sm:grid-cols-6 gap-2 sm:gap-4 pb-2 no-scrollbar scroll-smooth">
+        <div className="grid grid-cols-3 xs:grid-cols-3 sm:grid-cols-6 gap-2 xs:gap-3 sm:gap-4 w-full max-w-full">
           {shopCollections.map((col: any, idx: number) => {
             const imgSrc = col.image_url || col.image || 'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?q=80&w=600&auto=format&fit=crop';
             const sub = col.description || col.subtitle || 'Explore collection';
@@ -306,9 +306,9 @@ export default async function HomePage() {
               <Link
                 key={col.slug || idx}
                 href={`/collections/${col.slug}`}
-                className="group bg-[#F4EEE5] hover:bg-[#EFE7DA] rounded-t-full rounded-b-3xl p-1.5 pt-2 pb-3 sm:p-4 sm:pt-4 sm:pb-6 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xs flex-none w-[calc((100%-1.75rem)/4.5)] sm:w-auto"
+                className="group bg-[#F4EEE5] hover:bg-[#EFE7DA] rounded-t-full rounded-b-3xl p-1.5 pt-2 pb-3 sm:p-4 sm:pt-4 sm:pb-6 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xs w-full"
               >
-                <div className="relative w-[58px] h-[58px] xs:w-[66px] xs:h-[66px] sm:w-32 sm:h-32 rounded-full overflow-hidden shrink-0 bg-neutral-200">
+                <div className="relative w-14 h-14 xs:w-16 xs:h-16 sm:w-32 sm:h-32 rounded-full overflow-hidden shrink-0 bg-neutral-200">
                   <Image
                     src={imgSrc}
                     alt={col.name}
@@ -316,7 +316,7 @@ export default async function HomePage() {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <h3 className="font-sans font-bold text-[10px] xs:text-[11px] sm:text-sm uppercase tracking-tight sm:tracking-wider text-neutral-900 group-hover:text-[#B38548] transition-colors mt-2 sm:mt-3.5 line-clamp-1">
+                <h3 className="font-sans font-bold text-[9.5px] xs:text-[11px] sm:text-sm uppercase tracking-tight sm:tracking-wider text-neutral-900 group-hover:text-[#B38548] transition-colors mt-1.5 sm:mt-3.5 line-clamp-1">
                   {col.name}
                 </h3>
                 <p className="hidden sm:block text-xs text-neutral-800 mt-1 line-clamp-2 leading-snug px-0.5 font-normal">
@@ -329,13 +329,13 @@ export default async function HomePage() {
       </section>
 
       {/* 3. NEW ARRIVALS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-4 sm:space-y-6 pt-0 sm:pt-2">
+      <section className="max-w-7xl mx-auto px-3 sm:px-6 space-y-3 sm:space-y-6 pt-0 sm:pt-2 w-full max-w-full overflow-hidden">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3 flex-1 pr-4">
-            <h2 className="font-serif text-xl sm:text-2xl text-neutral-900 font-medium tracking-tight uppercase whitespace-nowrap">
+          <div className="flex items-center space-x-2 sm:space-x-3 flex-1 pr-2">
+            <h2 className="font-serif text-base xs:text-xl sm:text-2xl text-neutral-900 font-medium tracking-tight uppercase whitespace-nowrap">
               NEW ARRIVALS
             </h2>
-            <div className="flex-1 flex items-center">
+            <div className="flex-1 flex items-center min-w-0">
               <span className="h-px bg-[#DED6C7] w-full"></span>
               <span className="text-[#C59B58] text-xs pl-1">✦</span>
             </div>
@@ -348,9 +348,9 @@ export default async function HomePage() {
             <span>→</span>
           </Link>
         </div>
-        <p className="text-xs text-neutral-500 -mt-3">Freshly launched jewellery designs &amp; anti-tarnish edits</p>
+        <p className="text-xs text-neutral-500 -mt-2 sm:-mt-3">Freshly launched jewellery designs &amp; anti-tarnish edits</p>
 
-        <div className="flex flex-nowrap overflow-x-auto gap-3.5 sm:gap-5 pb-4 no-scrollbar scroll-smooth snap-x snap-mandatory">
+        <div className="flex flex-nowrap overflow-x-auto gap-2.5 sm:gap-5 pb-4 no-scrollbar scroll-smooth snap-x snap-mandatory w-full max-w-full">
           {displayNewArrivals.map((item: any) => {
             const variant = item.variants?.[0];
             const price = item.price ?? (variant ? variant.price : 1499);
@@ -360,7 +360,7 @@ export default async function HomePage() {
             const productSlug = item.slug || 'jewellery-item';
 
             return (
-              <Link key={item.id} href={`/product/${productSlug}`} className="group bg-white rounded-2xl border border-[#EFE6D8] overflow-hidden shadow-2xs hover:shadow-md transition-all block shrink-0 snap-start w-52 xs:w-60 sm:w-64 lg:w-[calc((100%-3.5rem)/4.5)]">
+              <Link key={item.id} href={`/product/${productSlug}`} className="group bg-white rounded-2xl border border-[#EFE6D8] overflow-hidden shadow-2xs hover:shadow-md transition-all block shrink-0 snap-start w-[145px] xs:w-[175px] sm:w-64 lg:w-[calc((100%-3.5rem)/4.5)]">
                 <div className="relative aspect-3/4 bg-neutral-100 overflow-hidden">
                   <Image
                     src={imgUrl}
@@ -379,7 +379,7 @@ export default async function HomePage() {
                   </span>
                   <WishlistButton product={item} />
                 </div>
-                <div className="p-3">
+                <div className="p-2.5 sm:p-3">
                   <h3 className="font-serif text-xs text-neutral-900 font-medium line-clamp-1 group-hover:text-[#B38548] transition-colors">
                     {item.name}
                   </h3>
@@ -407,27 +407,27 @@ export default async function HomePage() {
       <LifestyleCarousel />
 
       {/* 5. TRADITIONAL & KUNDAN JEWELLERY COLLECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8 pt-4">
-        <div className="flex items-center justify-between border-b border-[#EFE6D8] pb-4">
+      <section className="max-w-7xl mx-auto px-3 sm:px-6 space-y-4 sm:space-y-8 pt-2 sm:pt-4 w-full max-w-full overflow-hidden">
+        <div className="flex items-center justify-between border-b border-[#EFE6D8] pb-3 sm:pb-4">
           <div>
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center space-x-1.5 sm:space-x-2">
               <span className="text-xs text-[#B38548]">👑</span>
-              <span className="text-[11px] font-bold tracking-[0.2em] text-[#B38548] uppercase">ROYAL ELEGANCE</span>
+              <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.2em] text-[#B38548] uppercase">ROYAL ELEGANCE</span>
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-medium tracking-tight mt-1">
+            <h2 className="font-serif text-lg sm:text-3xl text-neutral-900 font-medium tracking-tight mt-1">
               KUNDAN & BRIDAL JEWELLERY
             </h2>
-            <p className="text-xs text-neutral-500 mt-0.5">Chokers, Jhumkas & Heritage Statement Sets</p>
+            <p className="text-[11px] sm:text-xs text-neutral-500 mt-0.5">Chokers, Jhumkas & Heritage Statement Sets</p>
           </div>
           <Link
             href="/shop"
-            className="text-xs font-bold uppercase tracking-wider text-[#B38548] hover:underline shrink-0"
+            className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B38548] hover:underline shrink-0"
           >
-            EXPLORE COLLECTION →
+            EXPLORE →
           </Link>
         </div>
 
-        <div className="flex flex-nowrap overflow-x-auto gap-3.5 sm:gap-5 pb-4 no-scrollbar scroll-smooth snap-x snap-mandatory">
+        <div className="flex flex-nowrap overflow-x-auto gap-2.5 sm:gap-5 pb-4 no-scrollbar scroll-smooth snap-x snap-mandatory w-full max-w-full">
           {displayTraditional.map((item: any) => {
             const variant = item.variants?.[0];
             const price = item.price ?? (variant ? variant.price : 2499);
@@ -437,7 +437,7 @@ export default async function HomePage() {
             const productSlug = item.slug || 'kundan-necklace';
 
             return (
-              <Link key={item.id} href={`/product/${productSlug}`} className="group bg-white rounded-2xl border border-[#EFE6D8] overflow-hidden shadow-2xs hover:shadow-md transition-all block shrink-0 snap-start w-52 xs:w-60 sm:w-64 lg:w-[calc((100%-3.5rem)/4.5)]">
+              <Link key={item.id} href={`/product/${productSlug}`} className="group bg-white rounded-2xl border border-[#EFE6D8] overflow-hidden shadow-2xs hover:shadow-md transition-all block shrink-0 snap-start w-[145px] xs:w-[175px] sm:w-64 lg:w-[calc((100%-3.5rem)/4.5)]">
                 <div className="relative aspect-3/4 bg-neutral-100 overflow-hidden">
                   <Image
                     src={imgUrl}
@@ -458,7 +458,7 @@ export default async function HomePage() {
                   )}
                   <WishlistButton product={item} />
                 </div>
-                <div className="p-3">
+                <div className="p-2.5 sm:p-3">
                   <h3 className="font-serif text-xs text-neutral-900 font-medium line-clamp-1 group-hover:text-[#B38548] transition-colors">
                     {item.name}
                   </h3>
@@ -484,10 +484,10 @@ export default async function HomePage() {
 
       {/* PROMOTIONAL BANNER */}
       {promoStatus === 'ACTIVE' && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 my-10">
+        <section className="max-w-7xl mx-auto px-3 sm:px-6 my-6 sm:my-10 w-full max-w-full overflow-hidden">
           <Link href={promoUrl} className="block group">
-            <div className="relative rounded-3xl overflow-hidden shadow-lg border border-[#E8DEC8] bg-neutral-900">
-              <div className="relative w-full aspect-[21/7] sm:aspect-[24/7]">
+            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-[#E8DEC8] bg-neutral-900">
+              <div className="relative w-full aspect-[16/7] sm:aspect-[24/7]">
                 <Image
                   src={promoImage}
                   alt="Discover ARILHA Jewellery by Irsa Khan"
@@ -502,27 +502,27 @@ export default async function HomePage() {
       )}
 
       {/* 6. EVERYDAY & ANTI-TARNISH JEWELLERY */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8 pt-4">
-        <div className="flex items-center justify-between border-b border-[#EFE6D8] pb-4">
+      <section className="max-w-7xl mx-auto px-3 sm:px-6 space-y-4 sm:space-y-8 pt-2 sm:pt-4 w-full max-w-full overflow-hidden">
+        <div className="flex items-center justify-between border-b border-[#EFE6D8] pb-3 sm:pb-4">
           <div>
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center space-x-1.5 sm:space-x-2">
               <Sparkles className="w-3.5 h-3.5 text-[#B38548]" />
-              <span className="text-[11px] font-bold tracking-[0.2em] text-[#B38548] uppercase">EVERYDAY ESSENTIALS</span>
+              <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.2em] text-[#B38548] uppercase">EVERYDAY ESSENTIALS</span>
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-medium tracking-tight mt-1">
+            <h2 className="font-serif text-lg sm:text-3xl text-neutral-900 font-medium tracking-tight mt-1">
               ANTI-TARNISH & GOLD-PLATED JEWELLERY
             </h2>
-            <p className="text-xs text-neutral-500 mt-0.5">Minimalist Rings, Layered Chains & Daily Hoops</p>
+            <p className="text-[11px] sm:text-xs text-neutral-500 mt-0.5">Minimalist Rings, Layered Chains & Daily Hoops</p>
           </div>
           <Link
             href="/shop"
-            className="text-xs font-bold uppercase tracking-wider text-[#B38548] hover:underline shrink-0"
+            className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B38548] hover:underline shrink-0"
           >
-            EXPLORE EVERYDAY →
+            EXPLORE →
           </Link>
         </div>
 
-        <div className="flex flex-nowrap overflow-x-auto gap-3.5 sm:gap-5 pb-4 no-scrollbar scroll-smooth snap-x snap-mandatory">
+        <div className="flex flex-nowrap overflow-x-auto gap-2.5 sm:gap-5 pb-4 no-scrollbar scroll-smooth snap-x snap-mandatory w-full max-w-full">
           {displayWestern.map((item: any) => {
             const variant = item.variants?.[0];
             const price = item.price ?? (variant ? variant.price : 1299);
@@ -532,7 +532,7 @@ export default async function HomePage() {
             const productSlug = item.slug || 'gold-hoops';
 
             return (
-              <Link key={item.id} href={`/product/${productSlug}`} className="group bg-[#FFFFFF] rounded-2xl border border-[#EFE6D8] overflow-hidden shadow-2xs hover:shadow-md transition-all block shrink-0 snap-start w-52 xs:w-60 sm:w-64 lg:w-[calc((100%-3.5rem)/4.5)]">
+              <Link key={item.id} href={`/product/${productSlug}`} className="group bg-[#FFFFFF] rounded-2xl border border-[#EFE6D8] overflow-hidden shadow-2xs hover:shadow-md transition-all block shrink-0 snap-start w-[145px] xs:w-[175px] sm:w-64 lg:w-[calc((100%-3.5rem)/4.5)]">
                 <div className="relative aspect-3/4 bg-neutral-100 overflow-hidden">
                   <Image
                     src={imgUrl}
@@ -553,7 +553,7 @@ export default async function HomePage() {
                   )}
                   <WishlistButton product={item} />
                 </div>
-                <div className="p-3">
+                <div className="p-2.5 sm:p-3">
                   <h3 className="font-serif text-xs text-neutral-900 font-medium line-clamp-1 group-hover:text-[#B38548] transition-colors">
                     {item.name}
                   </h3>
@@ -578,31 +578,31 @@ export default async function HomePage() {
       </section>
 
       {/* FEATURED COLLECTIONS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+      <section className="max-w-7xl mx-auto px-3 sm:px-6 space-y-4 sm:space-y-8 w-full max-w-full overflow-hidden">
         <div className="text-center">
-          <h2 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-medium tracking-tight">
+          <h2 className="font-serif text-xl sm:text-3xl text-neutral-900 font-medium tracking-tight uppercase">
             FEATURED COLLECTIONS
           </h2>
         </div>
 
-        <div className="flex md:grid md:grid-cols-4 gap-4 sm:gap-6 overflow-x-auto pb-4 no-scrollbar scroll-smooth snap-x snap-mandatory px-4 -mx-4 sm:px-0 sm:mx-0">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-6 w-full max-w-full">
           {featuredCollections.map((col, idx) => (
-            <Link key={idx} href={col.link} className="relative h-72 sm:h-80 rounded-2xl overflow-hidden group shadow-xs shrink-0 snap-center w-72 sm:w-auto bg-neutral-900 block cursor-pointer">
+            <Link key={idx} href={col.link} className="relative h-56 xs:h-64 sm:h-80 rounded-2xl overflow-hidden group shadow-xs w-full bg-neutral-900 block cursor-pointer">
               <Image
                 src={col.image}
                 alt={col.title}
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-6 flex flex-col justify-end text-white">
-                <h3 className="font-sans font-bold text-sm tracking-wider uppercase mb-1">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-3 sm:p-6 flex flex-col justify-end text-white">
+                <h3 className="font-sans font-bold text-xs sm:text-sm tracking-wider uppercase mb-0.5 sm:mb-1 line-clamp-1">
                   {col.title}
                 </h3>
-                <p className="text-[11px] text-neutral-200 line-clamp-2 mb-4 font-normal">
+                <p className="text-[10px] sm:text-[11px] text-neutral-200 line-clamp-2 mb-2 sm:mb-4 font-normal">
                   {col.subtitle}
                 </p>
                 <div>
-                  <span className="inline-block px-4 py-2 bg-[#ffffff] text-neutral-900 font-bold text-[10px] uppercase tracking-wider rounded-lg group-hover:bg-[#B38548] group-hover:text-white transition-colors">
+                  <span className="inline-block px-2.5 py-1 sm:px-4 sm:py-2 bg-[#ffffff] text-neutral-900 font-bold text-[9px] sm:text-[10px] uppercase tracking-wider rounded-lg group-hover:bg-[#B38548] group-hover:text-white transition-colors">
                     EXPLORE
                   </span>
                 </div>
@@ -614,10 +614,10 @@ export default async function HomePage() {
 
       {/* WATCHES CLICKABLE BANNER SECTION */}
       {settings.watch_banner_status !== 'DISABLED' && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 my-10">
+        <section className="max-w-7xl mx-auto px-3 sm:px-6 my-6 sm:my-10 w-full max-w-full overflow-hidden">
           <Link href={settings.watch_banner_url || '/collections/watches'} className="block group">
-            <div className="relative rounded-3xl overflow-hidden shadow-lg border border-[#E8DEC8] bg-neutral-900">
-              <div className="relative w-full aspect-[21/7] sm:aspect-[24/7]">
+            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-[#E8DEC8] bg-neutral-900">
+              <div className="relative w-full aspect-[16/7] sm:aspect-[24/7]">
                 <Image
                   src={settings.watch_banner_image || 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1600&auto=format&fit=crop'}
                   alt="Arilha Luxury Watches & Timepieces"
@@ -631,9 +631,9 @@ export default async function HomePage() {
       )}
 
       {/* 7. WHY CHOOSE ARILHA? */}
-      <section className="max-w-7xl mx-auto px-2 sm:px-6">
-        <div className="bg-[#FAF4EB] border border-[#EFE6D8] rounded-2xl sm:rounded-3xl p-3 sm:p-6 md:p-8">
-          <div className="text-center mb-4 sm:mb-6">
+      <section className="max-w-7xl mx-auto px-2 sm:px-6 w-full max-w-full overflow-hidden">
+        <div className="bg-[#FAF4EB] border border-[#EFE6D8] rounded-2xl sm:rounded-3xl p-2.5 sm:p-6 md:p-8">
+          <div className="text-center mb-3 sm:mb-6">
             <h3 className="font-serif text-sm sm:text-lg md:text-xl text-neutral-900 font-medium tracking-tight">
               WHY CHOOSE ARILHA?
             </h3>
@@ -642,28 +642,28 @@ export default async function HomePage() {
           <div className="grid grid-cols-5 gap-1 sm:gap-4 md:gap-6 text-center">
             <div className="flex flex-col items-center space-y-1 sm:space-y-2">
               <Award className="w-4 h-4 sm:w-6 sm:h-6 text-[#B38548]" />
-              <h4 className="font-bold text-[8px] sm:text-xs uppercase tracking-wider text-neutral-900 line-clamp-1">PREMIUM QUALITY</h4>
-              <p className="text-[7.5px] sm:text-[10px] text-neutral-600 leading-tight">Finest plating &amp; craftsmanship</p>
+              <h4 className="font-bold text-[7.5px] xs:text-[9px] sm:text-xs uppercase tracking-wider text-neutral-900 line-clamp-1">PREMIUM QUALITY</h4>
+              <p className="text-[6.5px] xs:text-[8px] sm:text-[10px] text-neutral-600 leading-tight">Finest plating &amp; craft</p>
             </div>
             <div className="flex flex-col items-center space-y-1 sm:space-y-2">
               <ShieldCheck className="w-4 h-4 sm:w-6 sm:h-6 text-[#B38548]" />
-              <h4 className="font-bold text-[8px] sm:text-xs uppercase tracking-wider text-neutral-900 line-clamp-1">SECURE PAYMENT</h4>
-              <p className="text-[7.5px] sm:text-[10px] text-neutral-600 leading-tight">100% safe transactions</p>
+              <h4 className="font-bold text-[7.5px] xs:text-[9px] sm:text-xs uppercase tracking-wider text-neutral-900 line-clamp-1">SECURE PAYMENT</h4>
+              <p className="text-[6.5px] xs:text-[8px] sm:text-[10px] text-neutral-600 leading-tight">100% safe transactions</p>
             </div>
             <div className="flex flex-col items-center space-y-1 sm:space-y-2">
               <RotateCcw className="w-4 h-4 sm:w-6 sm:h-6 text-[#B38548]" />
-              <h4 className="font-bold text-[8px] sm:text-xs uppercase tracking-wider text-neutral-900 line-clamp-1">EASY RETURNS</h4>
-              <p className="text-[7.5px] sm:text-[10px] text-neutral-600 leading-tight">Hassle-free return policy</p>
+              <h4 className="font-bold text-[7.5px] xs:text-[9px] sm:text-xs uppercase tracking-wider text-neutral-900 line-clamp-1">EASY RETURNS</h4>
+              <p className="text-[6.5px] xs:text-[8px] sm:text-[10px] text-neutral-600 leading-tight">Hassle-free policy</p>
             </div>
             <div className="flex flex-col items-center space-y-1 sm:space-y-2">
               <Truck className="w-4 h-4 sm:w-6 sm:h-6 text-[#B38548]" />
-              <h4 className="font-bold text-[8px] sm:text-xs uppercase tracking-wider text-neutral-900 line-clamp-1">FAST DELIVERY</h4>
-              <p className="text-[7.5px] sm:text-[10px] text-neutral-600 leading-tight">Dispatched in 24-48 hrs</p>
+              <h4 className="font-bold text-[7.5px] xs:text-[9px] sm:text-xs uppercase tracking-wider text-neutral-900 line-clamp-1">FAST DELIVERY</h4>
+              <p className="text-[6.5px] xs:text-[8px] sm:text-[10px] text-neutral-600 leading-tight">Dispatched 24-48 hrs</p>
             </div>
             <div className="flex flex-col items-center space-y-1 sm:space-y-2">
               <CreditCard className="w-4 h-4 sm:w-6 sm:h-6 text-[#B38548]" />
-              <h4 className="font-bold text-[8px] sm:text-xs uppercase tracking-wider text-neutral-900 line-clamp-1">COD AVAILABLE</h4>
-              <p className="text-[7.5px] sm:text-[10px] text-neutral-600 leading-tight">Pay cash on delivery</p>
+              <h4 className="font-bold text-[7.5px] xs:text-[9px] sm:text-xs uppercase tracking-wider text-neutral-900 line-clamp-1">COD AVAILABLE</h4>
+              <p className="text-[6.5px] xs:text-[8px] sm:text-[10px] text-neutral-600 leading-tight">Pay cash on delivery</p>
             </div>
           </div>
         </div>

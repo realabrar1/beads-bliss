@@ -49,7 +49,7 @@ export const MobileBottomNav: React.FC = () => {
   ];
 
   return (
-    <nav className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-neutral-200 px-2 py-2 flex items-center justify-around">
+    <nav className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-neutral-200 px-1 py-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] grid grid-cols-5 items-center w-full max-w-full">
       {navs.map((n) => {
         const Icon = n.icon;
         const isActive = pathname === n.href;
@@ -57,17 +57,19 @@ export const MobileBottomNav: React.FC = () => {
           <Link
             key={n.href}
             href={n.href}
-            className={`flex flex-col items-center py-1 px-3 relative transition-colors ${
-              isActive ? 'text-black' : 'text-neutral-500 hover:text-neutral-800'
+            className={`flex flex-col items-center justify-center py-1 w-full relative transition-colors ${
+              isActive ? 'text-black font-bold' : 'text-neutral-500 hover:text-neutral-800'
             }`}
           >
-            <Icon className="w-5 h-5" />
-            {n.badge !== undefined && n.badge > 0 && (
-              <span className="absolute top-0 right-2 w-4 h-4 bg-black text-white font-bold text-[9px] rounded-full flex items-center justify-center">
-                {n.badge}
-              </span>
-            )}
-            <span className="text-[10px] font-bold mt-1 tracking-tight">{n.label}</span>
+            <div className="relative">
+              <Icon className="w-5 h-5" />
+              {n.badge !== undefined && n.badge > 0 && (
+                <span className="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 bg-[#B38548] text-white font-bold text-[9px] rounded-full flex items-center justify-center">
+                  {n.badge}
+                </span>
+              )}
+            </div>
+            <span className="text-[10px] tracking-tight mt-0.5 text-center truncate w-full px-0.5">{n.label}</span>
           </Link>
         );
       })}

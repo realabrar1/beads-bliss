@@ -174,13 +174,13 @@ export const Header: React.FC = () => {
     <>
       {/* Top Announcement Utility Bar */}
       {isAnnouncementVisible && (
-        <div className="bg-[#FAF7F2] border-b border-[#EFEAE1] py-2 text-[11px] text-[#4A453E] font-medium">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+        <div className="bg-[#FAF7F2] border-b border-[#EFEAE1] py-1.5 sm:py-2 text-[10px] sm:text-[11px] text-[#4A453E] font-medium w-full max-w-full overflow-hidden">
+          <div className="max-w-7xl mx-auto px-2 sm:px-6 flex items-center justify-between min-w-0">
 
             {/* Mobile Auto-Rotating Announcement */}
-            <div className="flex md:hidden items-center space-x-1.5 transition-all duration-300 ease-in-out">
-              <CurrentMobileIcon className="w-3.5 h-3.5 text-[#5C5449] shrink-0" />
-              <span>{mobileAnnouncements[mobileAnnouncementIndex].text}</span>
+            <div className="flex md:hidden items-center space-x-1 sm:space-x-1.5 transition-all duration-300 ease-in-out min-w-0 flex-1 pr-1">
+              <CurrentMobileIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#5C5449] shrink-0" />
+              <span className="truncate text-[10px] sm:text-xs">{mobileAnnouncements[mobileAnnouncementIndex].text}</span>
             </div>
 
             {/* Desktop Left: Shipping Info */}
@@ -196,7 +196,7 @@ export const Header: React.FC = () => {
             </div>
 
             {/* Right: Guarantee, Social Links & Language Selector & Dismiss Button */}
-            <div className="flex items-center space-x-3 sm:space-x-4">
+            <div className="flex items-center space-x-1 sm:space-x-4 shrink-0">
               <div className="hidden sm:flex items-center space-x-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#5C5449]" />
                 <span>{t('nav.genuine_guarantee')}</span>
@@ -213,7 +213,7 @@ export const Header: React.FC = () => {
               </div>
               <button
                 onClick={() => setIsAnnouncementVisible(false)}
-                className="p-0.5 text-[#6B6357] hover:text-black transition-colors ml-1"
+                className="p-0.5 text-[#6B6357] hover:text-black transition-colors ml-0.5 shrink-0"
                 title="Close Announcement Bar"
                 aria-label="Close Announcement Bar"
               >
@@ -225,34 +225,34 @@ export const Header: React.FC = () => {
       )}
 
       {/* Main Brand & Utility Header Bar */}
-      <header className="sticky top-0 z-40 bg-white border-b border-[#EFEAE1] shadow-2xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4 sm:gap-8">
+      <header className="sticky top-0 z-40 bg-white border-b border-[#EFEAE1] shadow-2xs w-full max-w-full overflow-hidden">
+        <div className="max-w-7xl mx-auto px-2 xs:px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-1.5 xs:gap-3 sm:gap-8 min-w-0">
 
           {/* Mobile Hamburger Menu Button */}
           <button
             onClick={() => setIsMobileDrawerOpen(true)}
-            className="lg:hidden p-2 text-neutral-800 hover:bg-[#FAF7F2] rounded-lg transition-colors"
+            className="lg:hidden p-1.5 text-neutral-800 hover:bg-[#FAF7F2] rounded-lg transition-colors shrink-0"
             aria-label="Open Menu"
           >
-            <Menu className="w-6 h-6" />
+            <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
 
           {/* ARILHA Brand Logo Graphic or Uploaded Image Logo */}
-          <Link href={getLocalizedPath('/')} className="flex items-center shrink-0 py-1">
+          <Link href={getLocalizedPath('/')} className="flex items-center shrink-0 py-1 max-w-[140px] xs:max-w-[170px] sm:max-w-[220px]">
             {logoUrl ? (
               <img
                 src={logoUrl}
                 alt="ARILHA Logo"
-                className="h-9 sm:h-11 w-auto object-contain max-w-[180px]"
+                className="h-7 xs:h-8 sm:h-11 w-auto object-contain max-w-full"
               />
             ) : (
               <div className="flex flex-col items-start justify-center group">
-                <div className="flex items-center space-x-1">
-                  <span className="font-serif text-2xl sm:text-3xl font-bold tracking-[0.18em] text-neutral-900 group-hover:text-[#B38548] transition-colors relative">
-                    AR<span className="relative">I<span className="absolute -top-2 left-1/2 -translate-x-1/2 text-[10px] text-[#C59B58]">✦</span></span>LHA
+                <div className="flex items-center space-x-0.5">
+                  <span className="font-serif text-xl xs:text-2xl sm:text-3xl font-bold tracking-[0.14em] sm:tracking-[0.18em] text-neutral-900 group-hover:text-[#B38548] transition-colors relative whitespace-nowrap">
+                    AR<span className="relative">I<span className="absolute -top-1.5 left-1/2 -translate-x-1/2 text-[8px] sm:text-[10px] text-[#C59B58]">✦</span></span>LHA
                   </span>
                 </div>
-                <span className="text-[10px] sm:text-[11px] font-serif italic text-neutral-500 tracking-wider -mt-1 pl-0.5">
+                <span className="text-[9px] sm:text-[11px] font-serif italic text-neutral-500 tracking-wider -mt-1 pl-0.5 whitespace-nowrap">
                   by Irsa Khan
                 </span>
               </div>
@@ -328,13 +328,13 @@ export const Header: React.FC = () => {
             )}
           </div>
 
-          {/* Right Utilities (Icon + Text Label Below) */}
-          <div className="flex items-center space-x-4 sm:space-x-6">
+          {/* Right Utilities (Icon + Text Label Below on Desktop) */}
+          <div className="flex items-center space-x-1 xs:space-x-2 sm:space-x-6 shrink-0">
 
             {/* Mobile Search Toggle */}
             <button
               onClick={() => setIsSearchOpen(!isSearchOpen)}
-              className="sm:hidden p-2 text-neutral-800 hover:bg-[#FAF7F2] rounded-full transition-colors"
+              className="sm:hidden p-1.5 text-neutral-800 hover:bg-[#FAF7F2] rounded-full transition-colors"
               aria-label="Search"
             >
               <Search className="w-5 h-5" />
@@ -346,7 +346,7 @@ export const Header: React.FC = () => {
               return (
                 <Link
                   href={getLocalizedPath(isLoggedIn ? '/account' : '/login')}
-                  className="flex flex-col items-center group text-neutral-800 hover:text-[#B38548] transition-colors"
+                  className="flex flex-col items-center group text-neutral-800 hover:text-[#B38548] transition-colors p-1"
                   title={isLoggedIn ? `${t('nav.account')} (${user?.name || 'Logged In'})` : t('account.sign_in')}
                 >
                   <div className="relative p-0.5">
@@ -355,7 +355,7 @@ export const Header: React.FC = () => {
                       <span className="absolute bottom-0 right-0 w-2 h-2 bg-emerald-500 rounded-full border border-white" />
                     )}
                   </div>
-                  <span className="text-[11px] font-medium mt-0.5 text-neutral-800 group-hover:text-[#B38548]">{t('nav.account')}</span>
+                  <span className="hidden sm:block text-[11px] font-medium mt-0.5 text-neutral-800 group-hover:text-[#B38548]">{t('nav.account')}</span>
                 </Link>
               );
             })()}
@@ -363,7 +363,7 @@ export const Header: React.FC = () => {
             {/* Wishlist Link */}
             <Link
               href={getLocalizedPath('/wishlist')}
-              className="flex flex-col items-center group text-neutral-800 hover:text-[#B38548] transition-colors"
+              className="flex flex-col items-center group text-neutral-800 hover:text-[#B38548] transition-colors p-1"
             >
               <div className="relative p-0.5">
                 <Heart className="w-5 h-5 stroke-[1.5]" />
@@ -373,13 +373,13 @@ export const Header: React.FC = () => {
                   </span>
                 )}
               </div>
-              <span className="text-[11px] font-medium mt-0.5 text-neutral-800 group-hover:text-[#B38548]">{t('nav.wishlist')}</span>
+              <span className="hidden sm:block text-[11px] font-medium mt-0.5 text-neutral-800 group-hover:text-[#B38548]">{t('nav.wishlist')}</span>
             </Link>
 
             {/* Cart Button */}
             <button
               onClick={() => setIsCartDrawerOpen(true)}
-              className="flex flex-col items-center group text-neutral-800 hover:text-[#B38548] transition-colors"
+              className="flex flex-col items-center group text-neutral-800 hover:text-[#B38548] transition-colors p-1"
             >
               <div className="relative p-0.5">
                 <ShoppingBag className="w-5 h-5 stroke-[1.5]" />
@@ -387,7 +387,7 @@ export const Header: React.FC = () => {
                   {cartCount}
                 </span>
               </div>
-              <span className="text-[11px] font-medium mt-0.5 text-neutral-800 group-hover:text-[#B38548]">{t('nav.cart')}</span>
+              <span className="hidden sm:block text-[11px] font-medium mt-0.5 text-neutral-800 group-hover:text-[#B38548]">{t('nav.cart')}</span>
             </button>
 
           </div>
