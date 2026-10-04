@@ -11,13 +11,13 @@ return new class extends Migration
         if (Schema::hasTable('collections')) {
             Schema::table('collections', function (Blueprint $table) {
                 if (!Schema::hasColumn('collections', 'show_in_hero')) {
-                    $table->boolean('show_in_hero')->default(false)->after('banner_url');
+                    $table->boolean('show_in_hero')->default(false);
                 }
                 if (!Schema::hasColumn('collections', 'hero_subtitle')) {
-                    $table->string('hero_subtitle')->nullable()->after('show_in_hero');
+                    $table->string('hero_subtitle')->nullable();
                 }
                 if (!Schema::hasColumn('collections', 'hero_button_text')) {
-                    $table->string('hero_button_text')->nullable()->after('hero_subtitle');
+                    $table->string('hero_button_text')->nullable();
                 }
             });
         }

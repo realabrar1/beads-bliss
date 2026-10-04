@@ -132,10 +132,11 @@ class CMSPublicController extends Controller
 
         $formattedCollections = $collectionHeroBanners->map(function ($c) {
             $img = $this->formatUrl($c->banner_url ?: $c->image_url);
+            $subtitle = $c->hero_subtitle !== null ? $c->hero_subtitle : ($c->description ?? 'EXCLUSIVE COLLECTION');
             return [
                 'id' => 100000 + (int) $c->id,
                 'title' => $c->name ?? '',
-                'subtitle' => $c->hero_subtitle ?? $c->description ?? 'EXCLUSIVE COLLECTION',
+                'subtitle' => $subtitle,
                 'image_url' => $img,
                 'mobile_image_url' => $img,
                 'button_text' => !empty($c->hero_button_text) ? $c->hero_button_text : 'EXPLORE COLLECTION',
