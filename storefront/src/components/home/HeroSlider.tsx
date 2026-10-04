@@ -165,7 +165,7 @@ export const HeroSlider: React.FC = () => {
               </div>
 
               {/* Overlay Content */}
-              {(s.title || s.tag || s.description || s.buttonText) && (
+              {(s.title || s.tag || s.description) && (
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-8 sm:p-16 lg:p-24 text-white">
                   <div className="max-w-7xl mx-auto w-full space-y-4">
                     {s.tag && (
@@ -184,17 +184,6 @@ export const HeroSlider: React.FC = () => {
                       <p className="text-sm sm:text-base text-neutral-200 max-w-lg leading-relaxed font-sans">
                         {s.description}
                       </p>
-                    )}
-
-                    {s.buttonText && (
-                      <div className="pt-2">
-                        <span className="inline-flex items-center space-x-2 px-6 py-3 bg-[#B38548] hover:bg-[#966d37] text-white font-sans text-xs font-bold tracking-widest uppercase rounded-full transition-all shadow-md">
-                          <span>{s.buttonText}</span>
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                          </svg>
-                        </span>
-                      </div>
                     )}
                   </div>
                 </div>
