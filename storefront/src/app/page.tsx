@@ -297,7 +297,7 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-3 xs:grid-cols-3 sm:grid-cols-6 gap-2 xs:gap-3 sm:gap-4 w-full max-w-full">
+        <div className="flex flex-nowrap overflow-x-auto gap-3 sm:gap-4 pb-2 no-scrollbar scroll-smooth snap-x snap-mandatory w-full max-w-full sm:grid sm:grid-cols-6">
           {shopCollections.map((col: any, idx: number) => {
             const imgSrc = col.image_url || col.image || 'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?q=80&w=600&auto=format&fit=crop';
             const sub = col.description || col.subtitle || 'Explore collection';
@@ -306,9 +306,9 @@ export default async function HomePage() {
               <Link
                 key={col.slug || idx}
                 href={`/collections/${col.slug}`}
-                className="group bg-[#F4EEE5] hover:bg-[#EFE7DA] rounded-t-full rounded-b-3xl p-1.5 pt-2 pb-3 sm:p-4 sm:pt-4 sm:pb-6 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xs w-full"
+                className="group bg-[#F4EEE5] hover:bg-[#EFE7DA] rounded-t-full rounded-b-3xl p-2 pt-2.5 pb-3.5 sm:p-4 sm:pt-4 sm:pb-6 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xs shrink-0 snap-start w-[100px] xs:w-[115px] sm:w-auto"
               >
-                <div className="relative w-14 h-14 xs:w-16 xs:h-16 sm:w-32 sm:h-32 rounded-full overflow-hidden shrink-0 bg-neutral-200">
+                <div className="relative w-16 h-16 xs:w-20 xs:h-20 sm:w-32 sm:h-32 rounded-full overflow-hidden shrink-0 bg-neutral-200">
                   <Image
                     src={imgSrc}
                     alt={col.name}
@@ -316,7 +316,7 @@ export default async function HomePage() {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <h3 className="font-sans font-bold text-[9.5px] xs:text-[11px] sm:text-sm uppercase tracking-tight sm:tracking-wider text-neutral-900 group-hover:text-[#B38548] transition-colors mt-1.5 sm:mt-3.5 line-clamp-1">
+                <h3 className="font-sans font-bold text-[10px] xs:text-[11.5px] sm:text-sm uppercase tracking-tight sm:tracking-wider text-neutral-900 group-hover:text-[#B38548] transition-colors mt-2 sm:mt-3.5 line-clamp-1 w-full text-center px-0.5">
                   {col.name}
                 </h3>
                 <p className="hidden sm:block text-xs text-neutral-800 mt-1 line-clamp-2 leading-snug px-0.5 font-normal">
