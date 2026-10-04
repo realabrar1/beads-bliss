@@ -21,22 +21,24 @@ interface Slide {
 export const HeroSlider: React.FC = () => {
   const router = useRouter();
   const { t, getLocalizedPath } = useLanguage();
-  const [slides, setSlides] = useState<Slide[]>([
+  const getDefaultSlides = (): Slide[] => [
     {
       id: 1,
       image: '/images/hero1_image.png',
       mobileImage: '/images/hero1_image.png',
-      buttonText: t('home.hero_cta'),
+      buttonText: t('home.hero_cta') || 'SHOP NOW',
       link: '/collections/diwali',
     },
     {
       id: 2,
       image: '/images/hero2_image.png',
       mobileImage: '/images/hero2_image.png',
-      buttonText: t('home.hero_cta'),
+      buttonText: t('home.hero_cta') || 'SHOP NOW',
       link: '/collections/earrings',
     },
-  ]);
+  ];
+
+  const [slides, setSlides] = useState<Slide[]>(getDefaultSlides());
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [touchStart, setTouchStart] = useState<number | null>(null);
@@ -59,8 +61,14 @@ export const HeroSlider: React.FC = () => {
           link: b.button_url || '/shop',
         }));
         setSlides(formatted);
+      } else {
+        setSlides(getDefaultSlides());
       }
-    }).catch(console.error);
+    }).catch(() => {
+      if (isMounted) {
+        setSlides(getDefaultSlides());
+      }
+    });
 
     return () => {
       isMounted = false;
