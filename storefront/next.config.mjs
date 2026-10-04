@@ -3,7 +3,6 @@ const nextConfig = {
   images: {
     unoptimized: true,
     dangerouslyAllowSVG: true,
-    dangerouslyAllowLocalIP: true,
     remotePatterns: [
       {
         protocol: 'https',
