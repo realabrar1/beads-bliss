@@ -164,25 +164,25 @@ export const AddToCartButton: React.FC<AddToCartButtonProps> = ({
           e.preventDefault();
           e.stopPropagation();
         }}
-        className={`inline-flex items-center justify-between rounded-xl font-sans font-bold bg-[#B38548] text-white shadow-2xs overflow-hidden transition-all ${
-          compact ? 'h-7 px-1.5 min-w-[75px] text-[10px]' : 'h-9 px-2 min-w-[95px] text-xs'
+        className={`inline-flex items-center justify-between rounded-xl font-sans font-bold bg-[#B38548] text-white shadow-2xs overflow-hidden transition-all shrink-0 ${
+          compact ? 'h-7 px-1 min-w-[65px] sm:min-w-[75px] text-[10px]' : 'h-9 px-2 min-w-[95px] text-xs'
         } ${className}`}
       >
         <button
           type="button"
           onClick={handleDecrement}
-          className="w-5 h-full flex items-center justify-center hover:bg-black/20 rounded transition-colors text-white font-bold active:scale-90"
+          className="w-4 sm:w-5 h-full flex items-center justify-center hover:bg-black/20 rounded transition-colors text-white font-bold active:scale-90 text-xs"
           aria-label="Decrease quantity"
         >
           -
         </button>
-        <span className="px-1 text-center font-bold tracking-wider text-white select-none">
+        <span className="px-0.5 text-center font-bold tracking-wider text-white select-none text-[10px] sm:text-xs">
           {cartQuantity}
         </span>
         <button
           type="button"
           onClick={handleIncrement}
-          className="w-5 h-full flex items-center justify-center hover:bg-black/20 rounded transition-colors text-white font-bold active:scale-90"
+          className="w-4 sm:w-5 h-full flex items-center justify-center hover:bg-black/20 rounded transition-colors text-white font-bold active:scale-90 text-xs"
           aria-label="Increase quantity"
         >
           +
@@ -195,12 +195,19 @@ export const AddToCartButton: React.FC<AddToCartButtonProps> = ({
     <button
       type="button"
       onClick={handleIncrement}
-      className={`rounded-xl font-sans font-bold uppercase tracking-wider transition-all flex items-center justify-center space-x-1.5 bg-[#B38548] hover:bg-[#966C32] text-white active:scale-95 shadow-2xs ${
-        compact ? 'px-2.5 py-1 text-[10px]' : 'px-3.5 py-2 text-[11px]'
+      className={`rounded-xl font-sans font-bold uppercase tracking-wider transition-all flex items-center justify-center space-x-1 shrink-0 bg-[#B38548] hover:bg-[#966C32] text-white active:scale-95 shadow-2xs ${
+        compact ? 'px-2 py-1 text-[9.5px] sm:px-2.5 sm:py-1 sm:text-[10px] h-7' : 'px-3.5 py-2 text-[11px]'
       } ${className}`}
     >
-      <ShoppingBag className="w-3.5 h-3.5 hidden sm:inline-block" />
-      <span>{displayButtonText}</span>
+      <ShoppingBag className="w-3 h-3 text-white inline-block sm:w-3.5 sm:h-3.5" />
+      {compact ? (
+        <>
+          <span className="hidden sm:inline">{displayButtonText}</span>
+          <span className="sm:hidden">ADD</span>
+        </>
+      ) : (
+        <span>{displayButtonText}</span>
+      )}
     </button>
   );
 };
