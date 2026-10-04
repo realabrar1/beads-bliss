@@ -46,11 +46,17 @@ export const HeroSlider: React.FC = () => {
 
   useEffect(() => {
     let isMounted = true;
-    cmsService.getHeroBanners().then((res) => {
+    cmsService.getHeroBanners().then((res: any) => {
       if (!isMounted) return;
-      const rawData = res.data || (Array.isArray(res) ? res : null);
-      if (res.success && Array.isArray(rawData) && rawData.length > 0) {
-        const formatted = rawData.map((b: any) => ({
+      let bannerList: any[] = [];
+      if (res && Array.isArray(res.data)) {
+        bannerList = res.data;
+      } else if (Array.isArray(res)) {
+        bannerList = res;
+      }
+
+      if (bannerList.length > 0) {
+        const formatted = bannerList.map((b: any) => ({
           id: b.id,
           image: b.image_url,
           mobileImage: b.mobile_image_url || b.image_url,

@@ -147,15 +147,25 @@ class CMSPublicController extends Controller
             ];
         })->toArray();
 
-        $allSlides = array_merge($formattedBanners, $formattedCollections);
+        // Strict priority logic:
+        // 1. If active direct hero banners exist in `hero_banners` (/dashboard/banners), return ONLY direct banners.
+        // 2. Else if active collection hero slides exist in `collections` (show_in_hero = 1), return collection hero slides.
+        // 3. Otherwise return empty array [] (storefront will show default fallback banners).
+        if (!empty($formattedBanners)) {
+            $finalSlides = $formattedBanners;
+        } elseif (!empty($formattedCollections)) {
+            $finalSlides = $formattedCollections;
+        } else {
+            $finalSlides = [];
+        }
 
-        usort($allSlides, function ($a, $b) {
+        usort($finalSlides, function ($a, $b) {
             return ($a['sort_order'] ?? 0) <=> ($b['sort_order'] ?? 0);
         });
 
         return response()->json([
             'success' => true,
-            'data' => array_values($allSlides),
+            'data' => array_values($finalSlides),
         ], 200);
     }
 
