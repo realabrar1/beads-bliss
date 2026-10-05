@@ -42,6 +42,9 @@ class OrderAdminService
 
         if ($status) {
             $query->where('order_status', $status);
+        } else {
+            // Exclude unconfirmed abandoned/failed checkout attempts from default confirmed orders view
+            $query->whereNotIn('order_status', ['PENDING_PAYMENT', 'PAYMENT_FAILED']);
         }
 
         if ($paymentStatus) {

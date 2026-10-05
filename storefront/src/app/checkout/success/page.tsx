@@ -97,6 +97,39 @@ function OrderSuccessContent() {
     ? new Date(order.created_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
     : new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 
+  const isUnpaidAttempt = !isCod && (currentStatus === 'PENDING_PAYMENT' || currentStatus === 'PAYMENT_FAILED' || !isPaid);
+
+  if (isUnpaidAttempt && !isLoading) {
+    return (
+      <div className="max-w-xl mx-auto py-8 px-4 text-center space-y-6">
+        <div className="w-16 h-16 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto shadow-sm">
+          <AlertCircle className="w-10 h-10" />
+        </div>
+        <div className="space-y-2">
+          <h1 className="font-serif text-3xl font-medium text-neutral-900">Payment Incomplete</h1>
+          <p className="text-xs text-neutral-600 leading-relaxed max-w-md mx-auto">
+            Your payment for order <strong className="font-mono text-neutral-900">#{displayOrderNumber}</strong> was not completed.
+            If money was debited from your account, it will be automatically refunded by your bank within 3–5 business days.
+          </p>
+        </div>
+        <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+          <Link
+            href="/checkout"
+            className="py-3.5 px-6 bg-[#B38548] hover:bg-[#966C32] text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-md transition-all text-center"
+          >
+            Retry Payment
+          </Link>
+          <Link
+            href="/shop"
+            className="py-3.5 px-6 bg-white border border-neutral-300 text-neutral-800 hover:bg-neutral-50 text-xs font-bold uppercase tracking-wider rounded-xl transition-all text-center"
+          >
+            Return to Shop
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       {/* Header Success Section */}

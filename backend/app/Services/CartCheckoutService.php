@@ -253,6 +253,10 @@ class CartCheckoutService
             $billingAddress = $checkoutData['billing_address'] ?? $shippingAddress;
 
             // Create Order
+            $isCodOrder = ($payMethod === 'COD');
+            $initialOrderStatus = $isCodOrder ? 'CONFIRMED' : 'PENDING_PAYMENT';
+            $initialPaymentStatus = 'PENDING';
+
             $order = Order::create([
                 'user_id' => $user->id,
                 'order_number' => $orderNumber,
@@ -262,8 +266,8 @@ class CartCheckoutService
                 'tax_amount' => round($taxAmount, 2),
                 'total_amount' => round($totalAmount, 2),
                 'currency' => 'INR',
-                'payment_status' => 'PENDING',
-                'order_status' => 'PENDING',
+                'payment_status' => $initialPaymentStatus,
+                'order_status' => $initialOrderStatus,
                 'shipping_address_snapshot' => $shippingAddress,
                 'billing_address_snapshot' => $billingAddress,
             ]);
@@ -315,7 +319,7 @@ class CartCheckoutService
                 'provider' => $payMethod,
                 'amount' => $totalAmount,
                 'currency' => 'INR',
-                'status' => $payMethod === 'COD' ? 'PENDING' : 'INITIATED',
+                'status' => $isCodOrder ? 'PENDING' : 'INITIATED',
             ]);
 
             // Record Coupon Usage if coupon applied
@@ -323,58 +327,62 @@ class CartCheckoutService
                 $this->couponService->recordUsage($discountCalc['applied_coupon']['id'], $user->id, $order->id);
             }
 
-            // Mark customer cart as CONVERTED
-            $cart = Cart::where('customer_id', $user->id)->where('status', 'ACTIVE')->first();
-            if (!$cart && $guestSessionId) {
-                $cart = Cart::where('guest_session_id', $guestSessionId)->where('status', 'ACTIVE')->first();
-            }
-            if ($cart) {
-                $cart->update(['status' => 'CONVERTED']);
+            // For COD orders: mark cart as CONVERTED immediately
+            if ($isCodOrder) {
+                $cart = Cart::where('customer_id', $user->id)->where('status', 'ACTIVE')->first();
+                if (!$cart && $guestSessionId) {
+                    $cart = Cart::where('guest_session_id', $guestSessionId)->where('status', 'ACTIVE')->first();
+                }
+                if ($cart) {
+                    $cart->update(['status' => 'CONVERTED']);
+                }
             }
 
             // Initial Order Status History
             OrderStatusHistory::create([
                 'order_id' => $order->id,
                 'previous_status' => null,
-                'new_status' => 'PENDING',
-                'comment' => 'Order created via checkout.',
+                'new_status' => $initialOrderStatus,
+                'comment' => $isCodOrder ? 'COD Order placed successfully.' : 'Online Payment initiated at checkout.',
                 'changed_by' => $user->id,
                 'created_at' => now(),
             ]);
 
-            // Queue Customer & Admin Order Confirmation Emails
-            try {
-                $freshOrder = $order->fresh(['items']);
-                $orderData = $freshOrder ? $freshOrder->toArray() : $order->toArray();
-                $custEmail = $shippingAddress['email'] ?? $user->email ?? '';
-                $custName = $shippingAddress['name'] ?? $user->name ?? 'Valued Customer';
+            // Dispatch Emails and Admin Notifications ONLY for COD orders.
+            // Online payments will dispatch emails & notifications ONLY AFTER server-side payment signature verification!
+            if ($isCodOrder) {
+                try {
+                    $freshOrder = $order->fresh(['items']);
+                    $orderData = $freshOrder ? $freshOrder->toArray() : $order->toArray();
+                    $custEmail = $shippingAddress['email'] ?? $user->email ?? '';
+                    $custName = $shippingAddress['name'] ?? $user->name ?? 'Valued Customer';
 
-                if (!empty($custEmail)) {
+                    if (!empty($custEmail)) {
+                        \App\Jobs\SendEmailNotificationJob::dispatch(
+                            'order_confirmation',
+                            $custEmail,
+                            $custName,
+                            ['order' => $orderData, 'customer_name' => $custName]
+                        );
+                    }
+
+                    $adminEmail = env('ADMIN_NOTIFICATION_EMAIL', 'arilha017@gmail.com');
                     \App\Jobs\SendEmailNotificationJob::dispatch(
-                        'order_confirmation',
-                        $custEmail,
-                        $custName,
-                        ['order' => $orderData, 'customer_name' => $custName]
+                        'admin_new_order',
+                        $adminEmail,
+                        'Admin Concierge',
+                        ['order' => $orderData]
                     );
+
+                    \App\Models\StoreNotification::createNotification(
+                        'New Order Received (COD)',
+                        "Order #{$order->order_number} placed for ₹" . number_format($order->total_amount, 2) . " by {$custName}.",
+                        'order',
+                        "/dashboard/orders"
+                    );
+                } catch (\Throwable $ex) {
+                    \Illuminate\Support\Facades\Log::warning('CartCheckoutService: Email/Notification dispatch failed for COD order: ' . $ex->getMessage());
                 }
-
-                $adminEmail = env('ADMIN_NOTIFICATION_EMAIL', 'arilha017@gmail.com');
-                \App\Jobs\SendEmailNotificationJob::dispatch(
-                    'admin_new_order',
-                    $adminEmail,
-                    'Admin Concierge',
-                    ['order' => $orderData]
-                );
-
-                // Create Live Store Notification for Admin Header
-                \App\Models\StoreNotification::createNotification(
-                    'New Order Received',
-                    "Order #{$order->order_number} placed for ₹" . number_format($order->total, 2) . " by {$custName}.",
-                    'order',
-                    "/dashboard/orders"
-                );
-            } catch (\Throwable $ex) {
-                \Illuminate\Support\Facades\Log::warning('CartCheckoutService: Email/Notification dispatch failed: ' . $ex->getMessage());
             }
 
             return $order->load(['items', 'latestPayment', 'statusHistory']);

@@ -176,11 +176,16 @@ class PaymentService
                 'paid_at' => now(),
             ]);
 
-            // Update Order Record: Order transitions from PENDING -> CONFIRMED
+            // Update Order Record: Order transitions from PENDING_PAYMENT -> CONFIRMED
             $order->update([
                 'order_status' => 'CONFIRMED',
                 'payment_status' => 'PAID',
             ]);
+
+            // Mark active cart for customer as CONVERTED
+            if ($order->user_id) {
+                \App\Models\Cart::where('customer_id', $order->user_id)->where('status', 'ACTIVE')->update(['status' => 'CONVERTED']);
+            }
 
             // Record Payment Transaction History
             PaymentTransaction::create([
@@ -196,13 +201,14 @@ class PaymentService
                 ],
             ]);
 
-            $freshOrder = $order->fresh();
-            $orderData = $freshOrder->toArray();
+            $freshOrder = $order->fresh(['items', 'user']);
+            $orderData = $freshOrder ? $freshOrder->toArray() : $order->toArray();
 
             // Queue Transactional Emails asynchronously ONLY AFTER payment signature verification
             try {
-                $customerEmail = $order->shipping_address['email'] ?? $customer->email ?? '';
-                $customerName = $order->shipping_address['name'] ?? $customer->name ?? '';
+                $shippingAddress = $order->shipping_address_snapshot ?? [];
+                $customerEmail = $shippingAddress['email'] ?? ($order->user ? $order->user->email : '');
+                $customerName = $shippingAddress['name'] ?? ($order->user ? $order->user->name : 'Valued Customer');
 
                 if (!empty($customerEmail)) {
                     // 1. Order Confirmation Email
@@ -233,8 +239,8 @@ class PaymentService
 
                 // Create Live Store Notification for Admin Header
                 \App\Models\StoreNotification::createNotification(
-                    'New Order Received',
-                    "Order #{$order->order_number} placed for ₹" . number_format($order->total, 2) . " by {$customerName}.",
+                    'New Order Received (Online Payment)',
+                    "Order #{$order->order_number} placed for ₹" . number_format($order->total_amount, 2) . " by {$customerName}.",
                     'order',
                     "/dashboard/orders"
                 );
