@@ -358,7 +358,7 @@ class CartCheckoutService
                     $custName = $shippingAddress['name'] ?? $user->name ?? 'Valued Customer';
 
                     if (!empty($custEmail)) {
-                        \App\Jobs\SendEmailNotificationJob::dispatch(
+                        \App\Jobs\SendEmailNotificationJob::dispatchSync(
                             'order_confirmation',
                             $custEmail,
                             $custName,
@@ -366,8 +366,8 @@ class CartCheckoutService
                         );
                     }
 
-                    $adminEmail = env('ADMIN_NOTIFICATION_EMAIL', 'arilha017@gmail.com');
-                    \App\Jobs\SendEmailNotificationJob::dispatch(
+                    $adminEmail = config('mail.from.address') ?: env('ADMIN_NOTIFICATION_EMAIL', 'arilha017@gmail.com');
+                    \App\Jobs\SendEmailNotificationJob::dispatchSync(
                         'admin_new_order',
                         $adminEmail,
                         'Admin Concierge',

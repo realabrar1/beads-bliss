@@ -26,7 +26,7 @@ class AuthService
 
         // Dispatch Welcome Email Notification Job & Admin Notification
         try {
-            \App\Jobs\SendEmailNotificationJob::dispatch(
+            \App\Jobs\SendEmailNotificationJob::dispatchSync(
                 'welcome_email',
                 $user->email,
                 $user->name,

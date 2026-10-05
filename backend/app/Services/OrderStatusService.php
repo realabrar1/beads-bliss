@@ -14,6 +14,7 @@ class OrderStatusService
      */
     protected array $allowedTransitions = [
         'PENDING' => ['CONFIRMED', 'CANCELLED'],
+        'PENDING_PAYMENT' => ['CONFIRMED', 'CANCELLED'],
         'CONFIRMED' => ['PROCESSING', 'CANCELLED'],
         'PROCESSING' => ['PACKED', 'CANCELLED'],
         'PACKED' => ['SHIPPED', 'CANCELLED'],
@@ -81,6 +82,16 @@ class OrderStatusService
                 );
             }
 
+            // Create Live Admin Store Notification
+            try {
+                \App\Models\StoreNotification::createNotification(
+                    'Order Status Updated',
+                    "Order #{$order->order_number} status updated to {$newStatus}.",
+                    'order',
+                    "/dashboard/orders"
+                );
+            } catch (\Throwable $ex) {}
+
             // Dispatch Order Status Change Email Notifications
             try {
                 $orderData = $order->fresh()->load('items')->toArray();
@@ -89,11 +100,11 @@ class OrderStatusService
 
                 if (!empty($customerEmail)) {
                     if ($newStatus === 'PROCESSING') {
-                        \App\Jobs\SendEmailNotificationJob::dispatch('order_processing', $customerEmail, $customerName, ['order' => $orderData]);
+                        \App\Jobs\SendEmailNotificationJob::dispatchSync('order_processing', $customerEmail, $customerName, ['order' => $orderData]);
                     } elseif ($newStatus === 'SHIPPED') {
-                        \App\Jobs\SendEmailNotificationJob::dispatch('order_shipped', $customerEmail, $customerName, ['order' => $orderData]);
+                        \App\Jobs\SendEmailNotificationJob::dispatchSync('order_shipped', $customerEmail, $customerName, ['order' => $orderData]);
                     } elseif ($newStatus === 'DELIVERED') {
-                        \App\Jobs\SendEmailNotificationJob::dispatch('order_delivered', $customerEmail, $customerName, ['order' => $orderData]);
+                        \App\Jobs\SendEmailNotificationJob::dispatchSync('order_delivered', $customerEmail, $customerName, ['order' => $orderData]);
                     }
                 }
             } catch (\Throwable $ex) {

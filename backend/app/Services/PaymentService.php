@@ -212,7 +212,7 @@ class PaymentService
 
                 if (!empty($customerEmail)) {
                     // 1. Order Confirmation Email
-                    \App\Jobs\SendEmailNotificationJob::dispatch(
+                    \App\Jobs\SendEmailNotificationJob::dispatchSync(
                         'order_confirmation',
                         $customerEmail,
                         $customerName,
@@ -220,7 +220,7 @@ class PaymentService
                     );
 
                     // 2. Payment Confirmation Email
-                    \App\Jobs\SendEmailNotificationJob::dispatch(
+                    \App\Jobs\SendEmailNotificationJob::dispatchSync(
                         'payment_confirmation',
                         $customerEmail,
                         $customerName,
@@ -229,8 +229,8 @@ class PaymentService
                 }
 
                 // 3. Admin Alert: New Order Placed
-                $adminEmail = env('ADMIN_NOTIFICATION_EMAIL', 'arilha017@gmail.com');
-                \App\Jobs\SendEmailNotificationJob::dispatch(
+                $adminEmail = config('mail.from.address') ?: env('ADMIN_NOTIFICATION_EMAIL', 'arilha017@gmail.com');
+                \App\Jobs\SendEmailNotificationJob::dispatchSync(
                     'admin_new_order',
                     $adminEmail,
                     'Admin Concierge',
@@ -245,7 +245,7 @@ class PaymentService
                     "/dashboard/orders"
                 );
             } catch (\Throwable $ex) {
-                Log::warning("PaymentService: Failed to queue order confirmation emails: " . $ex->getMessage());
+                Log::warning("PaymentService: Failed to send order confirmation emails: " . $ex->getMessage());
             }
 
             return [
