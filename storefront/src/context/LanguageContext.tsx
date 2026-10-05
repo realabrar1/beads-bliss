@@ -84,38 +84,37 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, [pathname, getLangFromPath]);
 
   // Handle explicit language change by user
-  const setLanguage = useCallback(
-    (newLang: Language) => {
-      setLanguageState(newLang);
-      try {
-        localStorage.setItem(STORAGE_KEY, newLang);
-        document.cookie = `${STORAGE_KEY}=${newLang}; path=/; max-age=31536000; SameSite=Lax`;
-        document.documentElement.lang = newLang;
-      } catch {}
+  const setLanguage = useCallback((newLang: Language) => {
+    setLanguageState(newLang);
+    try {
+      localStorage.setItem(STORAGE_KEY, newLang);
+      document.cookie = `${STORAGE_KEY}=${newLang}; path=/; max-age=31536000; SameSite=Lax`;
+      document.documentElement.lang = newLang;
+    } catch {}
 
-      // Update URL route to reflect language choice e.g. /kn/shop or /shop
-      if (pathname) {
-        let cleanPath = pathname;
-        if (cleanPath.startsWith('/kn/') || cleanPath.startsWith('/ml/')) {
-          cleanPath = cleanPath.slice(3);
-        } else if (cleanPath === '/kn' || cleanPath === '/ml') {
-          cleanPath = '/';
-        }
-
-        let targetPath = cleanPath;
-        if (newLang === 'kn') {
-          targetPath = `/kn${cleanPath === '/' ? '' : cleanPath}`;
-        } else if (newLang === 'ml') {
-          targetPath = `/ml${cleanPath === '/' ? '' : cleanPath}`;
-        }
-
-        if (targetPath !== pathname) {
-          router.push(targetPath);
-        }
+    if (typeof window !== 'undefined') {
+      let cleanPath = window.location.pathname;
+      if (cleanPath.startsWith('/kn/') || cleanPath.startsWith('/ml/')) {
+        cleanPath = cleanPath.slice(3);
+      } else if (cleanPath === '/kn' || cleanPath === '/ml') {
+        cleanPath = '/';
       }
-    },
-    [pathname, router]
-  );
+
+      let targetPath = cleanPath;
+      if (newLang === 'kn') {
+        targetPath = `/kn${cleanPath === '/' ? '' : cleanPath}`;
+      } else if (newLang === 'ml') {
+        targetPath = `/ml${cleanPath === '/' ? '' : cleanPath}`;
+      }
+
+      const currentSearch = window.location.search;
+      const finalUrl = `${targetPath}${currentSearch}`;
+
+      if (window.location.pathname + window.location.search !== finalUrl) {
+        window.location.href = finalUrl;
+      }
+    }
+  }, []);
 
   // Translation helper function supporting optional fallback text or params object
   const t = useCallback(
