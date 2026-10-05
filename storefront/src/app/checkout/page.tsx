@@ -19,7 +19,10 @@ import {
   Award,
   Heart,
   Gift,
-  Check
+  Check,
+  ShoppingBag,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
 import { cartService, CartPayload } from '@/services/cartService';
 import { addressService, CustomerAddress } from '@/services/addressService';
@@ -68,6 +71,9 @@ export default function CheckoutPage() {
   const [applyingCoupon, setApplyingCoupon] = useState(false);
   const [couponMsg, setCouponMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
+  // Mobile Order Summary Accordion State
+  const [showMobileSummaryDetails, setShowMobileSummaryDetails] = useState(true);
+
   // Placement
   const [placingOrder, setPlacingOrder] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
@@ -83,7 +89,7 @@ export default function CheckoutPage() {
       if (res.success && res.data) {
         setCart(res.data);
         if (res.data.free_gift && !res.data.free_gift.eligible) {
-          // Clear free gift selection if no longer eligible (e.g. switched to COD under ₹500)
+          // Clear free gift selection if no longer eligible
           setSelectedFreeGiftId(null);
         }
       }
@@ -160,11 +166,11 @@ export default function CheckoutPage() {
     fetchInitialData();
   }, []);
 
-  // Handle Payment Method Switch & Free Gift Eligibility Recalculation
+  // Handle Payment Method Switch & Recalculate
   const handlePaymentOptionChange = (newMethod: 'UPI' | 'CARD' | 'NETBANKING' | 'COD') => {
     setPaymentOption(newMethod);
     let nextGiftId = selectedFreeGiftId;
-    if (newMethod === 'COD' && (cart?.subtotal || 0) < 500) {
+    if (cart && (cart.subtotal || 0) < 899) {
       nextGiftId = null;
       setSelectedFreeGiftId(null);
     }
@@ -359,25 +365,51 @@ export default function CheckoutPage() {
   if (loadingCart) {
     return (
       <div className="min-h-screen bg-[#FDFBF7] flex items-center justify-center py-20">
-        <div className="text-center">
-          <div className="w-10 h-10 border-4 border-[#B38548] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+        <div className="text-center space-y-3">
+          <div className="w-10 h-10 border-4 border-[#B38548] border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="text-xs font-semibold text-neutral-600">Loading secure checkout...</p>
         </div>
       </div>
     );
   }
 
-  const freeGiftInfo = cart?.free_gift;
-  const isFreeGiftEligible = freeGiftInfo?.eligible ?? false;
+  // Handle Empty Cart
+  if (!cart || !cart.items || cart.items.length === 0) {
+    return (
+      <div className="min-h-screen bg-[#FDFBF7] flex items-center justify-center py-20 px-4">
+        <div className="max-w-md w-full text-center space-y-5 bg-white p-8 rounded-3xl border border-[#EFE6D8] shadow-sm">
+          <div className="w-16 h-16 bg-[#FAF4EB] text-[#B38548] rounded-full flex items-center justify-center mx-auto">
+            <ShoppingBag className="w-8 h-8" />
+          </div>
+          <div className="space-y-1">
+            <h2 className="font-serif text-2xl font-bold text-neutral-900">Your Bag is Empty</h2>
+            <p className="text-xs text-neutral-500">
+              You don't have any items in your checkout bag. Explore our anti-tarnish jewellery collections to add items.
+            </p>
+          </div>
+          <Link
+            href="/shop"
+            className="inline-block w-full py-3.5 px-6 bg-[#B38548] hover:bg-[#966C32] text-white font-sans font-bold text-xs uppercase tracking-wider rounded-xl shadow-md transition-all text-center"
+          >
+            Explore Jewellery Collection
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const freeGiftInfo = cart.free_gift;
+  const isFreeGiftEligible = freeGiftInfo?.eligible ?? (cart.subtotal >= 899);
   const giftOptions = freeGiftInfo?.options || [];
   const selectedGiftObj = giftOptions.find((g) => g.product_id === selectedFreeGiftId);
+  const finalTotalAmount = cart.total || cart.subtotal || 0;
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] py-8 px-4 sm:px-6 lg:px-8 space-y-12">
+    <div className="min-h-screen bg-[#FDFBF7] py-8 px-4 sm:px-6 lg:px-8 space-y-10">
       <div className="max-w-6xl mx-auto space-y-8">
         
         {/* Header Title & Stepper */}
-        <div className="text-center space-y-6">
+        <div className="text-center space-y-5">
           <h1 className="font-serif text-3xl sm:text-4xl text-neutral-900 font-medium tracking-tight">
             {t('checkout.title', 'Secure Checkout')}
           </h1>
@@ -387,7 +419,7 @@ export default function CheckoutPage() {
               <div className="w-9 h-9 rounded-full bg-[#B38548] text-white font-bold text-xs flex items-center justify-center shadow-xs">
                 1
               </div>
-              <span className="text-[11px] font-bold text-neutral-900">{t('checkout.shipping_address', 'Shipping Details')}</span>
+              <span className="text-[11px] font-bold text-neutral-900">{t('checkout.shipping_address', 'Order & Shipping')}</span>
             </div>
             <div className="h-0.5 bg-[#EFE6D8] w-12 sm:w-20 -mt-5"></div>
             <div className="flex flex-col items-center space-y-1">
@@ -401,7 +433,7 @@ export default function CheckoutPage() {
               <div className="w-9 h-9 rounded-full bg-white border-2 border-[#EFE6D8] text-neutral-400 font-bold text-xs flex items-center justify-center">
                 3
               </div>
-              <span className="text-[11px] font-semibold text-neutral-400">{t('checkout.place_order', 'Order Placed')}</span>
+              <span className="text-[11px] font-semibold text-neutral-400">{t('checkout.place_order', 'Confirmation')}</span>
             </div>
           </div>
         </div>
@@ -415,14 +447,135 @@ export default function CheckoutPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          {/* Main Checkout Column */}
+          {/* Left / Main Checkout Column */}
           <div className="lg:col-span-7 space-y-6">
-            
-            {/* 1. SHIPPING ADDRESS FORM */}
-            <div className="bg-white rounded-3xl p-6 border border-[#EFE6D8] shadow-2xs space-y-4">
+
+            {/* 1. ORDER SUMMARY SECTION */}
+            <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#EFE6D8] shadow-2xs space-y-4">
+              <div className="flex items-center justify-between border-b border-[#F5EDE0] pb-3">
+                <div className="flex items-center space-x-2">
+                  <ShoppingBag className="w-4 h-4 text-[#B38548]" />
+                  <h2 className="font-bold text-xs uppercase tracking-wider text-neutral-900">
+                    1. ORDER SUMMARY ({cart.item_count} {cart.item_count === 1 ? 'ITEM' : 'ITEMS'})
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowMobileSummaryDetails(!showMobileSummaryDetails)}
+                  className="lg:hidden text-xs text-[#B38548] font-bold flex items-center gap-1 focus:outline-none"
+                >
+                  {showMobileSummaryDetails ? (
+                    <>Hide Details <ChevronUp className="w-4 h-4" /></>
+                  ) : (
+                    <>View Details (₹{finalTotalAmount.toLocaleString('en-IN')}) <ChevronDown className="w-4 h-4" /></>
+                  )}
+                </button>
+              </div>
+
+              {/* Order Summary Products List */}
+              {showMobileSummaryDetails && (
+                <div className="space-y-4">
+                  <div className="divide-y divide-[#F5EDE0]">
+                    {cart.items.map((item) => {
+                      const hasDiscount = item.mrp && item.mrp > item.unit_price;
+                      const sizeDisplay = item.size && item.size !== 'Standard' && item.size !== 'Default' ? item.size : null;
+                      const colorDisplay = item.color && item.color !== 'Standard' && item.color !== 'Default' ? item.color : null;
+
+                      return (
+                        <div key={item.cart_item_id} className="py-4 first:pt-0 last:pb-0 flex gap-4 items-start">
+                          {/* Product Image */}
+                          <div className="relative w-20 h-24 sm:w-24 sm:h-28 bg-neutral-100 rounded-2xl overflow-hidden shrink-0 border border-[#EFE6D8]">
+                            <img
+                              src={item.image_url || 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=600&auto=format&fit=crop'}
+                              alt={item.product_name}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+
+                          {/* Product Details */}
+                          <div className="flex-1 space-y-1.5 text-xs">
+                            <h3 className="font-bold text-neutral-900 text-sm sm:text-base leading-snug">
+                              {item.product_name}
+                            </h3>
+
+                            {/* Jewellery Size & Variant Badges */}
+                            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-neutral-600">
+                              {sizeDisplay && (
+                                <span className="bg-[#FAF4EB] border border-[#E8DEC8] text-amber-900 px-2.5 py-0.5 rounded-md font-semibold">
+                                  Size: <strong>{sizeDisplay}</strong>
+                                </span>
+                              )}
+                              {colorDisplay && (
+                                <span className="bg-[#FAF4EB] border border-[#E8DEC8] text-amber-900 px-2.5 py-0.5 rounded-md font-semibold">
+                                  Color: <strong>{colorDisplay}</strong>
+                                </span>
+                              )}
+                              <span className="bg-[#FDFBF7] border border-[#E8DEC8] text-neutral-700 px-2.5 py-0.5 rounded-md font-semibold">
+                                Qty: <strong>{item.quantity}</strong>
+                              </span>
+                            </div>
+
+                            {/* Price Breakdown for this item */}
+                            <div className="pt-1 space-y-0.5">
+                              <div className="flex items-baseline gap-2">
+                                <span className="font-bold text-sm sm:text-base text-neutral-900">
+                                  ₹{(item.line_total || item.unit_price * item.quantity).toLocaleString('en-IN')}
+                                </span>
+                                {hasDiscount && (
+                                  <>
+                                    <span className="text-xs text-neutral-400 line-through">
+                                      ₹{(item.mrp * item.quantity).toLocaleString('en-IN')}
+                                    </span>
+                                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
+                                      {item.discount_percent}% OFF
+                                    </span>
+                                  </>
+                                )}
+                              </div>
+                              {hasDiscount && (
+                                <p className="text-[10px] text-emerald-700 font-semibold">
+                                  Discount: -₹{((item.mrp - item.unit_price) * item.quantity).toLocaleString('en-IN')}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Selected Free Gift Line Item */}
+                  {selectedGiftObj && (
+                    <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3.5 flex gap-3.5 items-center">
+                      <div className="relative w-16 h-20 bg-white rounded-xl overflow-hidden shrink-0 border border-amber-300">
+                        <img
+                          src={selectedGiftObj.image_url}
+                          alt={selectedGiftObj.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="flex-1 text-xs space-y-0.5">
+                        <span className="px-2 py-0.5 bg-amber-700 text-white font-bold text-[9px] uppercase tracking-wider rounded-md">
+                          🎁 FREE GIFT INCLUDED
+                        </span>
+                        <h4 className="font-bold text-neutral-900 leading-snug mt-1">{selectedGiftObj.title}</h4>
+                        <p className="text-[10px] text-neutral-600">Qty: 1 • Size: Free Size</p>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <span className="font-bold text-xs text-emerald-700 block">FREE (₹0)</span>
+                        <span className="text-[10px] text-neutral-400 line-through">₹{selectedGiftObj.reference_price}</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* 2. SHIPPING ADDRESS FORM */}
+            <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#EFE6D8] shadow-2xs space-y-4">
               <div className="flex items-center justify-between border-b border-[#F5EDE0] pb-3">
                 <h2 className="font-bold text-xs uppercase tracking-wider text-neutral-900">
-                  1. {t('checkout.shipping_address', 'CUSTOMER & SHIPPING DETAILS')}
+                  2. {t('checkout.shipping_address', 'CUSTOMER & SHIPPING DETAILS')}
                 </h2>
                 <span className="text-[10px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">
                   Guest Checkout Enabled
@@ -475,7 +628,7 @@ export default function CheckoutPage() {
                   </div>
                   <div>
                     <label className="block text-[11px] font-semibold text-neutral-700 mb-1">
-                      {t('checkout.pincode', 'Pincode')} <span className="text-rose-600 font-bold">*</span>
+                      {t('checkout.pincode', 'Pincode / ZIP Code')} <span className="text-rose-600 font-bold">*</span>
                     </label>
                     <input
                       type="text"
@@ -491,7 +644,7 @@ export default function CheckoutPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-[11px] font-semibold text-neutral-700 mb-1">
-                      {t('checkout.city', 'City')} <span className="text-rose-600 font-bold">*</span>
+                      {t('checkout.city', 'City / Town')} <span className="text-rose-600 font-bold">*</span>
                     </label>
                     <input
                       type="text"
@@ -520,13 +673,20 @@ export default function CheckoutPage() {
                       <option value="Gujarat">Gujarat</option>
                       <option value="Uttar Pradesh">Uttar Pradesh</option>
                       <option value="West Bengal">West Bengal</option>
+                      <option value="Kerala">Kerala</option>
+                      <option value="Rajasthan">Rajasthan</option>
+                      <option value="Punjab">Punjab</option>
+                      <option value="Haryana">Haryana</option>
+                      <option value="Goa">Goa</option>
+                      <option value="Andhra Pradesh">Andhra Pradesh</option>
+                      <option value="Odisha">Odisha</option>
                     </select>
                   </div>
                 </div>
 
                 <div>
                   <label className="block text-[11px] font-semibold text-neutral-700 mb-1">
-                    {t('checkout.address_line', 'House No., Building Name, Street')} <span className="text-rose-600 font-bold">*</span>
+                    {t('checkout.address_line', 'House/Flat No., Building, Street')} <span className="text-rose-600 font-bold">*</span>
                   </label>
                   <input
                     type="text"
@@ -553,10 +713,10 @@ export default function CheckoutPage() {
               </form>
             </div>
 
-            {/* 2. PAYMENT METHOD SELECTION */}
-            <div className="bg-white rounded-3xl p-6 border border-[#EFE6D8] shadow-2xs space-y-4">
+            {/* 3. PAYMENT METHOD SELECTION */}
+            <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#EFE6D8] shadow-2xs space-y-4">
               <h2 className="font-bold text-xs uppercase tracking-wider text-neutral-900">
-                2. {t('checkout.payment_method', 'PAYMENT METHOD')}
+                3. {t('checkout.payment_method', 'PAYMENT METHOD')}
               </h2>
 
               <div className="space-y-3 text-xs">
@@ -578,9 +738,11 @@ export default function CheckoutPage() {
                           <span className="text-[11px] text-neutral-500">Google Pay, PhonePe, Paytm, BHIM</span>
                         </div>
                       </div>
-                      <div className="flex items-center space-x-1 font-bold text-[10px] text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
-                        🎁 Free Gift Eligible
-                      </div>
+                      {isFreeGiftEligible && (
+                        <div className="flex items-center space-x-1 font-bold text-[10px] text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
+                          🎁 Free Gift Eligible
+                        </div>
+                      )}
                     </div>
                   </label>
                 )}
@@ -598,18 +760,20 @@ export default function CheckoutPage() {
                           className="text-[#B38548]"
                         />
                         <div>
-                          <span className="font-bold text-neutral-900 block">{t('checkout.online_payment', 'Credit / Debit Card')}</span>
-                          <span className="text-[11px] text-neutral-500">Visa, Mastercard, RuPay</span>
+                          <span className="font-bold text-neutral-900 block">{t('checkout.online_payment', 'Online Payment')}</span>
+                          <span className="text-[11px] text-neutral-500">UPI, Credit/Debit Cards, NetBanking (Visa, Mastercard, RuPay)</span>
                         </div>
                       </div>
-                      <div className="flex items-center space-x-1 font-bold text-[10px] text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
-                        🎁 Free Gift Eligible
-                      </div>
+                      {isFreeGiftEligible && (
+                        <div className="flex items-center space-x-1 font-bold text-[10px] text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
+                          🎁 Free Gift Eligible
+                        </div>
+                      )}
                     </div>
                   </label>
                 )}
 
-                {/* COD Option */}
+                {/* COD Option - Strictly Obey Admin Setting */}
                 {codEnabled && (
                   <label className={`block p-4 rounded-2xl border cursor-pointer transition-all ${paymentOption === 'COD' ? 'border-[#B38548] bg-[#FAF4EB]' : 'border-[#EFE6D8]'}`}>
                     <div className="flex items-center justify-between">
@@ -626,11 +790,7 @@ export default function CheckoutPage() {
                           <span className="text-[11px] text-neutral-500">Pay when delivered to your address</span>
                         </div>
                       </div>
-                      {(cart?.subtotal || 0) < 500 ? (
-                        <span className="text-[10px] text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full font-semibold">
-                          No free gift under ₹500
-                        </span>
-                      ) : (
+                      {isFreeGiftEligible && (
                         <span className="text-[10px] text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full font-bold">
                           🎁 Free Gift Unlocked
                         </span>
@@ -647,45 +807,41 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            {/* 3. FREE GIFT SELECTION BANNER & SELECTION GRID */}
-            <div className="bg-white rounded-3xl p-6 border border-[#EFE6D8] shadow-2xs space-y-4">
+            {/* 4. FREE GIFT SELECTION SECTION */}
+            <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#EFE6D8] shadow-2xs space-y-4">
               <div className="flex items-center justify-between border-b border-[#F5EDE0] pb-3">
                 <div className="flex items-center space-x-2">
                   <Gift className="w-5 h-5 text-[#B38548]" />
                   <h2 className="font-bold text-xs uppercase tracking-wider text-neutral-900">
-                    3. SELECT YOUR FREE GIFT
+                    4. FREE GIFT OFFER
                   </h2>
                 </div>
-                {selectedFreeGiftId ? (
+                {selectedFreeGiftId && isFreeGiftEligible ? (
                   <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full flex items-center gap-1">
                     <Check className="w-3.5 h-3.5" /> Gift Selected (₹0)
                   </span>
                 ) : null}
               </div>
 
-              {/* Promotional Status Banner */}
+              {/* Free Gift Banner based on ₹899 threshold */}
               {isFreeGiftEligible ? (
                 <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/80 rounded-2xl p-4 text-xs space-y-1">
                   <div className="font-bold text-amber-900 text-sm flex items-center gap-1.5">
-                    <span>🎉</span>
-                    <span>You've unlocked a FREE gift!</span>
+                    <span>🎁</span>
+                    <span>Free Gift Eligible</span>
                   </div>
                   <p className="text-amber-800 text-[11px]">
-                    Choose 1 complimentary gift from the available products below for your order.
+                    Your order qualifies for a free gift! Select 1 complimentary item below.
                   </p>
                 </div>
               ) : (
-                <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 text-xs space-y-1 text-rose-900">
-                  <div className="font-bold flex items-center gap-1.5">
-                    <Gift className="w-4 h-4 text-rose-600" />
-                    <span>COD orders below ₹500 are not eligible for the free gift.</span>
+                <div className="bg-[#FAF4EB] border border-[#EFE6D8] rounded-2xl p-4 text-xs space-y-1 text-neutral-800">
+                  <div className="font-bold flex items-center gap-1.5 text-[#B38548]">
+                    <Gift className="w-4 h-4 text-[#B38548]" />
+                    <span>Free gift eligibility starts at ₹899.</span>
                   </div>
-                  <p className="text-[11px] text-rose-700">
-                    🎁 Want a FREE gift? {onlineEnabled ? (
-                      <>Switch to <button type="button" onClick={() => handlePaymentOptionChange('UPI')} className="font-bold underline text-rose-900 hover:text-[#B38548] cursor-pointer">UPI/Card Payment</button> or add more items to reach ₹500.</>
-                    ) : (
-                      <>Add more items to reach ₹500.</>
-                    )}
+                  <p className="text-[11px] text-neutral-600">
+                    Your current subtotal is ₹{cart.subtotal.toLocaleString('en-IN')}. Add ₹{Math.max(0, 899 - cart.subtotal).toLocaleString('en-IN')} more to unlock your complimentary free gift.
                   </p>
                 </div>
               )}
@@ -706,7 +862,7 @@ export default function CheckoutPage() {
                         }`}
                       >
                         {isSelected && (
-                          <div className="absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-[#B38548] text-white flex items-center justify-center">
+                          <div className="absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-[#B38548] text-white flex items-center justify-center shadow-xs">
                             <Check className="w-3.5 h-3.5" />
                           </div>
                         )}
@@ -740,7 +896,7 @@ export default function CheckoutPage() {
                               : 'bg-[#FDFBF7] text-neutral-800 border border-[#E8DEC8] hover:bg-[#B38548] hover:text-white'
                           }`}
                         >
-                          {isSelected ? '✓ Selected' : 'Select Free Gift'}
+                          {isSelected ? '✓ Selected' : 'Select Gift'}
                         </button>
                       </div>
                     );
@@ -749,8 +905,8 @@ export default function CheckoutPage() {
               ) : null}
             </div>
 
-            {/* Submit Order Button */}
-            <div className="pt-2">
+            {/* 5. SUBMIT ORDER BUTTON */}
+            <div className="pt-2 space-y-2">
               <button
                 onClick={handlePlaceOrder}
                 disabled={placingOrder}
@@ -761,54 +917,62 @@ export default function CheckoutPage() {
                   {placingOrder
                     ? t('checkout.processing', 'PROCESSING ORDER...')
                     : paymentOption === 'COD'
-                    ? `${t('checkout.place_order', 'CONFIRM & PLACE ORDER')} (COD) ₹${(cart?.total || 0).toLocaleString('en-IN')}`
-                    : `${t('checkout.place_order', 'PROCEED TO SECURE PAYMENT')} ₹${(cart?.total || 0).toLocaleString('en-IN')}`}
+                    ? `${t('checkout.place_order', 'CONFIRM & PLACE ORDER')} (COD) ₹${finalTotalAmount.toLocaleString('en-IN')}`
+                    : `PAY ₹${finalTotalAmount.toLocaleString('en-IN')}`}
                 </span>
               </button>
-              <p className="text-[10px] text-center text-neutral-500 mt-2">
-                🔒 100% Secure Checkout • Guest orders dynamically linked to your profile
+              <p className="text-[10px] text-center text-neutral-500">
+                🔒 100% Encrypted & Secure Checkout • Anti-Tarnish Lifetime Quality Guarantee
               </p>
             </div>
 
           </div>
 
-          {/* Right Column: ORDER SUMMARY Sidebar */}
+          {/* Right Column: STICKY ORDER SUMMARY Sidebar (Desktop) */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white rounded-3xl p-6 border border-[#EFE6D8] shadow-2xs space-y-4 sticky top-6">
-              <h2 className="font-bold text-xs uppercase tracking-wider text-neutral-900 border-b border-[#F5EDE0] pb-3">
-                {t('cart.order_summary', 'ORDER SUMMARY')} ({cart?.item_count || 0} ITEMS)
-              </h2>
+            <div className="bg-white rounded-3xl p-6 border border-[#EFE6D8] shadow-2xs space-y-5 sticky top-6">
+              <div className="flex items-center justify-between border-b border-[#F5EDE0] pb-3">
+                <h2 className="font-bold text-xs uppercase tracking-wider text-neutral-900">
+                  {t('cart.order_summary', 'ORDER BREAKDOWN')}
+                </h2>
+                <span className="text-xs font-bold text-[#B38548]">
+                  {cart.item_count} {cart.item_count === 1 ? 'Item' : 'Items'}
+                </span>
+              </div>
 
-              {/* Product Cards List */}
-              <div className="space-y-3 max-h-80 overflow-y-auto pr-1 divide-y divide-neutral-100">
-                {cart?.items && cart.items.length > 0 ? (
-                  cart.items.map((item) => (
-                    <div key={item.cart_item_id} className="flex space-x-3 items-center pt-3 first:pt-0">
-                      <div className="relative w-16 h-20 bg-neutral-100 rounded-xl overflow-hidden shrink-0 border border-[#EFE6D8]">
-                        <img
-                          src={item.image_url || 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=600&auto=format&fit=crop'}
-                          alt={item.product_name}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <div className="flex-1 text-xs">
-                        <h3 className="font-bold text-neutral-900 line-clamp-1">{item.product_name}</h3>
-                        <p className="text-[11px] text-neutral-500 mt-0.5">
-                          Color: {item.color || 'Standard'} | Size: {item.size || 'One Size'}
-                        </p>
-                        <p className="text-[11px] text-neutral-500">Qty: {item.quantity}</p>
-                      </div>
+              {/* Product Thumbnail Strip */}
+              <div className="space-y-3 max-h-64 overflow-y-auto pr-1 divide-y divide-neutral-100">
+                {cart.items.map((item) => (
+                  <div key={item.cart_item_id} className="flex space-x-3 items-center pt-3 first:pt-0">
+                    <div className="relative w-14 h-16 bg-neutral-100 rounded-xl overflow-hidden shrink-0 border border-[#EFE6D8]">
+                      <img
+                        src={item.image_url || 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=600&auto=format&fit=crop'}
+                        alt={item.product_name}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="flex-1 text-xs space-y-0.5">
+                      <h3 className="font-bold text-neutral-900 line-clamp-1">{item.product_name}</h3>
+                      <p className="text-[11px] text-neutral-500">
+                        {item.size && item.size !== 'Standard' ? `Size: ${item.size} • ` : ''}Qty: {item.quantity}
+                      </p>
+                    </div>
+                    <div className="text-right">
                       <span className="font-bold text-xs text-neutral-900">
                         ₹{(item.line_total || item.unit_price * item.quantity).toLocaleString('en-IN')}
                       </span>
+                      {item.mrp && item.mrp > item.unit_price && (
+                        <p className="text-[10px] text-neutral-400 line-through">
+                          ₹{(item.mrp * item.quantity).toLocaleString('en-IN')}
+                        </p>
+                      )}
                     </div>
-                  ))
-                ) : null}
+                  </div>
+                ))}
 
-                {/* Selected Free Gift Line Item */}
-                {selectedGiftObj ? (
+                {selectedGiftObj && (
                   <div className="flex space-x-3 items-center pt-3 border-t border-amber-200 bg-amber-50/50 p-2 rounded-xl">
-                    <div className="relative w-14 h-16 bg-white rounded-lg overflow-hidden shrink-0 border border-amber-300">
+                    <div className="relative w-12 h-14 bg-white rounded-lg overflow-hidden shrink-0 border border-amber-300">
                       <img
                         src={selectedGiftObj.image_url}
                         alt={selectedGiftObj.title}
@@ -816,57 +980,62 @@ export default function CheckoutPage() {
                       />
                     </div>
                     <div className="flex-1 text-xs">
-                      <div className="flex items-center space-x-1">
-                        <span className="px-1.5 py-0.5 bg-amber-600 text-white font-bold text-[9px] rounded">FREE GIFT</span>
-                      </div>
+                      <span className="px-1.5 py-0.5 bg-amber-600 text-white font-bold text-[9px] rounded">FREE GIFT</span>
                       <h3 className="font-bold text-neutral-900 line-clamp-1 mt-0.5">{selectedGiftObj.title}</h3>
                       <p className="text-[10px] text-neutral-500">Qty: 1</p>
                     </div>
                     <div className="text-right">
-                      <span className="font-bold text-xs text-emerald-700">FREE (₹0)</span>
+                      <span className="font-bold text-xs text-emerald-700">FREE</span>
                       <p className="text-[9px] text-neutral-400 line-through">₹{selectedGiftObj.reference_price}</p>
                     </div>
                   </div>
-                ) : null}
+                )}
               </div>
 
               {/* Price Breakdown */}
-              <div className="space-y-2 text-xs text-neutral-600 pt-3 border-t border-[#F5EDE0]">
+              <div className="space-y-2.5 text-xs text-neutral-600 pt-4 border-t border-[#F5EDE0]">
                 <div className="flex justify-between">
-                  <span>{t('cart.subtotal', 'Subtotal')} ({cart?.item_count || 0} items)</span>
+                  <span>{t('cart.subtotal', 'Subtotal')}</span>
                   <span className="font-medium text-neutral-900">
-                    ₹{Number(cart?.subtotal || 0).toLocaleString('en-IN')}
+                    ₹{Number(cart.subtotal || 0).toLocaleString('en-IN')}
                   </span>
                 </div>
 
-                {cart?.discount ? (
-                  <div className="flex justify-between text-rose-600">
-                    <span>{t('cart.discount', 'Discount Savings')}</span>
+                {cart.discount ? (
+                  <div className="flex justify-between text-emerald-700">
+                    <span>{t('cart.discount', 'Offer Savings')}</span>
                     <span className="font-semibold">- ₹{cart.discount.toLocaleString('en-IN')}</span>
                   </div>
                 ) : null}
 
-                {cart?.coupon_discount ? (
-                  <div className="flex justify-between text-rose-600">
-                    <span>{t('cart.discount', 'Coupon Discount')}</span>
+                {cart.coupon_discount ? (
+                  <div className="flex justify-between text-emerald-700">
+                    <span>Coupon Discount</span>
                     <span className="font-semibold">- ₹{cart.coupon_discount.toLocaleString('en-IN')}</span>
                   </div>
                 ) : null}
 
                 <div className="flex justify-between">
                   <span>{t('cart.shipping', 'Shipping')}</span>
-                  <span className="font-bold text-emerald-600">
-                    {cart?.shipping?.is_free_shipping || cart?.shipping?.amount === 0 ? t('cart.free', 'FREE') : `₹${cart?.shipping?.amount || 0}`}
+                  <span className="font-bold text-emerald-700">
+                    {cart.shipping?.is_free_shipping || cart.shipping?.amount === 0 ? t('cart.free', 'FREE') : `₹${cart.shipping?.amount || 0}`}
                   </span>
                 </div>
+
+                {paymentOption === 'COD' && (
+                  <div className="flex justify-between text-amber-900">
+                    <span>COD Handling Fee</span>
+                    <span className="font-semibold">₹100</span>
+                  </div>
+                )}
 
                 <div className="flex justify-between font-bold text-base text-neutral-900 pt-3 border-t border-[#F5EDE0]">
                   <span>{t('cart.total', 'Total Amount')}</span>
                   <span className="text-[#B38548]">
-                    ₹{Number(cart?.total || cart?.subtotal || 0).toLocaleString('en-IN')}
+                    ₹{Number(finalTotalAmount).toLocaleString('en-IN')}
                   </span>
                 </div>
-                <p className="text-[10px] text-neutral-400 font-medium">(Inclusive of all taxes)</p>
+                <p className="text-[10px] text-neutral-400 font-medium text-right">(Inclusive of all taxes)</p>
               </div>
 
               {/* Promo Code Box */}
@@ -878,9 +1047,9 @@ export default function CheckoutPage() {
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
                     placeholder="Enter coupon code"
-                    className="flex-1 px-3 py-2 bg-[#FDFBF7] border border-[#E8DEC8] rounded-xl text-xs uppercase font-mono"
+                    className="flex-1 px-3 py-2 bg-[#FDFBF7] border border-[#E8DEC8] rounded-xl text-xs uppercase font-mono focus:ring-2 focus:ring-[#B38548] focus:outline-none"
                   />
-                  <button type="submit" disabled={applyingCoupon} className="px-4 py-2 bg-[#B38548] text-white font-bold text-xs rounded-xl hover:bg-[#966C32]">
+                  <button type="submit" disabled={applyingCoupon} className="px-4 py-2 bg-[#B38548] text-white font-bold text-xs rounded-xl hover:bg-[#966C32] transition-colors">
                     {applyingCoupon ? '...' : 'APPLY'}
                   </button>
                 </form>
@@ -900,8 +1069,8 @@ export default function CheckoutPage() {
         <div className="bg-[#FAF4EB] border border-[#EFE6D8] rounded-3xl p-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-xs text-neutral-800">
           <div className="flex flex-col items-center space-y-1">
             <Award className="w-5 h-5 text-[#B38548]" />
-            <span className="font-bold">Premium Quality</span>
-            <span className="text-[10px] text-neutral-500">Finest craftsmanship</span>
+            <span className="font-bold">Anti-Tarnish Guarantee</span>
+            <span className="text-[10px] text-neutral-500">Premium 18k gold plating</span>
           </div>
           <div className="flex flex-col items-center space-y-1">
             <RotateCcw className="w-5 h-5 text-[#B38548]" />
@@ -915,8 +1084,8 @@ export default function CheckoutPage() {
           </div>
           <div className="flex flex-col items-center space-y-1">
             <Heart className="w-5 h-5 text-[#B38548]" />
-            <span className="font-bold">Loved by Customers</span>
-            <span className="text-[10px] text-neutral-500">4.7 ★ from 128K+ shoppers</span>
+            <span className="font-bold">Loved by Women</span>
+            <span className="text-[10px] text-neutral-500">4.9 ★ from 10,000+ customers</span>
           </div>
         </div>
 

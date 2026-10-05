@@ -54,28 +54,25 @@ class FreeGiftService
             return [
                 'eligible' => false,
                 'reason' => 'Free gift campaign is currently inactive.',
-                'threshold' => 500.00,
+                'threshold' => 899.00,
             ];
         }
 
-        $threshold = 500.00; // Standard ₹500 free gift threshold
-        $isOnlinePayment = strtoupper($paymentMethod) !== 'COD';
+        $threshold = (float) ($campaign->min_order_amount ?? 899.00);
 
-        // Online Payments (UPI / Card) are ALWAYS eligible for Free Gift!
-        // COD orders are eligible ONLY when subtotal >= ₹500.
-        if ($isOnlinePayment || $subtotal >= $threshold) {
+        if ($subtotal >= $threshold) {
             return [
                 'eligible' => true,
                 'reason' => '🎉 You\'ve unlocked a FREE gift!',
-                'message' => 'Choose 1 free gift from the available options below.',
+                'message' => 'Your order qualifies for a free gift.',
                 'threshold' => $threshold,
             ];
         } else {
             $remaining = max(0, $threshold - $subtotal);
             return [
                 'eligible' => false,
-                'reason' => 'COD orders below ₹500 are not eligible for the free gift.',
-                'message' => '🎁 Want a FREE gift? Switch to UPI/Card Payment or add ₹' . number_format($remaining, 0) . ' more to reach ₹500.',
+                'reason' => 'Orders below ₹' . number_format($threshold, 0) . ' are not eligible for the free gift.',
+                'message' => '🎁 Want a FREE gift? Add ₹' . number_format($remaining, 0) . ' more to reach ₹' . number_format($threshold, 0) . '.',
                 'threshold' => $threshold,
             ];
         }
