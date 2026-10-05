@@ -59,29 +59,31 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return null;
   }, []);
 
-  // Initialize language state from URL prefix -> localStorage -> cookie -> default 'en'
+  // Initialize language state from URL parameter ?lang= -> localStorage -> default 'en'
   useEffect(() => {
     setIsMounted(true);
-    const pathLang = getLangFromPath(pathname);
-    if (pathLang) {
-      setLanguageState(pathLang);
-      try {
-        localStorage.setItem(STORAGE_KEY, pathLang);
-        document.cookie = `${STORAGE_KEY}=${pathLang}; path=/; max-age=31536000; SameSite=Lax`;
-        document.documentElement.lang = pathLang;
-      } catch {}
-    } else {
-      try {
-        const stored = localStorage.getItem(STORAGE_KEY) as Language;
-        if (stored && (stored === 'kn' || stored === 'ml')) {
-          setLanguageState(stored);
-          document.documentElement.lang = stored;
+    try {
+      let initialLang: Language = 'en';
+
+      if (typeof window !== 'undefined') {
+        const searchParams = new URLSearchParams(window.location.search);
+        const urlLang = searchParams.get('lang') as Language;
+        if (urlLang && (urlLang === 'en' || urlLang === 'kn' || urlLang === 'ml')) {
+          initialLang = urlLang;
         } else {
-          document.documentElement.lang = 'en';
+          const stored = localStorage.getItem(STORAGE_KEY) as Language;
+          if (stored && (stored === 'en' || stored === 'kn' || stored === 'ml')) {
+            initialLang = stored;
+          }
         }
-      } catch {}
-    }
-  }, [pathname, getLangFromPath]);
+      }
+
+      setLanguageState(initialLang);
+      localStorage.setItem(STORAGE_KEY, initialLang);
+      document.cookie = `${STORAGE_KEY}=${initialLang}; path=/; max-age=31536000; SameSite=Lax`;
+      document.documentElement.lang = initialLang;
+    } catch {}
+  }, []);
 
   // Handle explicit language change by user
   const setLanguage = useCallback((newLang: Language) => {
@@ -90,30 +92,18 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       localStorage.setItem(STORAGE_KEY, newLang);
       document.cookie = `${STORAGE_KEY}=${newLang}; path=/; max-age=31536000; SameSite=Lax`;
       document.documentElement.lang = newLang;
+
+      if (typeof window !== 'undefined') {
+        const url = new URL(window.location.href);
+        if (newLang === 'en') {
+          url.searchParams.delete('lang');
+        } else {
+          url.searchParams.set('lang', newLang);
+        }
+        window.history.replaceState({}, '', url.toString());
+        window.dispatchEvent(new Event('arilha-language-changed'));
+      }
     } catch {}
-
-    if (typeof window !== 'undefined') {
-      let cleanPath = window.location.pathname;
-      if (cleanPath.startsWith('/kn/') || cleanPath.startsWith('/ml/')) {
-        cleanPath = cleanPath.slice(3);
-      } else if (cleanPath === '/kn' || cleanPath === '/ml') {
-        cleanPath = '/';
-      }
-
-      let targetPath = cleanPath;
-      if (newLang === 'kn') {
-        targetPath = `/kn${cleanPath === '/' ? '' : cleanPath}`;
-      } else if (newLang === 'ml') {
-        targetPath = `/ml${cleanPath === '/' ? '' : cleanPath}`;
-      }
-
-      const currentSearch = window.location.search;
-      const finalUrl = `${targetPath}${currentSearch}`;
-
-      if (window.location.pathname + window.location.search !== finalUrl) {
-        window.location.href = finalUrl;
-      }
-    }
   }, []);
 
   // Translation helper function supporting optional fallback text or params object
@@ -200,11 +190,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       if (!path || path.startsWith('http') || path.startsWith('//') || path.startsWith('mailto:')) {
         return path;
       }
-      if (language === 'en') return path;
-      const clean = path.startsWith('/') ? path : `/${path}`;
-      return `/${language}${clean === '/' ? '' : clean}`;
+      return path;
     },
-    [language]
+    []
   );
 
   return (
