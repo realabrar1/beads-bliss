@@ -1,6 +1,17 @@
 import { ApiResponse } from '@/types';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1';
+const GUEST_SESSION_KEY = 'arilha_guest_session_id';
+
+export const getGuestSessionId = (): string => {
+  if (typeof window === 'undefined') return '';
+  let id = localStorage.getItem(GUEST_SESSION_KEY) || localStorage.getItem('femmeera_guest_session_id');
+  if (!id) {
+    id = 'guest_' + Math.random().toString(36).substring(2) + '_' + Date.now();
+    localStorage.setItem(GUEST_SESSION_KEY, id);
+  }
+  return id;
+};
 
 export class ApiError extends Error {
   status: number;
@@ -19,10 +30,12 @@ export async function apiClient<T>(
   options: RequestInit = {}
 ): Promise<ApiResponse<T>> {
   const token = typeof window !== 'undefined' ? (localStorage.getItem('arilha_customer_token') || localStorage.getItem('femmeera_customer_token')) : null;
+  const guestSessionId = typeof window !== 'undefined' ? getGuestSessionId() : '';
 
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     'Accept': 'application/json',
+    ...(guestSessionId ? { 'X-Guest-Session-ID': guestSessionId } : {}),
     ...(options.headers as Record<string, string>),
   };
 

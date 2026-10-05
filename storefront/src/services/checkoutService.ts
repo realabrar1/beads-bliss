@@ -1,4 +1,4 @@
-import { apiClient } from './apiClient';
+import { apiClient, getGuestSessionId } from './apiClient';
 import { ApiResponse, Order } from '@/types';
 import { CartPayload } from './cartService';
 
@@ -32,8 +32,12 @@ export const checkoutService = {
     paymentMethod?: string,
     freeGiftProductId?: number
   ): Promise<ApiResponse<CartPayload>> {
+    const guestId = getGuestSessionId();
     return apiClient<CartPayload>('/checkout/summary', {
       method: 'POST',
+      headers: {
+        'X-Guest-Session-ID': guestId,
+      },
       body: JSON.stringify({
         coupon_code: couponCode,
         shipping_method_id: shippingMethodId,
@@ -49,8 +53,12 @@ export const checkoutService = {
     paymentMethod?: string,
     freeGiftProductId?: number
   ): Promise<ApiResponse<CartPayload>> {
+    const guestId = getGuestSessionId();
     return apiClient<CartPayload>('/checkout/validate', {
       method: 'POST',
+      headers: {
+        'X-Guest-Session-ID': guestId,
+      },
       body: JSON.stringify({
         coupon_code: couponCode,
         shipping_method_id: shippingMethodId,
@@ -61,8 +69,12 @@ export const checkoutService = {
   },
 
   async createOrder(payload: CheckoutCreatePayload): Promise<ApiResponse<CheckoutCreateResponse>> {
+    const guestId = getGuestSessionId();
     return apiClient<CheckoutCreateResponse>('/checkout/create-order', {
       method: 'POST',
+      headers: {
+        'X-Guest-Session-ID': guestId,
+      },
       body: JSON.stringify(payload),
     });
   }
