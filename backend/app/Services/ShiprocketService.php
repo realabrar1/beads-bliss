@@ -10,38 +10,54 @@ use Illuminate\Support\Facades\Log;
 class ShiprocketService
 {
     protected string $baseUrl = 'https://apiv2.shiprocket.in/v1/external';
+    protected ?string $lastAuthError = null;
+
+    public function getLastAuthError(): ?string
+    {
+        return $this->lastAuthError;
+    }
 
     /**
      * Get valid Shiprocket Bearer Auth Token (cached for 24 hours)
      */
     public function getToken(): ?string
     {
-        return Cache::remember('shiprocket_auth_token', 86400, function () {
-            $email = env('SHIPROCKET_EMAIL');
-            $password = env('SHIPROCKET_PASSWORD');
+        $cachedToken = Cache::get('shiprocket_auth_token');
+        if (!empty($cachedToken)) {
+            return $cachedToken;
+        }
 
-            if (empty($email) || empty($password)) {
-                Log::warning('ShiprocketService: Missing SHIPROCKET_EMAIL or SHIPROCKET_PASSWORD in .env');
-                return null;
+        $email = env('SHIPROCKET_EMAIL') ?: config('services.shiprocket.email');
+        $password = env('SHIPROCKET_PASSWORD') ?: config('services.shiprocket.password');
+
+        if (empty($email) || empty($password)) {
+            $this->lastAuthError = 'Missing SHIPROCKET_EMAIL or SHIPROCKET_PASSWORD in .env';
+            Log::warning('ShiprocketService: Missing SHIPROCKET_EMAIL or SHIPROCKET_PASSWORD in .env');
+            return null;
+        }
+
+        try {
+            $response = Http::post("{$this->baseUrl}/auth/login", [
+                'email' => trim($email),
+                'password' => trim($password),
+            ]);
+
+            if ($response->successful() && !empty($response->json('token'))) {
+                $token = $response->json('token');
+                Cache::put('shiprocket_auth_token', $token, 86400);
+                return $token;
             }
 
-            try {
-                $response = Http::post("{$this->baseUrl}/auth/login", [
-                    'email' => $email,
-                    'password' => $password,
-                ]);
-
-                if ($response->successful() && !empty($response->json('token'))) {
-                    return $response->json('token');
-                }
-
-                Log::error('ShiprocketService Authentication failed: ' . $response->body());
-                return null;
-            } catch (\Throwable $e) {
-                Log::error('ShiprocketService Auth Exception: ' . $e->getMessage());
-                return null;
-            }
-        });
+            $jsonMsg = $response->json('message');
+            $status = $response->status();
+            $this->lastAuthError = $jsonMsg ?: "Shiprocket Auth Failed (HTTP {$status}).";
+            Log::error('ShiprocketService Authentication failed: ' . $response->body());
+            return null;
+        } catch (\Throwable $e) {
+            $this->lastAuthError = $e->getMessage();
+            Log::error('ShiprocketService Auth Exception: ' . $e->getMessage());
+            return null;
+        }
     }
 
     /**
@@ -59,9 +75,10 @@ class ShiprocketService
     {
         $token = $this->getToken();
         if (!$token) {
+            $errMsg = $this->getLastAuthError();
             return [
                 'success' => false,
-                'message' => 'Unable to authenticate with Shiprocket. Please check API credentials in .env file.',
+                'message' => $errMsg ? "Shiprocket Auth Error: {$errMsg}" : 'Unable to authenticate with Shiprocket. Please check API credentials in .env file.',
                 'available_couriers' => [],
             ];
         }
