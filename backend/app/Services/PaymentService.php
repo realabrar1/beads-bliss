@@ -37,7 +37,7 @@ class PaymentService
 
         // 2. Verify order is in payable state
         $orderStatus = (string) ($order->order_status ?? $order->status ?? 'PENDING');
-        if (!in_array($orderStatus, ['PENDING', 'PAYMENT_PENDING'])) {
+        if (!in_array($orderStatus, ['PENDING', 'PENDING_PAYMENT', 'PAYMENT_PENDING'])) {
             throw new RuntimeException("Order is not in a payable status (current status: {$orderStatus}).");
         }
 

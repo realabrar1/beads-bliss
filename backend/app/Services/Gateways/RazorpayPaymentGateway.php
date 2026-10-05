@@ -17,9 +17,9 @@ class RazorpayPaymentGateway implements PaymentGatewayInterface
 
     public function __construct()
     {
-        $this->keyId = (string) env('RAZORPAY_KEY_ID', '');
-        $this->keySecret = (string) env('RAZORPAY_KEY_SECRET', '');
-        $this->webhookSecret = (string) env('RAZORPAY_WEBHOOK_SECRET', '');
+        $this->keyId = (string) (config('services.razorpay.key_id') ?: env('RAZORPAY_KEY_ID', ''));
+        $this->keySecret = (string) (config('services.razorpay.key_secret') ?: env('RAZORPAY_KEY_SECRET', ''));
+        $this->webhookSecret = (string) (config('services.razorpay.webhook_secret') ?: env('RAZORPAY_WEBHOOK_SECRET', ''));
     }
 
     public function createPaymentOrder(Order $order): array
