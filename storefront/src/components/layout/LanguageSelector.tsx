@@ -7,9 +7,10 @@ import { Globe, ChevronDown, Check } from 'lucide-react';
 interface LanguageSelectorProps {
   compact?: boolean;
   className?: string;
+  dropUp?: boolean;
 }
 
-export const LanguageSelector: React.FC<LanguageSelectorProps> = ({ compact = false, className = '' }) => {
+export const LanguageSelector: React.FC<LanguageSelectorProps> = ({ compact = false, className = '', dropUp = false }) => {
   const { language, setLanguage } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -39,7 +40,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({ compact = fa
         onClick={() => setIsOpen(!isOpen)}
         aria-haspopup="true"
         aria-expanded={isOpen}
-        className={`flex items-center space-x-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-xs font-medium border transition-all ${
+        className={`flex items-center space-x-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${
           isOpen
             ? 'bg-[#FAF7F2] border-[#C59B58] text-[#B38548] shadow-2xs'
             : 'bg-[#FAF7F2]/80 hover:bg-[#FAF7F2] border-[#EFEAE1] hover:border-[#C59B58] text-[#4A453E] hover:text-[#B38548]'
@@ -56,7 +57,11 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({ compact = fa
 
       {/* Dropdown Menu */}
       {isOpen && (
-        <div className="absolute right-0 sm:right-auto sm:left-0 top-full mt-2 w-48 bg-white border border-[#EFEAE1] shadow-2xl rounded-2xl py-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
+        <div
+          className={`absolute right-0 ${
+            dropUp ? 'bottom-full mb-2' : 'top-full mt-2 sm:right-auto sm:left-0'
+          } w-48 bg-white border border-[#EFEAE1] shadow-2xl rounded-2xl py-1.5 z-[100] animate-in fade-in zoom-in-95 duration-150`}
+        >
           <div className="px-3 py-1.5 border-b border-[#F5F1EA] text-[10px] font-bold text-[#8C8375] uppercase tracking-wider">
             Select Language
           </div>

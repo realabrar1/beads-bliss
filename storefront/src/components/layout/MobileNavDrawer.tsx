@@ -106,7 +106,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
           <div className="p-5 border-t border-neutral-100 bg-neutral-50 space-y-3">
             <div className="flex items-center justify-between border-b border-neutral-200/80 pb-3">
               <span className="text-xs font-bold text-neutral-500 uppercase">Language / ಭಾಷೆ / ഭാഷ</span>
-              <LanguageSelector compact />
+              <LanguageSelector compact dropUp />
             </div>
 
             <Link
