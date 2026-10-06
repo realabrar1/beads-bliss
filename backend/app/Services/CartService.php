@@ -33,17 +33,51 @@ class CartService
     public function getOrCreateCart(?User $user, ?string $guestSessionId): Cart
     {
         if ($user) {
-            $cart = Cart::where('customer_id', $user->id)
+            $userCart = Cart::where('customer_id', $user->id)
                 ->where('status', 'ACTIVE')
                 ->first();
 
-            if (!$cart) {
-                $cart = Cart::create([
+            $guestCart = null;
+            if ($guestSessionId) {
+                $guestCart = Cart::where('guest_session_id', $guestSessionId)
+                    ->where('status', 'ACTIVE')
+                    ->first();
+            }
+
+            if ($guestCart) {
+                if ($userCart && $userCart->id !== $guestCart->id) {
+                    // Merge items from guest cart to user cart
+                    $guestItems = CartItem::where('cart_id', $guestCart->id)->get();
+                    foreach ($guestItems as $gItem) {
+                        $existing = CartItem::where('cart_id', $userCart->id)
+                            ->where('variant_id', $gItem->variant_id)
+                            ->first();
+                        if ($existing) {
+                            $existing->update(['quantity' => $existing->quantity + $gItem->quantity]);
+                        } else {
+                            CartItem::create([
+                                'cart_id' => $userCart->id,
+                                'variant_id' => $gItem->variant_id,
+                                'quantity' => $gItem->quantity,
+                            ]);
+                        }
+                    }
+                    $guestCart->update(['status' => 'CONVERTED']);
+                } elseif (!$userCart) {
+                    $guestCart->update(['customer_id' => $user->id]);
+                    $userCart = $guestCart;
+                }
+            }
+
+            if (!$userCart) {
+                $userCart = Cart::create([
                     'customer_id' => $user->id,
                     'status' => 'ACTIVE',
                     'last_activity_at' => now(),
                 ]);
             }
+
+            $cart = $userCart;
         } else {
             $session = $guestSessionId ?: Str::uuid()->toString();
 

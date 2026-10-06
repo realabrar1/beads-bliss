@@ -114,24 +114,21 @@ class CartCheckoutService
 
             $itemsData = $checkoutData['items'] ?? [];
 
-            // If items not directly provided in payload, load from active cart
+            // If items not directly provided in payload, load from active cart(s)
             if (empty($itemsData)) {
-                $cartQuery = Cart::where('status', 'ACTIVE');
-                if ($user) {
-                    $cartQuery->where(function ($q) use ($user, $guestSessionId) {
-                        $q->where('customer_id', $user->id);
+                $cartIds = Cart::where('status', 'ACTIVE')
+                    ->where(function ($q) use ($user, $guestSessionId) {
+                        if ($user) {
+                            $q->where('customer_id', $user->id);
+                        }
                         if ($guestSessionId) {
                             $q->orWhere('guest_session_id', $guestSessionId);
                         }
-                    });
-                } elseif ($guestSessionId) {
-                    $cartQuery->where('guest_session_id', $guestSessionId);
-                }
+                    })
+                    ->pluck('id');
 
-                $cart = $cartQuery->first();
-
-                if ($cart) {
-                    $cartItems = CartItem::where('cart_id', $cart->id)->get();
+                if ($cartIds->isNotEmpty()) {
+                    $cartItems = CartItem::whereIn('cart_id', $cartIds)->get();
                     foreach ($cartItems as $cItem) {
                         $itemsData[] = [
                             'variant_id' => $cItem->variant_id,
@@ -327,15 +324,18 @@ class CartCheckoutService
                 $this->couponService->recordUsage($discountCalc['applied_coupon']['id'], $user->id, $order->id);
             }
 
-            // For COD orders: mark cart as CONVERTED immediately
+            // For COD orders: mark active cart(s) as CONVERTED immediately
             if ($isCodOrder) {
-                $cart = Cart::where('customer_id', $user->id)->where('status', 'ACTIVE')->first();
-                if (!$cart && $guestSessionId) {
-                    $cart = Cart::where('guest_session_id', $guestSessionId)->where('status', 'ACTIVE')->first();
-                }
-                if ($cart) {
-                    $cart->update(['status' => 'CONVERTED']);
-                }
+                Cart::where('status', 'ACTIVE')
+                    ->where(function ($q) use ($user, $guestSessionId) {
+                        if ($user) {
+                            $q->where('customer_id', $user->id);
+                        }
+                        if ($guestSessionId) {
+                            $q->orWhere('guest_session_id', $guestSessionId);
+                        }
+                    })
+                    ->update(['status' => 'CONVERTED']);
             }
 
             // Initial Order Status History

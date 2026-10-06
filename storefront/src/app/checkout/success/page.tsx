@@ -245,20 +245,18 @@ function OrderSuccessContent() {
 
                 {/* Payment Status Banner */}
                 <div
-                  className={`p-3 rounded-xl font-bold flex items-center justify-between text-xs border ${
-                    isPaid
+                  className={`p-3 rounded-xl font-bold flex items-center justify-between text-xs border ${isPaid
                       ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                       : 'bg-amber-50 border-amber-200 text-amber-900'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center space-x-2">
                     {isPaid ? <CheckCircle2 className="w-4 h-4 text-emerald-600" /> : <Clock className="w-4 h-4 text-amber-600" />}
                     <span>{isPaid ? 'Payment Received' : 'Payment Pending (COD)'}</span>
                   </div>
                   <span
-                    className={`text-[10px] px-2 py-0.5 rounded font-bold uppercase ${
-                      isPaid ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white'
-                    }`}
+                    className={`text-[10px] px-2 py-0.5 rounded font-bold uppercase ${isPaid ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white'
+                      }`}
                   >
                     {isCod ? 'Cash on Delivery' : 'Online Payment'}
                   </span>
@@ -272,9 +270,8 @@ function OrderSuccessContent() {
                   <div className="flex justify-between">
                     <span>Payment Status</span>
                     <span
-                      className={`font-bold uppercase ${
-                        isPaid ? 'text-emerald-700' : 'text-amber-700'
-                      }`}
+                      className={`font-bold uppercase ${isPaid ? 'text-emerald-700' : 'text-amber-700'
+                        }`}
                     >
                       {rawPaymentStatus}
                     </span>
@@ -322,9 +319,8 @@ function OrderSuccessContent() {
             <div className="grid grid-cols-4 gap-2 text-center text-xs font-semibold">
               <div className={`space-y-2 ${activeStep >= 1 ? 'opacity-100' : 'opacity-40'}`}>
                 <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center mx-auto text-xs font-bold ${
-                    activeStep >= 1 ? 'bg-emerald-600 text-white' : 'bg-neutral-200 text-neutral-600'
-                  }`}
+                  className={`w-8 h-8 rounded-full flex items-center justify-center mx-auto text-xs font-bold ${activeStep >= 1 ? 'bg-emerald-600 text-white' : 'bg-neutral-200 text-neutral-600'
+                    }`}
                 >
                   1
                 </div>
@@ -334,9 +330,8 @@ function OrderSuccessContent() {
 
               <div className={`space-y-2 ${activeStep >= 2 ? 'opacity-100' : 'opacity-50'}`}>
                 <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center mx-auto text-xs font-bold ${
-                    activeStep >= 2 ? 'bg-emerald-600 text-white' : 'bg-neutral-200 text-neutral-600'
-                  }`}
+                  className={`w-8 h-8 rounded-full flex items-center justify-center mx-auto text-xs font-bold ${activeStep >= 2 ? 'bg-emerald-600 text-white' : 'bg-neutral-200 text-neutral-600'
+                    }`}
                 >
                   2
                 </div>
@@ -346,9 +341,8 @@ function OrderSuccessContent() {
 
               <div className={`space-y-2 ${activeStep >= 3 ? 'opacity-100' : 'opacity-50'}`}>
                 <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center mx-auto text-xs font-bold ${
-                    activeStep >= 3 ? 'bg-emerald-600 text-white' : 'bg-neutral-200 text-neutral-600'
-                  }`}
+                  className={`w-8 h-8 rounded-full flex items-center justify-center mx-auto text-xs font-bold ${activeStep >= 3 ? 'bg-emerald-600 text-white' : 'bg-neutral-200 text-neutral-600'
+                    }`}
                 >
                   3
                 </div>
@@ -358,9 +352,8 @@ function OrderSuccessContent() {
 
               <div className={`space-y-2 ${activeStep >= 4 ? 'opacity-100' : 'opacity-50'}`}>
                 <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center mx-auto text-xs font-bold ${
-                    activeStep >= 4 ? 'bg-emerald-600 text-white' : 'bg-neutral-200 text-neutral-600'
-                  }`}
+                  className={`w-8 h-8 rounded-full flex items-center justify-center mx-auto text-xs font-bold ${activeStep >= 4 ? 'bg-emerald-600 text-white' : 'bg-neutral-200 text-neutral-600'
+                    }`}
                 >
                   4
                 </div>
