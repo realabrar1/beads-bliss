@@ -20,12 +20,16 @@ export const notificationService = {
   async getNotifications(): Promise<StoreNotificationItem[]> {
     try {
       const res = await apiClient.get<NotificationsPayload>('/admin/notifications');
-      if (res.data && Array.isArray(res.data.data)) {
-        return res.data.data.map((item: any) => ({
+      const items = Array.isArray(res.data)
+        ? res.data
+        : (Array.isArray((res as any).data?.data) ? (res as any).data.data : []);
+
+      if (items.length > 0) {
+        return items.map((item: any) => ({
           id: item.id,
           type: item.type || 'order',
           title: item.title,
-          description: item.message,
+          description: item.message || item.description || '',
           time: item.created_at ? new Date(item.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Just now',
           link: item.link || '/dashboard/orders',
           isRead: Boolean(item.is_read),
