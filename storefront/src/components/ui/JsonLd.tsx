@@ -32,13 +32,24 @@ export const JsonLd: React.FC<JsonLdProps> = ({ type, product, breadcrumbs, faqs
       url: 'https://arilha.com',
       logo: 'https://arilha.com/logo.png',
       description: 'ARILHA by Irsa Khan is a modern Indian jewellery brand offering gold-plated jewellery, anti-tarnish everyday pieces, Kundan chokers, jhumkas, rings, and statement accessories.',
+      founder: {
+        '@type': 'Person',
+        name: 'Irsa Khan',
+      },
       sameAs: [
         'https://www.instagram.com/arilha.co/',
         'https://www.facebook.com/profile.php?id=61593964537005',
-        'https://www.pinterest.com/Arilha_co',
+        'https://pin.it/3bxmHAH4M',
         'https://x.com/arilha_co',
         'https://www.youtube.com/@arilha_co',
       ],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        email: 'arilha017@gmail.com',
+        contactType: 'customer service',
+        areaServed: 'IN',
+        availableLanguage: ['en', 'kn', 'ml'],
+      },
     };
   } else if (type === 'WebSite') {
     schema = {
@@ -50,6 +61,14 @@ export const JsonLd: React.FC<JsonLdProps> = ({ type, product, breadcrumbs, faqs
       url: 'https://arilha.com',
       publisher: {
         '@id': 'https://arilha.com/#organization',
+      },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: {
+          '@type': 'EntryPoint',
+          urlTemplate: 'https://arilha.com/shop?search={search_term_string}',
+        },
+        'query-input': 'required name=search_term_string',
       },
     };
   } else if (type === 'FAQPage' && faqs) {

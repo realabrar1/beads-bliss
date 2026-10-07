@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronLeft, HelpCircle, CreditCard, Truck, RotateCcw, Mail, Sparkles } from 'lucide-react';
+import { JsonLd } from '@/components/ui/JsonLd';
 
 export const metadata: Metadata = {
-  title: "FAQ | ARILHA",
-  description: "Find answers to common questions about ARILHA jewellery, orders, payments, shipping, care, and returns.",
+  title: "ARILHA FAQ — Jewellery, Orders, Shipping, Returns & Care",
+  description: "Find answers about ARILHA jewellery, orders, payments, COD, fast shipping across India, 7-day returns, exchanges, jewellery care and more.",
   alternates: {
     canonical: 'https://arilha.com/faq',
   },
@@ -80,8 +81,11 @@ const faqs = [
 ];
 
 export default function FAQPage() {
+  const allFaqs = faqs.flatMap((group) => group.items);
+
   return (
     <div className="min-h-screen bg-[#FDFBF7] py-12 px-4 sm:px-6 lg:px-8">
+      <JsonLd type="FAQPage" faqs={allFaqs} />
       <div className="max-w-4xl mx-auto space-y-10">
         
         {/* Back Navigation */}

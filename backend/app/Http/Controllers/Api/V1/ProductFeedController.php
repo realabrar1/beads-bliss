@@ -85,8 +85,21 @@ class ProductFeedController extends Controller
             $item->addChild('g:price', "{$price} INR", 'http://base.google.com/ns/1.0');
             $item->addChild('g:availability', $hasStock ? 'in_stock' : 'out_of_stock', 'http://base.google.com/ns/1.0');
             $item->addChild('g:brand', htmlspecialchars($product->brand ?: 'ARILHA'), 'http://base.google.com/ns/1.0');
-            $item->addChild('g:condition', 'new', 'http://base.google.com/ns/1.0');
-            $item->addChild('g:google_product_category', 'Apparel & Accessories > Jewelry', 'http://base.google.com/ns/1.0');
+            $categoryName = strtolower($product->category?->name ?? '');
+            $googleCategory = 'Apparel & Accessories > Jewelry';
+            if (str_contains($categoryName, 'ring')) {
+                $googleCategory = 'Apparel & Accessories > Jewelry > Rings';
+            } elseif (str_contains($categoryName, 'earring') || str_contains($categoryName, 'stud') || str_contains($categoryName, 'jhumka')) {
+                $googleCategory = 'Apparel & Accessories > Jewelry > Earrings';
+            } elseif (str_contains($categoryName, 'necklace') || str_contains($categoryName, 'chain') || str_contains($categoryName, 'choker')) {
+                $googleCategory = 'Apparel & Accessories > Jewelry > Necklaces';
+            } elseif (str_contains($categoryName, 'bracelet') || str_contains($categoryName, 'bangle') || str_contains($categoryName, 'kada')) {
+                $googleCategory = 'Apparel & Accessories > Jewelry > Bracelets';
+            } elseif (str_contains($categoryName, 'watch')) {
+                $googleCategory = 'Apparel & Accessories > Jewelry > Watches';
+            }
+
+            $item->addChild('g:google_product_category', htmlspecialchars($googleCategory), 'http://base.google.com/ns/1.0');
             $item->addChild('g:gender', 'female', 'http://base.google.com/ns/1.0');
             
             if ($product->category?->name) {
