@@ -747,7 +747,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
             <div className="bg-white border border-[#EFE6D8] rounded-2xl p-4 space-y-2 text-xs text-neutral-600">
               <div className="flex items-center space-x-2">
                 <Truck className="w-4 h-4 text-[#B38548]" />
-                <span>Estimated Delivery: <strong>24 - 48 Hours | Free Delivery Above ₹2,000</strong></span>
+                <span>Estimated Delivery: <strong>24 - 48 Hours</strong></span>
               </div>
               <div className="flex items-center space-x-2">
                 <RotateCcw className="w-4 h-4 text-[#B38548]" />

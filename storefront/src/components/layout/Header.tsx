@@ -302,7 +302,7 @@ export const Header: React.FC = () => {
                       POPULAR SEARCHES
                     </span>
                     <div className="flex flex-wrap gap-1.5">
-                      {['Rings', 'Earrings', 'Necklaces', 'Bracelets', 'Kundan', 'Anti-Tarnish'].map((term) => (
+                      {['Ring', 'Earring', 'Necklace', 'Bracelet', 'Kundan', 'Anti-Tarnish'].map((term) => (
                         <button
                           key={term}
                           type="button"
@@ -367,7 +367,7 @@ export const Header: React.FC = () => {
                 ) : (
                   <div className="p-4 text-center space-y-1">
                     <p className="text-xs text-neutral-600 font-bold">{t('nav.no_matches')} &quot;{searchQuery}&quot;</p>
-                    <p className="text-[11px] text-neutral-400">Try searching for &quot;Rings&quot;, &quot;Earrings&quot;, or &quot;Chains&quot;</p>
+                    <p className="text-[11px] text-neutral-400">Try searching for &quot;Ring&quot;, &quot;Earring&quot;, or &quot;Chain&quot;</p>
                   </div>
                 )}
               </div>
