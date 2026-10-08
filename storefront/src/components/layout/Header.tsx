@@ -222,10 +222,8 @@ export const Header: React.FC = () => {
             </div>
           </div>
         </div>
-      )}
-
-      {/* Main Brand & Utility Header Bar */}
-      <header className="sticky top-0 z-40 bg-white border-b border-[#EFEAE1] shadow-2xs w-full max-w-full overflow-hidden">
+      )}      {/* Main Brand & Utility Header Bar */}
+      <header className="sticky top-0 z-50 bg-white border-b border-[#EFEAE1] shadow-2xs w-full max-w-full">
         <div className="max-w-7xl mx-auto px-2 xs:px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-1.5 xs:gap-3 sm:gap-8 min-w-0">
 
           {/* Mobile Hamburger Menu Button */}
@@ -395,7 +393,7 @@ export const Header: React.FC = () => {
 
         {/* Mobile Search Input Drawer */}
         {isSearchOpen && (
-          <div className="sm:hidden px-4 pb-3 border-t border-[#EFEAE1] pt-2 bg-white">
+          <div className="sm:hidden px-4 pb-3 border-t border-[#EFEAE1] pt-2 bg-white relative">
             <form onSubmit={handleSearchSubmit} className="relative">
               <input
                 type="text"
@@ -409,6 +407,55 @@ export const Header: React.FC = () => {
                 <Search className="w-4 h-4" />
               </button>
             </form>
+
+            {/* Mobile Autocomplete Suggestions Box */}
+            {searchQuery.trim().length > 0 && (
+              <div className="absolute left-4 right-4 top-full mt-1 bg-white border border-[#EFEAE1] shadow-2xl rounded-2xl p-3 z-50 max-h-80 overflow-y-auto space-y-1">
+                {isSearching ? (
+                  <p className="text-[11px] text-neutral-400 p-2 text-center font-bold">{t('nav.search_title')}...</p>
+                ) : suggestions.length > 0 ? (
+                  <div>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400 px-2 block mb-1">
+                      {t('nav.matching_products')} ({suggestions.length})
+                    </span>
+                    {suggestions.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => handleSelectSuggestion(item.slug)}
+                        className="w-full text-left p-2 hover:bg-[#FAF7F2] rounded-xl flex items-center space-x-3 transition-colors group"
+                      >
+                        <div className="w-10 h-10 bg-neutral-100 rounded-lg overflow-hidden shrink-0 border border-neutral-200">
+                          {item.image_url ? (
+                            <img src={item.image_url} alt={item.name} className="w-full h-full object-cover" />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center text-[9px] text-neutral-400 font-bold">ARI</div>
+                          )}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h4 className="text-xs font-bold text-neutral-900 truncate group-hover:text-[#B38548] transition-colors">{item.name}</h4>
+                          <span className="text-[10px] text-neutral-400 block truncate">{item.category_name}</span>
+                        </div>
+                        <span className="text-xs font-bold text-neutral-900">
+                          ₹{Number(item.price || 0).toLocaleString('en-IN')}
+                        </span>
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={handleSearchSubmit}
+                      className="w-full py-2 mt-1 text-center text-xs font-bold text-[#B38548] hover:bg-[#FAF7F2] rounded-xl transition-colors"
+                    >
+                      {t('nav.view_all_results')} &quot;{searchQuery}&quot; →
+                    </button>
+                  </div>
+                ) : (
+                  <div className="p-3 text-center space-y-1">
+                    <p className="text-xs text-neutral-500 font-medium">{t('nav.no_matches')} &quot;{searchQuery}&quot;</p>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         )}
       </header>
