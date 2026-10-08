@@ -181,10 +181,16 @@ class PublicCatalogController extends Controller
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'LIKE', "%{$search}%")
                   ->orWhere('description', 'LIKE', "%{$search}%")
+                  ->orWhere('short_description', 'LIKE', "%{$search}%")
                   ->orWhere('brand', 'LIKE', "%{$search}%")
                   ->orWhere('sku', 'LIKE', "%{$search}%")
                   ->orWhereHas('category', function ($catQuery) use ($search) {
                       $catQuery->where('name', 'LIKE', "%{$search}%");
+                  })
+                  ->orWhereHas('variants', function ($vQuery) use ($search) {
+                      $vQuery->where('color', 'LIKE', "%{$search}%")
+                             ->orWhere('size', 'LIKE', "%{$search}%")
+                             ->orWhere('sku', 'LIKE', "%{$search}%");
                   });
             });
         }
@@ -271,13 +277,20 @@ class PublicCatalogController extends Controller
             ->where('status', 'ACTIVE')
             ->where(function ($q) use ($search) {
                 $q->where('name', 'LIKE', "%{$search}%")
+                  ->orWhere('description', 'LIKE', "%{$search}%")
+                  ->orWhere('short_description', 'LIKE', "%{$search}%")
                   ->orWhere('brand', 'LIKE', "%{$search}%")
                   ->orWhere('sku', 'LIKE', "%{$search}%")
                   ->orWhereHas('category', function ($catQuery) use ($search) {
                       $catQuery->where('name', 'LIKE', "%{$search}%");
+                  })
+                  ->orWhereHas('variants', function ($vQuery) use ($search) {
+                      $vQuery->where('color', 'LIKE', "%{$search}%")
+                             ->orWhere('size', 'LIKE', "%{$search}%")
+                             ->orWhere('sku', 'LIKE', "%{$search}%");
                   });
             })
-            ->limit(6)
+            ->limit(10)
             ->get();
 
         $suggestions = $products->map(function ($p) {
