@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -51,15 +51,28 @@ export const Header: React.FC = () => {
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
   const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([]);
   const [isSearching, setIsSearching] = useState(false);
+
+  const searchRef = useRef<HTMLDivElement>(null);
 
   const mobileAnnouncements = [
     { icon: Gift, text: t('nav.free_gift') },
     { icon: Truck, text: t('nav.fast_shipping') },
     { icon: ShieldCheck, text: t('nav.genuine_guarantee') },
   ];
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
+        setIsSearchFocused(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -258,14 +271,18 @@ export const Header: React.FC = () => {
           </Link>
 
           {/* Center Search Input Field (Visible on Desktop & Tablet) */}
-          <div className="hidden sm:block flex-1 max-w-xl relative">
+          <div ref={searchRef} className="hidden sm:block flex-1 max-w-xl relative">
             <form onSubmit={handleSearchSubmit} className="relative">
               <input
                 type="text"
                 placeholder={t('nav.search')}
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-5 pr-11 py-2.5 bg-[#F5F3ED] border border-transparent rounded-full text-xs text-neutral-800 placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-[#C59B58] transition-all"
+                onFocus={() => setIsSearchFocused(true)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setIsSearchFocused(true);
+                }}
+                className="w-full pl-5 pr-11 py-2.5 bg-[#F5F3ED] border border-transparent rounded-full text-xs text-neutral-800 placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-[#C59B58] transition-all shadow-2xs"
               />
               <button
                 type="submit"
@@ -276,50 +293,81 @@ export const Header: React.FC = () => {
               </button>
             </form>
 
-            {/* Live Autocomplete Suggestions Box */}
-            {searchQuery.trim().length > 0 && (
-              <div className="absolute left-0 right-0 top-full mt-2 bg-white border border-[#EFEAE1] shadow-2xl rounded-2xl p-3 z-50 max-h-80 overflow-y-auto space-y-1">
-                {isSearching ? (
-                  <p className="text-[11px] text-neutral-400 p-2 text-center font-bold">{t('nav.search_title')}...</p>
+            {/* Live Autocomplete Suggestions & Quick Search Box */}
+            {(isSearchFocused || searchQuery.trim().length > 0) && (
+              <div className="absolute left-0 right-0 top-full mt-2 bg-white border border-[#EFEAE1] shadow-2xl rounded-2xl p-4 z-[9999] max-h-96 overflow-y-auto space-y-3">
+                {searchQuery.trim().length === 0 ? (
+                  <div>
+                    <span className="text-[10px] font-black uppercase tracking-widest text-[#B38548] px-1 block mb-2">
+                      POPULAR SEARCHES
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {['Rings', 'Earrings', 'Necklaces', 'Bracelets', 'Kundan', 'Anti-Tarnish'].map((term) => (
+                        <button
+                          key={term}
+                          type="button"
+                          onClick={() => {
+                            setSearchQuery(term);
+                            router.push(getLocalizedPath(`/shop?search=${encodeURIComponent(term)}`));
+                            setIsSearchFocused(false);
+                          }}
+                          className="px-3 py-1.5 bg-[#FAF7F2] hover:bg-[#B38548] hover:text-white rounded-full text-xs text-neutral-700 font-medium transition-all border border-[#EFE6D8]"
+                        >
+                          {term}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ) : isSearching ? (
+                  <p className="text-[11px] text-neutral-400 p-3 text-center font-bold">{t('nav.search_title')}...</p>
                 ) : suggestions.length > 0 ? (
                   <div>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400 px-2 block mb-1">
+                    <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400 px-1 block mb-2">
                       {t('nav.matching_products')} ({suggestions.length})
                     </span>
-                    {suggestions.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => handleSelectSuggestion(item.slug)}
-                        className="w-full text-left p-2 hover:bg-[#FAF7F2] rounded-xl flex items-center space-x-3 transition-colors group"
-                      >
-                        <div className="w-10 h-10 bg-neutral-100 rounded-lg overflow-hidden shrink-0 border border-neutral-200">
-                          {item.image_url ? (
-                            <img src={item.image_url} alt={item.name} className="w-full h-full object-cover" />
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center text-[9px] text-neutral-400 font-bold">ARI</div>
-                          )}
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <h4 className="text-xs font-bold text-neutral-900 truncate group-hover:text-[#B38548] transition-colors">{item.name}</h4>
-                          <span className="text-[10px] text-neutral-400 block truncate">{item.category_name}</span>
-                        </div>
-                        <span className="text-xs font-bold text-neutral-900">
-                          ₹{Number(item.price || 0).toLocaleString('en-IN')}
-                        </span>
-                      </button>
-                    ))}
+                    <div className="space-y-1">
+                      {suggestions.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => {
+                            handleSelectSuggestion(item.slug);
+                            setIsSearchFocused(false);
+                          }}
+                          className="w-full text-left p-2 hover:bg-[#FAF7F2] rounded-xl flex items-center space-x-3 transition-colors group"
+                        >
+                          <div className="w-10 h-10 bg-neutral-100 rounded-lg overflow-hidden shrink-0 border border-neutral-200">
+                            {item.image_url ? (
+                              <img src={item.image_url} alt={item.name} className="w-full h-full object-cover" />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center text-[9px] text-neutral-400 font-bold">ARI</div>
+                            )}
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <h4 className="text-xs font-bold text-neutral-900 truncate group-hover:text-[#B38548] transition-colors">{item.name}</h4>
+                            <span className="text-[10px] text-neutral-400 block truncate">{item.category_name}</span>
+                          </div>
+                          <span className="text-xs font-bold text-neutral-900">
+                            ₹{Number(item.price || 0).toLocaleString('en-IN')}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
                     <button
                       type="button"
-                      onClick={handleSearchSubmit}
-                      className="w-full py-2 mt-1 text-center text-xs font-bold text-[#B38548] hover:bg-[#FAF7F2] rounded-xl transition-colors"
+                      onClick={(e) => {
+                        handleSearchSubmit(e);
+                        setIsSearchFocused(false);
+                      }}
+                      className="w-full py-2.5 mt-2 text-center text-xs font-bold text-[#B38548] hover:bg-[#FAF7F2] rounded-xl transition-colors border-t border-[#F5EFE6]"
                     >
                       {t('nav.view_all_results')} &quot;{searchQuery}&quot; →
                     </button>
                   </div>
                 ) : (
-                  <div className="p-3 text-center space-y-1">
-                    <p className="text-xs text-neutral-500 font-medium">{t('nav.no_matches')} &quot;{searchQuery}&quot;</p>
+                  <div className="p-4 text-center space-y-1">
+                    <p className="text-xs text-neutral-600 font-bold">{t('nav.no_matches')} &quot;{searchQuery}&quot;</p>
+                    <p className="text-[11px] text-neutral-400">Try searching for &quot;Rings&quot;, &quot;Earrings&quot;, or &quot;Chains&quot;</p>
                   </div>
                 )}
               </div>
