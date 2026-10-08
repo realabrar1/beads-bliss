@@ -236,7 +236,7 @@ export const Header: React.FC = () => {
           </div>
         </div>
       )}      {/* Main Brand & Utility Header Bar */}
-      <header className="sticky top-0 z-[99999] bg-white border-b border-[#EFEAE1] shadow-2xs w-full max-w-full">
+      <header className="sticky top-0 z-50 bg-white border-b border-[#EFEAE1] shadow-2xs w-full max-w-full">
         <div className="max-w-7xl mx-auto px-2 xs:px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-1.5 xs:gap-3 sm:gap-8 min-w-0">
 
           {/* Mobile Hamburger Menu Button */}
@@ -271,7 +271,7 @@ export const Header: React.FC = () => {
           </Link>
 
           {/* Center Search Input Field (Visible on Desktop & Tablet) */}
-          <div ref={searchRef} className="hidden sm:block flex-1 max-w-xl relative z-[99999]">
+          <div ref={searchRef} className="hidden sm:block flex-1 max-w-xl relative z-50">
             <form onSubmit={handleSearchSubmit} className="relative">
               <input
                 type="text"
@@ -295,7 +295,7 @@ export const Header: React.FC = () => {
 
             {/* Live Autocomplete Suggestions & Quick Search Box */}
             {(isSearchFocused || searchQuery.trim().length > 0) && (
-              <div className="absolute left-0 right-0 top-full mt-2 bg-white border border-[#EFEAE1] shadow-2xl rounded-2xl p-4 z-[99999] max-h-96 overflow-y-auto space-y-3">
+              <div className="absolute left-0 right-0 top-full mt-2 bg-white border border-[#EFEAE1] shadow-2xl rounded-2xl p-4 z-50 max-h-96 overflow-y-auto space-y-3">
                 {searchQuery.trim().length === 0 ? (
                   <div>
                     <span className="text-[10px] font-black uppercase tracking-widest text-[#B38548] px-1 block mb-2">
@@ -458,7 +458,7 @@ export const Header: React.FC = () => {
 
             {/* Mobile Autocomplete Suggestions Box */}
             {searchQuery.trim().length > 0 && (
-              <div className="absolute left-4 right-4 top-full mt-1 bg-white border border-[#EFEAE1] shadow-2xl rounded-2xl p-3 z-[9999] max-h-80 overflow-y-auto space-y-1">
+              <div className="absolute left-4 right-4 top-full mt-1 bg-white border border-[#EFEAE1] shadow-2xl rounded-2xl p-3 z-50 max-h-80 overflow-y-auto space-y-1">
                 {isSearching ? (
                   <p className="text-[11px] text-neutral-400 p-2 text-center font-bold">{t('nav.search_title')}...</p>
                 ) : suggestions.length > 0 ? (
