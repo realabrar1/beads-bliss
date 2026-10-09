@@ -18,12 +18,6 @@ function ShopPageContent() {
   const categoryParam = searchParams.get('category') || searchParams.get('category_slug') || '';
   const sortParam = searchParams.get('sort') || 'newest';
 
-  useEffect(() => {
-    if (categoryParam) {
-      router.replace(`/collections/${categoryParam}`);
-    }
-  }, [categoryParam, router]);
-
   const [products, setProducts] = useState<Product[]>([]);
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -108,14 +102,6 @@ function ShopPageContent() {
     if (params.sort && params.sort !== 'newest') q.set('sort', params.sort);
     router.push(`/shop?${q.toString()}`);
   };
-
-  if (categoryParam) {
-    return (
-      <div className="max-w-7xl mx-auto px-4 py-16 text-center text-xs font-bold text-neutral-400">
-        Redirecting to collection...
-      </div>
-    );
-  }
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8 min-h-[80vh]">

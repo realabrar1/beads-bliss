@@ -160,14 +160,31 @@ class PublicCatalogController extends Controller
 
         // Category Filter
         if ($request->filled('category_slug')) {
-          $catSlug = $request->input('category_slug');
-          $category = Category::where('slug', $catSlug)->first();
+            $catSlug = trim($request->input('category_slug'));
+            $cleanSlug = str_replace('-', ' ', $catSlug);
 
-          if ($category) {
-              $childIds = Category::where('parent_id', $category->id)->pluck('id')->toArray();
-              $catIds = array_merge([$category->id], $childIds);
-              $query->whereIn('category_id', $catIds);
-          }
+            $category = Category::where('slug', $catSlug)
+                                ->orWhere('name', 'LIKE', "%{$cleanSlug}%")
+                                ->first();
+
+            if ($category) {
+                $childIds = Category::where('parent_id', $category->id)->pluck('id')->toArray();
+                $catIds = array_merge([$category->id], $childIds);
+                $query->whereIn('category_id', $catIds);
+            } else {
+                $query->where(function ($q) use ($catSlug, $cleanSlug) {
+                    $q->whereHas('category', function ($catQuery) use ($cleanSlug) {
+                        $catQuery->where('name', 'LIKE', "%{$cleanSlug}%")
+                                 ->orWhere('slug', 'LIKE', "%{$cleanSlug}%");
+                    })
+                    ->orWhere('name', 'LIKE', "%{$cleanSlug}%")
+                    ->orWhere('description', 'LIKE', "%{$cleanSlug}%")
+                    ->orWhereHas('variants', function ($vQuery) use ($cleanSlug) {
+                        $vQuery->where('color', 'LIKE', "%{$cleanSlug}%")
+                               ->orWhere('size', 'LIKE', "%{$cleanSlug}%");
+                    });
+                });
+            }
         }
 
         // Gender Filter
@@ -197,20 +214,30 @@ class PublicCatalogController extends Controller
 
         // Price Filter
         if ($request->filled('min_price')) {
-            $query->where('price', '>=', (float)$request->input('min_price'));
+            $minPrice = (float)$request->input('min_price');
+            $query->whereHas('variants', function ($vQuery) use ($minPrice) {
+                $vQuery->where('price', '>=', $minPrice);
+            });
         }
         if ($request->filled('max_price')) {
-            $query->where('price', '<=', (float)$request->input('max_price'));
+            $maxPrice = (float)$request->input('max_price');
+            $query->whereHas('variants', function ($vQuery) use ($maxPrice) {
+                $vQuery->where('price', '<=', $maxPrice);
+            });
         }
 
-        // Sorting
+        // Sorting (Price: Low to High, Price: High to Low, Newest, Bestseller, Featured)
         $sort = $request->input('sort', 'newest');
         switch ($sort) {
             case 'price_asc':
-                $query->orderBy('price', 'asc');
+            case 'price-low':
+            case 'price_low_high':
+                $query->orderByRaw('(SELECT price FROM product_variants WHERE product_variants.product_id = products.id LIMIT 1) ASC');
                 break;
             case 'price_desc':
-                $query->orderBy('price', 'desc');
+            case 'price-high':
+            case 'price_high_low':
+                $query->orderByRaw('(SELECT price FROM product_variants WHERE product_variants.product_id = products.id LIMIT 1) DESC');
                 break;
             case 'best_seller':
                 $query->orderBy('is_best_seller', 'desc')->orderBy('id', 'desc');
