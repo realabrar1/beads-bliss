@@ -42,7 +42,7 @@ export const Header: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
   const [cartCount, setCartCount] = useState(0);
   const [wishlistCount, setWishlistCount] = useState(0);
-  const [logoUrl, setLogoUrl] = useState('');
+  const [logoUrl, setLogoUrl] = useState('/logo.png');
   const [facebookUrl, setFacebookUrl] = useState('');
   const [isMounted, setIsMounted] = useState(false);
   const [isAnnouncementVisible, setIsAnnouncementVisible] = useState(true);
@@ -91,7 +91,7 @@ export const Header: React.FC = () => {
 
     settingService.getSettings().then((res) => {
       if (res.success && res.data) {
-        setLogoUrl(res.data.store_logo || '');
+        setLogoUrl(res.data.store_logo || '/logo.png');
         setFacebookUrl(res.data.social_facebook || '');
       }
     });
@@ -254,6 +254,7 @@ export const Header: React.FC = () => {
               <img
                 src={logoUrl}
                 alt="ARILHA Logo"
+                onError={() => setLogoUrl('/logo.png')}
                 className="h-7 xs:h-8 sm:h-11 w-auto object-contain max-w-full"
               />
             ) : (

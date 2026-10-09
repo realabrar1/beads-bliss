@@ -230,7 +230,15 @@ export default async function HomePage() {
     const fetched = collectionsRes.data;
     const ordered = targetSlugs.map((slug) => {
       const found = fetched.find((c: any) => c.slug === slug || c.name.toLowerCase() === slug);
-      return found || defaultCollections.find((d) => d.slug === slug);
+      const def = defaultCollections.find((d) => d.slug === slug);
+      if (found) {
+        const foundImg = found.image_url || (found as any).image;
+        const img = foundImg && !foundImg.includes('localhost')
+          ? foundImg
+          : def?.image_url;
+        return { ...found, image_url: img || def?.image_url };
+      }
+      return def;
     }).filter(Boolean);
 
     if (ordered.length > 0) {
