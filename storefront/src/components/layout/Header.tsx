@@ -42,7 +42,7 @@ export const Header: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
   const [cartCount, setCartCount] = useState(0);
   const [wishlistCount, setWishlistCount] = useState(0);
-  const [logoUrl, setLogoUrl] = useState('/logo.png');
+  const [logoUrl, setLogoUrl] = useState('/logo_arilha.png');
   const [facebookUrl, setFacebookUrl] = useState('');
   const [isMounted, setIsMounted] = useState(false);
   const [isAnnouncementVisible, setIsAnnouncementVisible] = useState(true);
