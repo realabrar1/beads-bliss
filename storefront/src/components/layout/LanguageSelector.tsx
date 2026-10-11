@@ -33,7 +33,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({ compact = fa
   };
 
   return (
-    <div ref={dropdownRef} className={`relative inline-block text-left select-none ${className}`}>
+    <div ref={dropdownRef} className={`relative inline-block text-left select-none z-[60] ${className}`}>
       {/* Main Trigger Button */}
       <button
         type="button"
@@ -59,7 +59,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({ compact = fa
       {isOpen && (
         <div
           className={`absolute right-0 ${
-            dropUp ? 'bottom-full mb-2' : 'top-full mt-2 sm:right-auto sm:left-0'
+            dropUp ? 'bottom-full mb-2' : 'top-full mt-2'
           } w-48 bg-white border border-[#EFEAE1] shadow-2xl rounded-2xl py-1.5 z-[100] animate-in fade-in zoom-in-95 duration-150`}
         >
           <div className="px-3 py-1.5 border-b border-[#F5F1EA] text-[10px] font-bold text-[#8C8375] uppercase tracking-wider">

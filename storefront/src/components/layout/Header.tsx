@@ -187,7 +187,7 @@ export const Header: React.FC = () => {
     <>
       {/* Top Announcement Utility Bar */}
       {isAnnouncementVisible && (
-        <div className="bg-[#FAF7F2] border-b border-[#EFEAE1] py-1.5 sm:py-2 text-[10px] sm:text-[11px] text-[#4A453E] font-medium w-full max-w-full relative z-50">
+        <div className="bg-[#FAF7F2] border-b border-[#EFEAE1] py-1.5 sm:py-2 text-[10px] sm:text-[11px] text-[#4A453E] font-medium w-full max-w-full relative z-[60]">
           <div className="max-w-7xl mx-auto px-2 sm:px-6 flex items-center justify-between min-w-0">
 
             {/* Mobile Auto-Rotating Announcement */}
