@@ -92,8 +92,8 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
 
   const handleAddBundle = async () => {
     try {
-      await cartService.addToCart(product?.id || 1, 1);
-      await cartService.addToCart(3, 1);
+      await cartService.addItem(product?.id || 1, 1);
+      await cartService.addItem(3, 1);
       setBundleAdded(true);
       setTimeout(() => setBundleAdded(false), 3500);
     } catch {
