@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { RotateCcw, CheckCircle, XCircle, Clock, Save, CheckCircle2, Filter } from 'lucide-react';
-import { getAdminToken } from '@/services/api';
+import { apiClient } from '@/services/apiClient';
 
 interface ReturnRequest {
   id: number;
@@ -37,7 +37,7 @@ export default function ReturnsManagementPage() {
   const [toast, setToast] = useState<string | null>(null);
 
   const [policyForm, setPolicyForm] = useState({
-    title: 'ARILHA Return & Refund Policy',
+    title: 'BEADSBLISS Return & Refund Policy',
     return_window_days: 7,
     allow_returns: true,
     allow_exchanges: true,
@@ -47,27 +47,25 @@ export default function ReturnsManagementPage() {
 
   const fetchReturnsData = async () => {
     setLoading(true);
-    const token = getAdminToken();
     try {
       const statusParam = selectedStatus !== 'ALL' ? `?status=${selectedStatus}` : '';
-      const res = await fetch(`http://localhost:8000/api/v1/admin/returns${statusParam}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      const json = await res.json();
-      if (json.success && json.data) {
-        setReturns(json.data);
-        if (json.policy) {
+      const res = await apiClient<ReturnRequest[]>(`/admin/returns${statusParam}`);
+      if (res.success && res.data) {
+        setReturns(res.data);
+        const policyData = (res as any).policy;
+        if (policyData) {
           setPolicyForm({
-            title: json.policy.title || 'ARILHA Return & Refund Policy',
-            return_window_days: json.policy.return_window_days || 7,
-            allow_returns: json.policy.allow_returns ?? true,
-            allow_exchanges: json.policy.allow_exchanges ?? true,
-            content: json.policy.content || '',
+            title: policyData.title || 'BEADSBLISS Return & Refund Policy',
+            return_window_days: policyData.return_window_days || 7,
+            allow_returns: policyData.allow_returns ?? true,
+            allow_exchanges: policyData.allow_exchanges ?? true,
+            content: policyData.content || '',
           });
         }
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
+      showToast(err.message || 'Failed to load returns.');
     } finally {
       setLoading(false);
     }
@@ -78,44 +76,34 @@ export default function ReturnsManagementPage() {
   }, [selectedStatus]);
 
   const handleUpdateStatus = async (id: number, status: string) => {
-    const token = getAdminToken();
     try {
-      const res = await fetch(`http://localhost:8000/api/v1/admin/returns/${id}/status`, {
+      const res = await apiClient(`/admin/returns/${id}/status`, {
         method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
         body: JSON.stringify({ status }),
       });
-      const json = await res.json();
-      if (json.success) {
+      if (res.success) {
         showToast(`Return status updated to ${status}`);
         fetchReturnsData();
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
+      showToast(err.message || 'Failed to update return status.');
     }
   };
 
   const handleSavePolicy = async () => {
     setSavingPolicy(true);
-    const token = getAdminToken();
     try {
-      const res = await fetch('http://localhost:8000/api/v1/admin/policies/return', {
+      const res = await apiClient('/admin/policies/return', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
         body: JSON.stringify(policyForm),
       });
-      const json = await res.json();
-      if (json.success) {
+      if (res.success) {
         showToast('Return policy updated successfully!');
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
+      showToast(err.message || 'Failed to save return policy.');
     } finally {
       setSavingPolicy(false);
     }

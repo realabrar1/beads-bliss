@@ -51,7 +51,7 @@ export const AdminNavbar: React.FC<AdminNavbarProps> = ({ user, onOpenMobileMenu
   // Poll live & total visitors count every 4 seconds
   useEffect(() => {
     const fetchVisitorStats = async () => {
-      const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.arilha.com/api/v1';
+      const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.beadsbliss.com/api/v1';
       const urls = [
         `${apiBaseUrl}/visitor/stats`,
         `${apiBaseUrl}/admin/analytics/visitors`,
@@ -161,7 +161,7 @@ export const AdminNavbar: React.FC<AdminNavbarProps> = ({ user, onOpenMobileMenu
         <Link href="/dashboard" className="flex items-center space-x-2">
           <Image
             src="/logo.png"
-            alt="ARILHA"
+            alt="BEADSBLISS"
             width={140}
             height={44}
             className="h-8 w-auto object-contain"
@@ -190,7 +190,7 @@ export const AdminNavbar: React.FC<AdminNavbarProps> = ({ user, onOpenMobileMenu
         {/* Live Active Visitor Badge */}
         <div
           className="hidden sm:flex items-center space-x-1.5 px-2.5 py-1.5 bg-emerald-50 border border-emerald-200/80 rounded-full text-emerald-800 text-xs font-bold shadow-2xs"
-          title="Real-Time Active Visitors on ARILHA Storefront"
+          title="Real-Time Active Visitors on BEADSBLISS Storefront"
         >
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -368,7 +368,7 @@ export const AdminNavbar: React.FC<AdminNavbarProps> = ({ user, onOpenMobileMenu
           </div>
           <div className="hidden lg:block text-left">
             <p className="text-xs font-bold text-neutral-900 leading-tight">
-              {user?.name || 'ARILHA Administrator'}
+              {user?.name || 'BEADSBLISS Administrator'}
             </p>
             <p className="text-[10px] font-semibold text-neutral-400">
               {user?.roles?.[0] || 'Super Admin'}

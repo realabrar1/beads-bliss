@@ -63,13 +63,13 @@ export const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children 
       .then((res) => {
         if (res.data?.user) {
           setUser(res.data.user);
-          localStorage.setItem('arilha_admin_user', JSON.stringify(res.data.user));
+          localStorage.setItem('beadsbliss_admin_user', JSON.stringify(res.data.user));
         }
       })
       .catch((err) => {
         if (err?.status === 401 || err?.message === 'Unauthenticated.') {
-          localStorage.removeItem('arilha_admin_token');
-          localStorage.removeItem('arilha_admin_user');
+          localStorage.removeItem('beadsbliss_admin_token');
+          localStorage.removeItem('beadsbliss_admin_user');
           localStorage.removeItem('femmeera_admin_token');
           localStorage.removeItem('femmeera_admin_user');
           setUser(null);
@@ -90,7 +90,7 @@ export const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children 
       <div className="min-h-screen bg-neutral-50 flex items-center justify-center">
         <div className="flex flex-col items-center space-y-3">
           <Loader2 className="w-8 h-8 text-black animate-spin" />
-          <p className="text-xs font-bold uppercase tracking-wider text-neutral-500">Authenticating ARILHA Admin...</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-neutral-500">Authenticating BEADSBLISS Admin...</p>
         </div>
       </div>
     );

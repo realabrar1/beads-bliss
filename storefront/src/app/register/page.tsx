@@ -24,7 +24,7 @@ export default function RegisterPage() {
   const [error, setError] = useState<string | null>(null);
 
   React.useEffect(() => {
-    document.title = 'Create Account | ARILHA';
+    document.title = 'Create Account | BEADSBLISS';
   }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -59,10 +59,10 @@ export default function RegisterPage() {
     <div className="max-w-md mx-auto px-4 py-16 space-y-6">
       <div className="text-center space-y-2">
         <span className="bg-neutral-900 text-white font-black text-lg px-3 py-1 rounded-lg tracking-widest uppercase inline-block">
-          ARILHA
+          BEADSBLISS
         </span>
         <h1 className="text-2xl font-black uppercase tracking-tight text-neutral-900">{t('account.create_account', 'Create Account')}</h1>
-        <p className="text-xs text-neutral-500">{t('account.register_sub', 'Join ARILHA Club for exclusive rewards and faster checkout.')}</p>
+        <p className="text-xs text-neutral-500">{t('account.register_sub', 'Join BEADSBLISS Club for exclusive rewards and faster checkout.')}</p>
       </div>
 
       {error && (

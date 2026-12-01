@@ -320,7 +320,7 @@ export const TestimonialsManager: React.FC = () => {
                 </label>
                 <textarea
                   rows={3}
-                  placeholder="e.g. The design, quality, and anti-tarnish finish are incredible. ARILHA is my go-to jewellery brand now!"
+                  placeholder="e.g. The design, quality, and anti-tarnish finish are incredible. BEADSBLISS is my go-to jewellery brand now!"
                   value={formData.quote || ''}
                   onChange={(e) => setFormData((prev) => ({ ...prev, quote: e.target.value }))}
                   required
@@ -413,7 +413,7 @@ export const TestimonialsManager: React.FC = () => {
                         <span>{formData.verified || 'Verified Buyer'}</span>
                       </span>
                     </div>
-                    <span className="text-[#B38548] text-xs font-serif font-bold">ARILHA</span>
+                    <span className="text-[#B38548] text-xs font-serif font-bold">BEADSBLISS</span>
                   </div>
                 </div>
               </div>

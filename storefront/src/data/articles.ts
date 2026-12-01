@@ -23,15 +23,15 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
   {
     id: 'statement-jewellery-guide-1',
     slug: 'how-to-style-statement-jewellery-for-everyday-wear',
-    title: 'How to Style Statement Jewellery for Everyday Wear - ARILHA Guide',
+    title: 'How to Style Statement Jewellery for Everyday Wear - BeadsBliss Guide',
     excerpt: 'Discover effortless ways to style gold-plated earrings, jhumkas, and layered chains with everyday outfits for modern elegance.',
     category: 'Jewellery Styling',
     readTime: '5 min read',
     datePublished: '2026-09-01',
-    authorName: 'ARILHA Editorial Team',
+    authorName: 'BeadsBliss Editorial Team',
     image: 'https://images.unsplash.com/photo-1611591475140-4388636a26f6?q=80&w=800&auto=format&fit=crop',
     content: {
-      intro: 'At ARILHA, we believe jewellery should not live inside a jewellery box. It should be worn, styled, gifted, loved, and made part of your everyday moments.',
+      intro: 'At BeadsBliss, we believe jewellery should not live inside a jewellery box. It should be worn, styled, gifted, loved, and made part of your everyday moments.',
       sections: [
         {
           heading: '1. Everyday Outfits: Minimalist Hoops & Layered Chains',
@@ -46,7 +46,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
           text: 'Mix textured bangles with sleek cuff bracelets or stack delicate rose gold rings to create a personalized signature look.',
         },
       ],
-      conclusion: 'Wearing jewellery your way is the essence of ARILHA by Irsa Khan.',
+      conclusion: 'Wearing jewellery your way is the essence of BeadsBliss.',
     },
   },
   {
@@ -57,10 +57,10 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     category: 'Jewellery Care',
     readTime: '4 min read',
     datePublished: '2026-09-03',
-    authorName: 'ARILHA Editorial Team',
+    authorName: 'BeadsBliss Editorial Team',
     image: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=800&auto=format&fit=crop',
     content: {
-      intro: 'Proper care ensures that your favorite ARILHA jewellery retains its original luster and finish.',
+      intro: 'Proper care ensures that your favorite BeadsBliss jewellery retains its original luster and finish.',
       sections: [
         {
           heading: '1. Store Pieces Separately',
@@ -81,15 +81,15 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
   {
     id: 'kundan-vs-everyday-3',
     slug: 'traditional-kundan-vs-modern-everyday-jewellery',
-    title: 'Traditional Kundan vs Modern Everyday Jewellery: Styling Guide by Irsa Khan',
+    title: 'Traditional Kundan vs Modern Everyday Jewellery: Styling Guide by BeadsBliss',
     excerpt: 'Explore how to balance heritage Kundan craftsmanship with contemporary everyday jewellery essentials for a versatile wardrobe.',
     category: 'Brand Story',
     readTime: '6 min read',
     datePublished: '2026-09-05',
-    authorName: 'Irsa Khan',
+    authorName: 'BeadsBliss Curators',
     image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=800&auto=format&fit=crop',
     content: {
-      intro: 'ARILHA brings together Indian-inspired beauty, contemporary fashion, and jewellery designed to be worn beyond special occasions.',
+      intro: 'BeadsBliss brings together Indian-inspired beauty, contemporary fashion, and jewellery designed to be worn beyond special occasions.',
       sections: [
         {
           heading: '1. The Grace of Kundan & Heritage Pieces',
@@ -100,11 +100,11 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
           text: 'Sleek geometric earrings and durable gold-plated chains move effortlessly between work, coffee meetings, and evening gatherings.',
         },
         {
-          heading: '3. Styled by Irsa Khan',
-          text: 'Created by Irsa and made for you — blend a subtle Kundan pendant with a modern blazer for a striking fusion aesthetic.',
+          heading: '3. Handcrafted Everyday Fusion',
+          text: 'Handcrafted and made for you — blend a subtle Kundan pendant with a modern blazer for a striking fusion aesthetic.',
         },
       ],
-      conclusion: 'Discover your style, express your confidence, and embrace every version of you with ARILHA.',
+      conclusion: 'Discover your style, express your confidence, and embrace every version of you with BeadsBliss.',
     },
   },
 ];

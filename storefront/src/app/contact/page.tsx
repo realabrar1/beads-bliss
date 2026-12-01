@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ChevronLeft, Mail, Globe, MessageSquare, Package } from 'lucide-react';
+import { ChevronLeft, Mail, Globe, MessageSquare, Package, MapPin, Instagram } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Contact ARILHA | ARILHA',
-  description: "Contact ARILHA by Irsa Khan for help with jewellery orders, products, care instructions, shipping, returns, and customer enquiries.",
+  title: 'Contact BeadsBliss | Customer Support',
+  description: "Contact BeadsBliss for assistance with jewellery orders, sizing, care instructions, shipping, returns, and customer enquiries.",
   alternates: {
-    canonical: 'https://arilha.com/contact',
+    canonical: 'https://beadsbliss.com/contact',
   },
 };
 
@@ -27,31 +27,31 @@ export default function ContactPage() {
             GET IN TOUCH
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl font-medium text-neutral-900">
-            Contact ARILHA
+            Contact BeadsBliss
           </h1>
           <p className="text-xs sm:text-sm text-neutral-600 max-w-md mx-auto leading-relaxed">
-            We're here to help. Whether you have a question about a piece of jewellery, need assistance with an order, or want to know more about shipping and returns, our team is happy to assist you.
+            We're here to help. Whether you have a question about our jewellery pieces, need assistance with an order, or wish to visit our Bengaluru boutique, our team is delighted to assist you.
           </p>
         </div>
 
         {/* Contact Info Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="bg-white p-6 rounded-3xl border border-[#EFE6D8] shadow-xs space-y-4 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-[#FAF4EB] text-[#B38548] flex items-center justify-center border border-[#EFE5D5]">
                 <Mail className="w-6 h-6" />
               </div>
-              <h3 className="font-serif text-xl font-medium text-neutral-900">Email Support</h3>
+              <h3 className="font-serif text-lg font-medium text-neutral-900">Email Support</h3>
               <p className="text-xs text-neutral-600 leading-relaxed">
                 Send us an email anytime and we will respond within 24 business hours. Please include your order number for faster resolution.
               </p>
             </div>
             <div className="pt-2">
               <a
-                href="mailto:arilha017@gmail.com"
-                className="inline-flex items-center text-sm font-bold text-[#B38548] hover:underline"
+                href="mailto:info.beadsbliss@gmail.com"
+                className="inline-flex items-center text-xs font-bold text-[#B38548] hover:underline break-all"
               >
-                arilha017@gmail.com
+                info.beadsbliss@gmail.com
               </a>
             </div>
           </div>
@@ -59,15 +59,37 @@ export default function ContactPage() {
           <div className="bg-white p-6 rounded-3xl border border-[#EFE6D8] shadow-xs space-y-4 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-[#FAF4EB] text-[#B38548] flex items-center justify-center border border-[#EFE5D5]">
-                <Globe className="w-6 h-6" />
+                <MapPin className="w-6 h-6" />
               </div>
-              <h3 className="font-serif text-xl font-medium text-neutral-900">Official Store</h3>
+              <h3 className="font-serif text-lg font-medium text-neutral-900">Store Address</h3>
               <p className="text-xs text-neutral-600 leading-relaxed">
-                Visit our official online store to browse jewellery collections, track orders, or manage your profile.
+                156, 30th cross road, 6th Main Rd, 4th Block, Jayanagar, Bengaluru, Karnataka 560011
               </p>
             </div>
             <div className="pt-2">
-              <span className="text-sm font-bold text-neutral-900">arilha.com</span>
+              <span className="text-xs font-bold text-neutral-900">Jayanagar, Bengaluru</span>
+            </div>
+          </div>
+
+          <div className="bg-white p-6 rounded-3xl border border-[#EFE6D8] shadow-xs space-y-4 flex flex-col justify-between">
+            <div className="space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-[#FAF4EB] text-[#B38548] flex items-center justify-center border border-[#EFE5D5]">
+                <Instagram className="w-6 h-6" />
+              </div>
+              <h3 className="font-serif text-lg font-medium text-neutral-900">Instagram</h3>
+              <p className="text-xs text-neutral-600 leading-relaxed">
+                Follow our official page for live styling reels, customer looks, and daily new launch previews.
+              </p>
+            </div>
+            <div className="pt-2">
+              <a
+                href="https://www.instagram.com/beadsblissofficial/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center text-xs font-bold text-[#B38548] hover:underline"
+              >
+                @beadsblissofficial
+              </a>
             </div>
           </div>
         </div>

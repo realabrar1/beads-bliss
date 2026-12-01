@@ -6,7 +6,7 @@ import { cmsService, PublicTestimonial } from '@/services/cmsService';
 
 const DEFAULT_TESTIMONIALS: PublicTestimonial[] = [
   {
-    quote: '"The design, quality, and anti-tarnish finish are incredible. ARILHA is my go-to jewellery brand now!"',
+    quote: '"The design, quality, and anti-tarnish finish are incredible. BeadsBliss is my go-to jewellery brand now!"',
     name: 'Ananya R.',
     verified: 'Verified Buyer',
     rating: 5,
@@ -18,7 +18,7 @@ const DEFAULT_TESTIMONIALS: PublicTestimonial[] = [
     rating: 5,
   },
   {
-    quote: '"Chic everyday jewellery by Irsa Khan at such accessible prices. Highly recommended!"',
+    quote: '"Chic everyday handcrafted jewellery by BeadsBliss at such accessible prices. Highly recommended!"',
     name: 'Neha K.',
     verified: 'Verified Buyer',
     rating: 5,
@@ -92,7 +92,7 @@ export const TestimonialsSection: React.FC = () => {
                   <span>{t.verified || 'Verified Buyer'}</span>
                 </span>
               </div>
-              <span className="text-[#B38548] text-xs font-serif font-bold">ARILHA</span>
+              <span className="text-[#B38548] text-xs font-serif font-bold">BeadsBliss</span>
             </div>
           </div>
         ))}
@@ -133,7 +133,7 @@ export const TestimonialsSection: React.FC = () => {
                         <span>{t.verified || 'Verified Buyer'}</span>
                       </span>
                     </div>
-                    <span className="text-[#B38548] text-xs font-serif font-bold">ARILHA</span>
+                    <span className="text-[#B38548] text-xs font-serif font-bold">BeadsBliss</span>
                   </div>
                 </div>
               </div>

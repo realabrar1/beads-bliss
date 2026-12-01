@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Checkout | ARILHA',
-  description: 'Secure checkout page for ARILHA by Irsa Khan.',
+  title: 'Checkout | BEADSBLISS',
+  description: 'Secure checkout page for BeadsBliss.',
   robots: {
     index: false,
     follow: false,

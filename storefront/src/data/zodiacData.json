@@ -1,0 +1,542 @@
+[
+  {
+    "id": "aries",
+    "name": "Aries",
+    "symbol": "♈",
+    "dates": "March 21 – April 19",
+    "element": "Fire",
+    "planet": "Mars",
+    "gemstone": "Amethyst",
+    "gemstoneFileName": "amethyst.png",
+    "gemColor": "#9966CC",
+    "glowColor": "rgba(153, 102, 204, 0.45)",
+    "qualities": "Calm • Courage • Clarity",
+    "personality": "Bold, brave and energetic — Aries connects with the calming and balancing beauty of Amethyst.",
+    "whyThisStone": "Amethyst is traditionally revered as a talisman of serenity and inner wisdom, believed to calm the mind, bring passion into purposeful clarity and calm confidence.",
+    "isPopular": true,
+    "jewellery": [
+      {
+        "id": "aries-1",
+        "title": "Pendant Necklace",
+        "name": "Amethyst Teardrop Pendant",
+        "price": 3499,
+        "mrp": 4999,
+        "image": "/images/zodiac/jewellery/aries_necklace.png",
+        "slug": "amethyst-teardrop-pendant"
+      },
+      {
+        "id": "aries-2",
+        "title": "Solitaire Ring",
+        "name": "Amethyst Solitaire Gold Ring",
+        "price": 4299,
+        "mrp": 5999,
+        "image": "/images/zodiac/jewellery/aries_ring.png",
+        "slug": "amethyst-gold-ring"
+      },
+      {
+        "id": "aries-3",
+        "title": "Drop Earrings",
+        "name": "Amethyst Pear Drop Earrings",
+        "price": 2899,
+        "mrp": 3999,
+        "image": "/images/zodiac/jewellery/aries_earrings.png",
+        "slug": "amethyst-drop-earrings"
+      }
+    ]
+  },
+  {
+    "id": "taurus",
+    "name": "Taurus",
+    "symbol": "♉",
+    "dates": "April 20 – May 20",
+    "element": "Earth",
+    "planet": "Venus",
+    "gemstone": "Emerald",
+    "gemstoneFileName": "emerald.png",
+    "gemColor": "#097969",
+    "glowColor": "rgba(9, 121, 105, 0.45)",
+    "qualities": "Prosperity • Harmony • Growth",
+    "personality": "Grounded, loyal and devoted — Taurus resonates with the lush and rejuvenating vitality of Emerald.",
+    "whyThisStone": "Emerald has long symbolized eternal spring, unconditional love, and abundant manifestation, nurturing the earthly grace and stability of Taurus.",
+    "isPopular": false,
+    "jewellery": [
+      {
+        "id": "taurus-1",
+        "title": "Pendant Necklace",
+        "name": "Zambian Emerald Gold Pendant",
+        "price": 4499,
+        "mrp": 6299,
+        "image": "/images/zodiac/jewellery/taurus_necklace.png",
+        "slug": "zambian-emerald-pendant"
+      },
+      {
+        "id": "taurus-2",
+        "title": "Halo Ring",
+        "name": "Classic Emerald Gold Band",
+        "price": 5299,
+        "mrp": 7499,
+        "image": "/images/zodiac/jewellery/taurus_ring.png",
+        "slug": "emerald-gold-band"
+      },
+      {
+        "id": "taurus-3",
+        "title": "Drop Earrings",
+        "name": "Emerald Teardrop Earrings",
+        "price": 3899,
+        "mrp": 5199,
+        "image": "/images/zodiac/jewellery/taurus_earrings.png",
+        "slug": "emerald-drop-earrings"
+      }
+    ]
+  },
+  {
+    "id": "gemini",
+    "name": "Gemini",
+    "symbol": "♊",
+    "dates": "May 21 – June 20",
+    "element": "Air",
+    "planet": "Mercury",
+    "gemstone": "Pearl",
+    "gemstoneFileName": "pearl.png",
+    "gemColor": "#EFEBD9",
+    "glowColor": "rgba(239, 235, 217, 0.65)",
+    "qualities": "Intuition • Purity • Balance",
+    "personality": "Curious, expressive and witty — Gemini aligns with the luminous serenity of natural Pearl.",
+    "whyThisStone": "Pearls balance dual energies, fostering mental calm, soothing restless thoughts, and enhancing silver-tongued eloquence and graceful charm.",
+    "isPopular": false,
+    "jewellery": [
+      {
+        "id": "gemini-1",
+        "title": "Pendant Necklace",
+        "name": "Luminous Basra Pearl Pendant",
+        "price": 2999,
+        "mrp": 4199,
+        "image": "/images/zodiac/jewellery/gemini_necklace.png",
+        "slug": "basra-pearl-pendant"
+      },
+      {
+        "id": "gemini-2",
+        "title": "Solitaire Ring",
+        "name": "Solitaire Freshwater Pearl Ring",
+        "price": 3799,
+        "mrp": 4999,
+        "image": "/images/zodiac/jewellery/gemini_ring.png",
+        "slug": "pearl-solitaire-ring"
+      },
+      {
+        "id": "gemini-3",
+        "title": "Drop Earrings",
+        "name": "Baroque Pearl Drop Earrings",
+        "price": 2599,
+        "mrp": 3599,
+        "image": "/images/zodiac/jewellery/gemini_earrings.png",
+        "slug": "pearl-drop-earrings"
+      }
+    ]
+  },
+  {
+    "id": "cancer",
+    "name": "Cancer",
+    "symbol": "♋",
+    "dates": "June 21 – July 22",
+    "element": "Water",
+    "planet": "Moon",
+    "gemstone": "Ruby",
+    "gemstoneFileName": "ruby.png",
+    "gemColor": "#C41E3A",
+    "glowColor": "rgba(196, 30, 58, 0.45)",
+    "qualities": "Passion • Protection • Vitality",
+    "personality": "Nurturing, intuitive and protective — Cancer embraces the radiant emotional warmth of Burmese Ruby.",
+    "whyThisStone": "Ruby guards sensitive hearts against negative energies, igniting deep inner courage, nobility, and unwavering emotional strength and warmth.",
+    "isPopular": true,
+    "jewellery": [
+      {
+        "id": "cancer-1",
+        "title": "Pendant Necklace",
+        "name": "Burmese Ruby Halo Pendant",
+        "price": 4999,
+        "mrp": 6999,
+        "image": "/images/zodiac/jewellery/cancer_necklace.png",
+        "slug": "burmese-ruby-pendant"
+      },
+      {
+        "id": "cancer-2",
+        "title": "Solitaire Ring",
+        "name": "Cushion Cut Ruby Gold Ring",
+        "price": 5999,
+        "mrp": 8499,
+        "image": "/images/zodiac/jewellery/cancer_ring.png",
+        "slug": "cushion-ruby-ring"
+      },
+      {
+        "id": "cancer-3",
+        "title": "Drop Earrings",
+        "name": "Ruby Teardrop Dangle Earrings",
+        "price": 4199,
+        "mrp": 5899,
+        "image": "/images/zodiac/jewellery/cancer_earrings.png",
+        "slug": "ruby-drop-earrings"
+      }
+    ]
+  },
+  {
+    "id": "leo",
+    "name": "Leo",
+    "symbol": "♌",
+    "dates": "July 23 – August 22",
+    "element": "Fire",
+    "planet": "Sun",
+    "gemstone": "Peridot",
+    "gemstoneFileName": "peridot.png",
+    "gemColor": "#99E344",
+    "glowColor": "rgba(153, 227, 68, 0.45)",
+    "qualities": "Radiance • Abundance • Joy",
+    "personality": "Magnanimous, charismatic and regal — Leo glows with the golden solar effervescence of Peridot.",
+    "whyThisStone": "Known as the gem of the sun, Peridot enhances warmth, shields royal confidence, and radiates joyous abundance and creative vitality.",
+    "isPopular": false,
+    "jewellery": [
+      {
+        "id": "leo-1",
+        "title": "Pendant Necklace",
+        "name": "Sunburst Peridot Pendant",
+        "price": 3299,
+        "mrp": 4599,
+        "image": "/images/zodiac/jewellery/leo_necklace.png",
+        "slug": "sunburst-peridot-pendant"
+      },
+      {
+        "id": "leo-2",
+        "title": "Solitaire Ring",
+        "name": "Oval Peridot Gold Statement Ring",
+        "price": 4199,
+        "mrp": 5899,
+        "image": "/images/zodiac/jewellery/leo_ring.png",
+        "slug": "oval-peridot-ring"
+      },
+      {
+        "id": "leo-3",
+        "title": "Drop Earrings",
+        "name": "Peridot Sparkle Drop Earrings",
+        "price": 2999,
+        "mrp": 4099,
+        "image": "/images/zodiac/jewellery/leo_earrings.png",
+        "slug": "peridot-drop-earrings"
+      }
+    ]
+  },
+  {
+    "id": "virgo",
+    "name": "Virgo",
+    "symbol": "♍",
+    "dates": "August 23 – September 22",
+    "element": "Earth",
+    "planet": "Mercury",
+    "gemstone": "Blue Sapphire",
+    "gemstoneFileName": "sapphire.png",
+    "gemColor": "#0F52BA",
+    "glowColor": "rgba(15, 82, 186, 0.45)",
+    "qualities": "Wisdom • Focus • Truth",
+    "personality": "Diligent, analytical and discerning — Virgo harmonizes with the crystalline depth of Blue Sapphire.",
+    "whyThisStone": "Blue Sapphire sharpens mental focus, quiets overthinking, and brings divine structure and order to ambitious pursuits and mindful discernment.",
+    "isPopular": false,
+    "jewellery": [
+      {
+        "id": "virgo-1",
+        "title": "Pendant Necklace",
+        "name": "Royal Sapphire Gold Pendant",
+        "price": 5499,
+        "mrp": 7699,
+        "image": "/images/zodiac/jewellery/virgo_necklace.png",
+        "slug": "royal-sapphire-pendant"
+      },
+      {
+        "id": "virgo-2",
+        "title": "Solitaire Ring",
+        "name": "Sapphire Solitaire Filigree Ring",
+        "price": 6499,
+        "mrp": 8999,
+        "image": "/images/zodiac/jewellery/virgo_ring.png",
+        "slug": "sapphire-filigree-ring"
+      },
+      {
+        "id": "virgo-3",
+        "title": "Drop Earrings",
+        "name": "Blue Sapphire Teardrop Earrings",
+        "price": 3999,
+        "mrp": 5499,
+        "image": "/images/zodiac/jewellery/virgo_earrings.png",
+        "slug": "sapphire-drop-earrings"
+      }
+    ]
+  },
+  {
+    "id": "libra",
+    "name": "Libra",
+    "symbol": "♎",
+    "dates": "September 23 – October 22",
+    "element": "Air",
+    "planet": "Venus",
+    "gemstone": "Opal",
+    "gemstoneFileName": "opal.png",
+    "gemColor": "#A8E6CF",
+    "glowColor": "rgba(168, 230, 207, 0.45)",
+    "qualities": "Harmony • Hope • Inspiration",
+    "personality": "Charming, balanced and artistic — Libra is reflected in the kaleidoscopic iridescence of Opal.",
+    "whyThisStone": "Opal amplifies creative inspiration, fosters romantic harmony, and radiates joyful equilibrium and poetic beauty for the scales of justice.",
+    "isPopular": true,
+    "jewellery": [
+      {
+        "id": "libra-1",
+        "title": "Pendant Necklace",
+        "name": "Australian Opal Teardrop Pendant",
+        "price": 3899,
+        "mrp": 5399,
+        "image": "/images/zodiac/jewellery/libra_necklace.png",
+        "slug": "australian-opal-pendant"
+      },
+      {
+        "id": "libra-2",
+        "title": "Solitaire Ring",
+        "name": "Iridescent Opal Gold Halo Ring",
+        "price": 4799,
+        "mrp": 6699,
+        "image": "/images/zodiac/jewellery/libra_ring.png",
+        "slug": "opal-halo-ring"
+      },
+      {
+        "id": "libra-3",
+        "title": "Drop Earrings",
+        "name": "Opal Shimmer Drop Earrings",
+        "price": 3299,
+        "mrp": 4599,
+        "image": "/images/zodiac/jewellery/libra_earrings.png",
+        "slug": "opal-drop-earrings"
+      }
+    ]
+  },
+  {
+    "id": "scorpio",
+    "name": "Scorpio",
+    "symbol": "♏",
+    "dates": "October 23 – November 21",
+    "element": "Water",
+    "planet": "Pluto",
+    "gemstone": "Citrine",
+    "gemstoneFileName": "citrine.png",
+    "gemColor": "#E4A010",
+    "glowColor": "rgba(228, 160, 16, 0.45)",
+    "qualities": "Strength • Transformation • Light",
+    "personality": "Passionate, profound and mysterious — Scorpio channels the illuminating solar fire of golden Citrine.",
+    "whyThisStone": "Citrine dissipates heavy shadows, transmuting deep intensity into boundless optimism, personal power, prosperity and joyful abundance.",
+    "isPopular": false,
+    "jewellery": [
+      {
+        "id": "scorpio-1",
+        "title": "Pendant Necklace",
+        "name": "Honey Citrine Teardrop Pendant",
+        "price": 3199,
+        "mrp": 4499,
+        "image": "/images/zodiac/jewellery/scorpio_necklace.png",
+        "slug": "honey-citrine-pendant"
+      },
+      {
+        "id": "scorpio-2",
+        "title": "Solitaire Ring",
+        "name": "Golden Citrine Cushion Ring",
+        "price": 3999,
+        "mrp": 5599,
+        "image": "/images/zodiac/jewellery/scorpio_ring.png",
+        "slug": "citrine-cushion-ring"
+      },
+      {
+        "id": "scorpio-3",
+        "title": "Drop Earrings",
+        "name": "Citrine Faceted Drop Earrings",
+        "price": 2799,
+        "mrp": 3899,
+        "image": "/images/zodiac/jewellery/scorpio_earrings.png",
+        "slug": "citrine-drop-earrings"
+      }
+    ]
+  },
+  {
+    "id": "sagittarius",
+    "name": "Sagittarius",
+    "symbol": "♐",
+    "dates": "November 22 – December 21",
+    "element": "Fire",
+    "planet": "Jupiter",
+    "gemstone": "Turquoise",
+    "gemstoneFileName": "turquoise.png",
+    "gemColor": "#40E0D0",
+    "glowColor": "rgba(64, 224, 208, 0.45)",
+    "qualities": "Adventure • Protection • Fortune",
+    "personality": "Adventurous, philosophical and free — Sagittarius thrives with the sacred sky-blue talisman of Turquoise.",
+    "whyThisStone": "Revered by ancient voyagers, Turquoise provides sacred protection during travels, inspires expansive optimism, and attracts golden fortune.",
+    "isPopular": false,
+    "jewellery": [
+      {
+        "id": "sagittarius-1",
+        "title": "Pendant Necklace",
+        "name": "Tibetan Turquoise Gold Pendant",
+        "price": 2899,
+        "mrp": 4099,
+        "image": "/images/zodiac/jewellery/sagittarius_necklace.png",
+        "slug": "tibetan-turquoise-pendant"
+      },
+      {
+        "id": "sagittarius-2",
+        "title": "Solitaire Ring",
+        "name": "Natural Turquoise Boho Ring",
+        "price": 3499,
+        "mrp": 4899,
+        "image": "/images/zodiac/jewellery/sagittarius_ring.png",
+        "slug": "turquoise-boho-ring"
+      },
+      {
+        "id": "sagittarius-3",
+        "title": "Drop Earrings",
+        "name": "Turquoise Teardrop Drop Earrings",
+        "price": 2499,
+        "mrp": 3499,
+        "image": "/images/zodiac/jewellery/sagittarius_earrings.png",
+        "slug": "turquoise-drop-earrings"
+      }
+    ]
+  },
+  {
+    "id": "capricorn",
+    "name": "Capricorn",
+    "symbol": "♑",
+    "dates": "December 22 – January 19",
+    "element": "Earth",
+    "planet": "Saturn",
+    "gemstone": "Garnet",
+    "gemstoneFileName": "garnet.png",
+    "gemColor": "#7B1113",
+    "glowColor": "rgba(123, 17, 19, 0.45)",
+    "qualities": "Ambition • Grounding • Perseverance",
+    "personality": "Disciplined, resilient and masterly — Capricorn anchors its formidable strength in deep crimson Garnet.",
+    "whyThisStone": "Garnet stokes the steady hearth fire of devotion, offering tireless stamina, grounded security, and lasting prosperity in all endeavors.",
+    "isPopular": false,
+    "jewellery": [
+      {
+        "id": "capricorn-1",
+        "title": "Pendant Necklace",
+        "name": "Deep Crimson Garnet Pendant",
+        "price": 3499,
+        "mrp": 4899,
+        "image": "/images/zodiac/jewellery/capricorn_necklace.png",
+        "slug": "crimson-garnet-pendant"
+      },
+      {
+        "id": "capricorn-2",
+        "title": "Solitaire Ring",
+        "name": "Crown Garnet Filigree Ring",
+        "price": 4299,
+        "mrp": 5999,
+        "image": "/images/zodiac/jewellery/capricorn_ring.png",
+        "slug": "crown-garnet-ring"
+      },
+      {
+        "id": "capricorn-3",
+        "title": "Drop Earrings",
+        "name": "Garnet Teardrop Drop Earrings",
+        "price": 2999,
+        "mrp": 4199,
+        "image": "/images/zodiac/jewellery/capricorn_earrings.png",
+        "slug": "garnet-drop-earrings"
+      }
+    ]
+  },
+  {
+    "id": "aquarius",
+    "name": "Aquarius",
+    "symbol": "♒",
+    "dates": "January 20 – February 18",
+    "element": "Air",
+    "planet": "Uranus",
+    "gemstone": "Blue Topaz",
+    "gemstoneFileName": "topaz.png",
+    "gemColor": "#00BFFF",
+    "glowColor": "rgba(0, 191, 255, 0.45)",
+    "qualities": "Innovation • Truth • Communication",
+    "personality": "Visionary, original and humanitarian — Aquarius reflects the electric clarity of Swiss Blue Topaz.",
+    "whyThisStone": "Blue Topaz stimulates higher intellect, clears throat chakra channels, and aids visionaries in turning revolutionary ideas into radiant reality.",
+    "isPopular": false,
+    "jewellery": [
+      {
+        "id": "aquarius-1",
+        "title": "Pendant Necklace",
+        "name": "Swiss Blue Topaz Gold Pendant",
+        "price": 3699,
+        "mrp": 5199,
+        "image": "/images/zodiac/jewellery/aquarius_necklace.png",
+        "slug": "swiss-blue-topaz-pendant"
+      },
+      {
+        "id": "aquarius-2",
+        "title": "Solitaire Ring",
+        "name": "Sky Blue Topaz Halo Ring",
+        "price": 4499,
+        "mrp": 6299,
+        "image": "/images/zodiac/jewellery/aquarius_ring.png",
+        "slug": "topaz-halo-ring"
+      },
+      {
+        "id": "aquarius-3",
+        "title": "Drop Earrings",
+        "name": "Blue Topaz Sparkle Earrings",
+        "price": 3199,
+        "mrp": 4499,
+        "image": "/images/zodiac/jewellery/aquarius_earrings.png",
+        "slug": "topaz-sparkle-earrings"
+      }
+    ]
+  },
+  {
+    "id": "pisces",
+    "name": "Pisces",
+    "symbol": "♓",
+    "dates": "February 19 – March 20",
+    "element": "Water",
+    "planet": "Neptune",
+    "gemstone": "Aquamarine",
+    "gemstoneFileName": "aquamarine.png",
+    "gemColor": "#7FFFD4",
+    "glowColor": "rgba(127, 255, 212, 0.45)",
+    "qualities": "Peace • Compassion • Flow",
+    "personality": "Dreamy, empathetic and soulful — Pisces drifts peacefully in the tranquil ocean tides of Aquamarine.",
+    "whyThisStone": "Resonating with the fluid spirit of water, Aquamarine calms emotional waves, awakens psychic intuition, and inspires artistic grace and peace.",
+    "isPopular": false,
+    "jewellery": [
+      {
+        "id": "pisces-1",
+        "title": "Pendant Necklace",
+        "name": "Sea Foam Aquamarine Pendant",
+        "price": 3999,
+        "mrp": 5599,
+        "image": "/images/zodiac/jewellery/pisces_necklace.png",
+        "slug": "aquamarine-pendant"
+      },
+      {
+        "id": "pisces-2",
+        "title": "Solitaire Ring",
+        "name": "Ocean Aquamarine Solitaire Ring",
+        "price": 4699,
+        "mrp": 6499,
+        "image": "/images/zodiac/jewellery/pisces_ring.png",
+        "slug": "ocean-aquamarine-ring"
+      },
+      {
+        "id": "pisces-3",
+        "title": "Drop Earrings",
+        "name": "Aquamarine Teardrop Drop Earrings",
+        "price": 3399,
+        "mrp": 4799,
+        "image": "/images/zodiac/jewellery/pisces_earrings.png",
+        "slug": "aquamarine-drop-earrings"
+      }
+    ]
+  }
+]

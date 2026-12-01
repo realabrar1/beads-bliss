@@ -3,6 +3,8 @@ import { ApiResponse, Order } from '@/types';
 
 export interface OrderItemDetail {
   id: number;
+  product_id?: number;
+  variant_id?: number;
   product_name_snapshot: string;
   sku_snapshot: string;
   size_snapshot: string;
@@ -11,6 +13,44 @@ export interface OrderItemDetail {
   unit_price: number;
   discount_amount: number;
   total_amount: number;
+  is_free_gift?: boolean;
+  image_url?: string | null;
+}
+
+export interface FreeGiftOption {
+  gift_id: number;
+  product_id: number;
+  variant_id: number;
+  title: string;
+  description?: string;
+  image_url: string;
+  stock: number;
+  claimed_count?: number;
+  reference_price: number;
+}
+
+export interface FreeGiftEligibilityInfo {
+  campaign_name: string;
+  description?: string;
+  threshold: number;
+  subtotal: number;
+  is_eligible: boolean;
+  has_free_gift_claimed: boolean;
+  claimed_gift?: {
+    id: number;
+    product_id: number;
+    variant_id: number;
+    product_name: string;
+    sku: string;
+    color: string;
+    size: string;
+    image_url?: string | null;
+    quantity: number;
+    unit_price: number;
+    total_amount: number;
+    is_free_gift: boolean;
+  } | null;
+  eligible_gifts?: FreeGiftOption[];
 }
 
 export interface OrderStatusHistoryItem {
@@ -25,6 +65,7 @@ export interface OrderStatusHistoryItem {
 export interface DetailedOrder extends Order {
   user?: { name: string; email: string; phone?: string };
   items: OrderItemDetail[];
+  free_gift_eligibility?: FreeGiftEligibilityInfo;
   shipping_address_snapshot: {
     name: string;
     address: string;

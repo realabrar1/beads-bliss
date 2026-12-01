@@ -53,6 +53,7 @@ export const productService = {
     min_price?: number;
     max_price?: number;
     gender?: string;
+    is_featured?: boolean;
   }): Promise<ApiResponse<Product[]> & { related_products?: Product[] }> {
     let query = `?page=${params?.page || 1}`;
     if (params?.search) query += `&search=${encodeURIComponent(params.search)}`;
@@ -61,6 +62,7 @@ export const productService = {
     if (params?.min_price) query += `&min_price=${params.min_price}`;
     if (params?.max_price) query += `&max_price=${params.max_price}`;
     if (params?.gender) query += `&gender=${encodeURIComponent(params.gender)}`;
+    if (params?.is_featured) query += `&is_featured=1`;
 
     return apiClient<Product[]>(`/products${query}`);
   },
@@ -91,7 +93,7 @@ export const productService = {
   },
 
   async submitProductReview(formData: FormData): Promise<ApiResponse<any>> {
-    const token = typeof window !== 'undefined' ? (localStorage.getItem('arilha_customer_token') || localStorage.getItem('femmeera_customer_token')) : null;
+    const token = typeof window !== 'undefined' ? (localStorage.getItem('beadsbliss_customer_token') || localStorage.getItem('femmeera_customer_token')) : null;
     const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1';
 
     const res = await fetch(`${API_BASE_URL}/customer/reviews`, {

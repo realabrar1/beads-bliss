@@ -35,7 +35,7 @@ function LoginFormContent() {
   const [error, setError] = useState<string | null>(null);
 
   React.useEffect(() => {
-    document.title = 'Sign In | ARILHA';
+    document.title = 'Sign In | BEADSBLISS';
   }, []);
 
   const [showForgotModal, setShowForgotModal] = useState(false);
@@ -140,14 +140,14 @@ function LoginFormContent() {
         <Link href={getLocalizedPath('/')} className="inline-block">
           <Image
             src="/logo.png"
-            alt="Arilha"
+            alt="BeadsBliss"
             width={200}
             height={65}
             className="h-16 w-auto mx-auto object-contain"
             priority
           />
         </Link>
-        <h1 className="text-2xl font-serif font-bold text-neutral-900">{t('account.sign_in', 'Sign In to ARILHA')}</h1>
+        <h1 className="text-2xl font-serif font-bold text-neutral-900">{t('account.sign_in', 'Sign In to BEADSBLISS')}</h1>
         <p className="text-xs text-neutral-500">{t('account.login_sub', 'Access your orders, saved wishlist items, and personal details.')}</p>
       </div>
 
@@ -361,7 +361,7 @@ function LoginFormContent() {
           <GoogleAuthButton text="Continue with Google" onError={(msg) => setError(msg)} />
 
           <div className="text-center pt-3 border-t border-neutral-100 text-xs text-neutral-500">
-            New to Arilha?{' '}
+            New to BeadsBliss?{' '}
             <Link href="/register" className="font-bold text-black underline">
               Create an Account
             </Link>

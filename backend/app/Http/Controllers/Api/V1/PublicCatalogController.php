@@ -53,7 +53,10 @@ class PublicCatalogController extends Controller
      */
     public function collectionBySlug(string $slug, Request $request): JsonResponse
     {
-        $collection = \App\Models\Collection::where('slug', $slug)
+        $collection = \App\Models\Collection::where(function($q) use ($slug) {
+            $q->where('slug', $slug);
+            
+        })
             ->where('status', 'ACTIVE')
             ->first();
 
@@ -66,7 +69,8 @@ class PublicCatalogController extends Controller
 
         $query = $collection->products()
             ->with(['category', 'collections', 'variants.inventory', 'images'])
-            ->where('products.status', 'ACTIVE');
+            ->where('products.status', 'ACTIVE')
+            ->where('products.is_free_gift_only', false);
 
         // Search Filter
         if ($request->filled('search')) {
@@ -134,7 +138,7 @@ class PublicCatalogController extends Controller
                     'seo_description' => $collection->seo_description,
                     'status' => $collection->status,
                     'sort_order' => $collection->sort_order,
-                    'product_count' => $collection->products()->where('products.status', 'ACTIVE')->count(),
+                    'product_count' => $collection->products()->where('products.status', 'ACTIVE')->where('products.is_free_gift_only', false)->count(),
                 ],
                 'products' => $products->items(),
             ],
@@ -156,7 +160,8 @@ class PublicCatalogController extends Controller
     public function products(Request $request): JsonResponse
     {
         $query = Product::with(['category', 'variants.inventory', 'images'])
-            ->where('status', 'ACTIVE');
+            ->where('status', 'ACTIVE')
+            ->where('is_free_gift_only', false);
 
         // Category Filter
         if ($request->filled('category_slug')) {
@@ -190,6 +195,14 @@ class PublicCatalogController extends Controller
         // Gender Filter
         if ($request->filled('gender')) {
             $query->where('gender', strtoupper($request->input('gender')));
+        }
+
+        // Featured Products Filter (Homepage Featured Section)
+        if ($request->has('is_featured') || $request->has('featured')) {
+            $isFeatured = filter_var($request->input('is_featured', $request->input('featured')), FILTER_VALIDATE_BOOLEAN);
+            if ($isFeatured) {
+                $query->where('is_featured', true);
+            }
         }
 
         // Search Filter
@@ -259,6 +272,7 @@ class PublicCatalogController extends Controller
         if ($products->total() === 0) {
             $relatedProducts = Product::with(['category', 'variants.inventory', 'images'])
                 ->where('status', 'ACTIVE')
+                ->where('is_free_gift_only', false)
                 ->where('is_featured', true)
                 ->orderBy('id', 'desc')
                 ->limit(8)
@@ -267,6 +281,7 @@ class PublicCatalogController extends Controller
             if ($relatedProducts->isEmpty()) {
                 $relatedProducts = Product::with(['category', 'variants.inventory', 'images'])
                     ->where('status', 'ACTIVE')
+                    ->where('is_free_gift_only', false)
                     ->orderBy('id', 'desc')
                     ->limit(8)
                     ->get();
@@ -302,6 +317,7 @@ class PublicCatalogController extends Controller
 
         $products = Product::with(['category', 'images', 'variants'])
             ->where('status', 'ACTIVE')
+            ->where('is_free_gift_only', false)
             ->where(function ($q) use ($search) {
                 $q->where('name', 'LIKE', "%{$search}%")
                   ->orWhere('description', 'LIKE', "%{$search}%")
@@ -352,6 +368,7 @@ class PublicCatalogController extends Controller
         $product = Product::with(['category', 'variants.inventory', 'images'])
             ->where('slug', $slug)
             ->where('status', 'ACTIVE')
+            ->where('is_free_gift_only', false)
             ->first();
 
         if (!$product) {

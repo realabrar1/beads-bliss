@@ -84,12 +84,12 @@ export default function DashboardPage() {
   };
 
   useEffect(() => {
-    document.title = 'Dashboard | ARILHA Admin';
+    document.title = 'Dashboard | BEADSBLISS Admin';
     fetchDashboardStats();
 
     const fetchVisitorStats = async () => {
       try {
-        const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.arilha.com/api/v1';
+        const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.beadsbliss.com/api/v1';
         const res = await fetch(`${apiBaseUrl}/admin/analytics/visitors`);
         if (res.ok) {
           const json = await res.json();
@@ -133,7 +133,7 @@ export default function DashboardPage() {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `ARILHA_Dashboard_Summary_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute('download', `BEADSBLISS_Dashboard_Summary_${new Date().toISOString().split('T')[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -397,7 +397,7 @@ export default function DashboardPage() {
                 <h3 className="font-bold text-base text-neutral-900 flex items-center gap-2">
                   <span>Sales & Business Performance</span>
                   <span className="text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-900 px-2 py-0.5 rounded-md">
-                    ARILHA Analytics
+                    BEADSBLISS Analytics
                   </span>
                 </h3>
                 <p className="text-xs text-neutral-500 mt-0.5">Hover or tap on any bar for detailed sales, orders & returns breakdown</p>

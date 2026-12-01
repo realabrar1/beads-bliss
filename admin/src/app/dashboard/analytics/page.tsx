@@ -31,7 +31,7 @@ export default function AnalyticsOverviewPage() {
   const fetchOverview = async () => {
     setIsLoading(true);
     try {
-      const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.arilha.com/api/v1';
+      const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.beadsbliss.com/api/v1';
       const res = await fetch(`${apiBaseUrl}/admin/analytics/overview?range=${range}`);
       if (res.ok) {
         const json = await res.json();
@@ -44,7 +44,7 @@ export default function AnalyticsOverviewPage() {
   };
 
   useEffect(() => {
-    document.title = 'Customer Analytics | ARILHA Admin';
+    document.title = 'Customer Analytics | BEADSBLISS Admin';
     fetchOverview();
   }, [range]);
 

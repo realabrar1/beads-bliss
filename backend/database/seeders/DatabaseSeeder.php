@@ -131,19 +131,19 @@ class DatabaseSeeder extends Seeder
         // 4. Seed Super Admin User
         $superAdminRoleId = DB::table('roles')->where('name', 'SUPER_ADMIN')->value('id');
 
-        // Update any legacy admin email to admin@arilha.com if present
+        // Update any legacy admin email to info.beadsbliss@gmail.com if present
         DB::table('users')->where('email', 'admin@femmeera.com')->update([
-            'email' => 'admin@arilha.com',
-            'name' => 'ARILHA Administrator',
+            'email' => 'info.beadsbliss@gmail.com',
+            'name' => 'BEADSBLISS Administrator',
         ]);
 
-        $existingAdmin = DB::table('users')->where('email', 'admin@arilha.com')->orWhere('phone', '9999999999')->first();
+        $existingAdmin = DB::table('users')->where('email', 'info.beadsbliss@gmail.com')->orWhere('phone', '9999999999')->first();
 
         if ($existingAdmin) {
             DB::table('users')->where('id', $existingAdmin->id)->update([
-                'email' => 'admin@arilha.com',
-                'name' => 'ARILHA Administrator',
-                'password' => Hash::make('Admin@Arilha2026!'),
+                'email' => 'info.beadsbliss@gmail.com',
+                'name' => 'BEADSBLISS Administrator',
+                'password' => Hash::make('Admin@BeadsBliss2026!'),
                 'user_type' => 'ADMIN',
                 'status' => 'ACTIVE',
                 'updated_at' => now(),
@@ -151,10 +151,10 @@ class DatabaseSeeder extends Seeder
             $adminId = $existingAdmin->id;
         } else {
             $adminId = DB::table('users')->insertGetId([
-                'name' => 'ARILHA Administrator',
-                'email' => 'admin@arilha.com',
+                'name' => 'BEADSBLISS Administrator',
+                'email' => 'info.beadsbliss@gmail.com',
                 'phone' => '9999999999',
-                'password' => Hash::make('Admin@Arilha2026!'),
+                'password' => Hash::make('Admin@BeadsBliss2026!'),
                 'user_type' => 'ADMIN',
                 'status' => 'ACTIVE',
                 'email_verified_at' => now(),
@@ -163,7 +163,7 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        $adminId = DB::table('users')->where('email', 'admin@arilha.com')->value('id');
+        $adminId = DB::table('users')->where('email', 'info.beadsbliss@gmail.com')->value('id');
 
         if ($adminId) {
             DB::table('role_user')->updateOrInsert([
@@ -172,7 +172,7 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        // 5. Seed Dynamic Categories for ARILHA Jewellery
+        // 5. Seed Dynamic Categories for BEADSBLISS Jewellery
         $womenRootId = DB::table('categories')->where('slug', 'women')->value('id');
 
         if (!$womenRootId) {
@@ -180,11 +180,11 @@ class DatabaseSeeder extends Seeder
                 'parent_id' => null,
                 'name' => 'Women',
                 'slug' => 'women',
-                'description' => 'ARILHA Jewellery Catalogue',
+                'description' => 'BEADSBLISS Jewellery Catalogue',
                 'sort_order' => 1,
                 'status' => 'ACTIVE',
-                'seo_title' => 'Jewellery Collection | ARILHA',
-                'seo_description' => 'Discover modern Indian jewellery by Irsa Khan at ARILHA.',
+                'seo_title' => 'Jewellery Collection | BEADSBLISS',
+                'seo_description' => 'Discover modern Indian jewellery at BEADSBLISS.',
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
@@ -199,8 +199,8 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Exquisite handcrafted Kundan chokers, bridal necklaces, and royal festive jewellery.',
                 'sort_order' => 1,
                 'status' => 'ACTIVE',
-                'seo_title' => 'Kundan & Bridal Jewellery | ARILHA',
-                'seo_description' => 'Explore handcrafted Kundan chokers and royal bridal jewellery at ARILHA.',
+                'seo_title' => 'Kundan & Bridal Jewellery | BEADSBLISS',
+                'seo_description' => 'Explore handcrafted Kundan chokers and royal bridal jewellery at BEADSBLISS.',
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
@@ -208,8 +208,8 @@ class DatabaseSeeder extends Seeder
             DB::table('categories')->where('id', $tradId)->update([
                 'name' => 'Kundan & Festive Jewellery',
                 'description' => 'Exquisite handcrafted Kundan chokers, bridal necklaces, and royal festive jewellery.',
-                'seo_title' => 'Kundan & Bridal Jewellery | ARILHA',
-                'seo_description' => 'Explore handcrafted Kundan chokers and royal bridal jewellery at ARILHA.',
+                'seo_title' => 'Kundan & Bridal Jewellery | BEADSBLISS',
+                'seo_description' => 'Explore handcrafted Kundan chokers and royal bridal jewellery at BEADSBLISS.',
             ]);
         }
 
@@ -222,8 +222,8 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Modern anti-tarnish hoops, gold-plated stacking rings, layered chains, and daily bangles.',
                 'sort_order' => 2,
                 'status' => 'ACTIVE',
-                'seo_title' => 'Anti-Tarnish & Gold-Plated Jewellery | ARILHA',
-                'seo_description' => 'Explore modern anti-tarnish and gold-plated everyday jewellery by Irsa Khan.',
+                'seo_title' => 'Anti-Tarnish & Gold-Plated Jewellery | BEADSBLISS',
+                'seo_description' => 'Explore modern anti-tarnish and gold-plated everyday jewellery.',
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
@@ -231,12 +231,12 @@ class DatabaseSeeder extends Seeder
             DB::table('categories')->where('id', $westId)->update([
                 'name' => 'Everyday & Anti-Tarnish Jewellery',
                 'description' => 'Modern anti-tarnish hoops, gold-plated stacking rings, layered chains, and daily bangles.',
-                'seo_title' => 'Anti-Tarnish & Gold-Plated Jewellery | ARILHA',
-                'seo_description' => 'Explore modern anti-tarnish and gold-plated everyday jewellery by Irsa Khan.',
+                'seo_title' => 'Anti-Tarnish & Gold-Plated Jewellery | BEADSBLISS',
+                'seo_description' => 'Explore modern anti-tarnish and gold-plated everyday jewellery.',
             ]);
         }
 
-        // 6. Seed Demo Products, Variants & Inventory (ARILHA Jewellery Catalogue)
+        // 6. Seed Demo Products, Variants & Inventory (BEADSBLISS Jewellery Catalogue)
         $productsData = [
             [
                 'category_id' => $tradId,
@@ -245,7 +245,7 @@ class DatabaseSeeder extends Seeder
                 'sku' => 'ARL-KUN-CHK-001',
                 'short_description' => 'Handcrafted Kundan choker set with matching drop earrings.',
                 'description' => 'Immerse yourself in royal elegance with our Royal Kundan Choker Necklace Set. Featuring intricate Kundan stone setting, pearl drops, and an adjustable drawstring closure for weddings and festive occasions.',
-                'brand' => 'ARILHA',
+                'brand' => 'BEADSBLISS',
                 'gender' => 'WOMEN',
                 'status' => 'ACTIVE',
                 'is_featured' => 1,
@@ -267,7 +267,7 @@ class DatabaseSeeder extends Seeder
                 'sku' => 'ARL-JHM-PRL-001',
                 'short_description' => 'Traditional gold-plated jhumkas with pearl drop fringe.',
                 'description' => 'Add timeless grace to your outfit with our Handcrafted Pearl Drop Jhumkas. Designed with intricate gold-plating and lightweight pearl droplets for day-long comfort.',
-                'brand' => 'ARILHA',
+                'brand' => 'BEADSBLISS',
                 'gender' => 'WOMEN',
                 'status' => 'ACTIVE',
                 'is_featured' => 1,
@@ -287,7 +287,7 @@ class DatabaseSeeder extends Seeder
                 'sku' => 'ARL-BRC-FLR-001',
                 'short_description' => 'Textured floral gold-plated cuff bracelet for everyday elegance.',
                 'description' => 'Elevate your daily wristwear with our Floral Gold-Plated Cuff Bracelet. Features delicate embossed floral motifs and a comfortable slip-on fit.',
-                'brand' => 'ARILHA',
+                'brand' => 'BEADSBLISS',
                 'gender' => 'WOMEN',
                 'status' => 'ACTIVE',
                 'is_featured' => 1,
@@ -307,7 +307,7 @@ class DatabaseSeeder extends Seeder
                 'sku' => 'ARL-EAR-HOP-001',
                 'short_description' => 'Sleek anti-tarnish gold-plated daily hoop earrings.',
                 'description' => 'Designed for everyday wear, these lightweight anti-tarnish gold hoops resist water splashes and skin oil discoloration. Perfect for work, brunch, and workouts.',
-                'brand' => 'ARILHA',
+                'brand' => 'BEADSBLISS',
                 'gender' => 'WOMEN',
                 'status' => 'ACTIVE',
                 'is_featured' => 1,
@@ -327,7 +327,7 @@ class DatabaseSeeder extends Seeder
                 'sku' => 'ARL-RNG-STK-001',
                 'short_description' => '3-piece stackable rose gold rings with crystal accents.',
                 'description' => 'Style them together or separately. This 3-piece Rose Gold Stacking Ring Set features textured bands and solitaire crystal studs.',
-                'brand' => 'ARILHA',
+                'brand' => 'BEADSBLISS',
                 'gender' => 'WOMEN',
                 'status' => 'ACTIVE',
                 'is_featured' => 1,
@@ -400,14 +400,16 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        // 7. Seed Default System Settings for ARILHA
+        // 7. Seed Default System Settings for BEADSBLISS
         $settings = [
-            ['group_name' => 'general', 'key_name' => 'store_name', 'value_content' => 'ARILHA'],
+            ['group_name' => 'general', 'key_name' => 'store_name', 'value_content' => 'BEADSBLISS'],
             ['group_name' => 'general', 'key_name' => 'store_currency', 'value_content' => 'INR'],
             ['group_name' => 'general', 'key_name' => 'currency_symbol', 'value_content' => '₹'],
             ['group_name' => 'shipping', 'key_name' => 'free_shipping_threshold', 'value_content' => '1499'],
-            ['group_name' => 'seo', 'key_name' => 'default_meta_title', 'value_content' => 'ARILHA — Modern Indian Jewellery | Anti-Tarnish & Everyday Jewellery'],
-            ['group_name' => 'seo', 'key_name' => 'default_meta_description', 'value_content' => 'Discover ARILHA by Irsa Khan — modern Indian jewellery designed for everyday wear, celebrations and every version of you.'],
+            ['group_name' => 'shipping', 'key_name' => 'shipping_cod_fee', 'value_content' => '100'],
+            ['group_name' => 'shipping', 'key_name' => 'shipping_prepaid_fee', 'value_content' => '50'],
+            ['group_name' => 'seo', 'key_name' => 'default_meta_title', 'value_content' => 'BEADSBLISS — Modern Indian Jewellery | Anti-Tarnish & Everyday Jewellery'],
+            ['group_name' => 'seo', 'key_name' => 'default_meta_description', 'value_content' => 'Discover BEADSBLISS — modern Indian jewellery designed for everyday wear, celebrations and every version of you.'],
         ];
 
         foreach ($settings as $setting) {
@@ -419,7 +421,7 @@ class DatabaseSeeder extends Seeder
 
         // 8. Seed Homepage Sections
         $homepageSections = [
-            ['type' => 'HERO', 'title' => 'ARILHA Jewellery Collection 2026', 'subtitle' => 'Modern Indian Jewellery by Irsa Khan', 'sort_order' => 1, 'status' => 'ACTIVE'],
+            ['type' => 'HERO', 'title' => 'BEADSBLISS Jewellery Collection 2026', 'subtitle' => 'Modern Indian Jewellery', 'sort_order' => 1, 'status' => 'ACTIVE'],
             ['type' => 'CATEGORY_GRID', 'title' => 'Shop By Category', 'subtitle' => 'Explore Kundan, Anti-Tarnish & Everyday Edits', 'sort_order' => 2, 'status' => 'ACTIVE'],
             ['type' => 'PRODUCT_GRID', 'title' => 'Fresh New Arrivals', 'subtitle' => 'Handpicked for You', 'sort_order' => 3, 'status' => 'ACTIVE'],
             ['type' => 'BANNER', 'title' => 'Flat 10% Off Your First Order', 'subtitle' => 'Use code WELCOME10 at checkout', 'sort_order' => 4, 'status' => 'ACTIVE'],
@@ -474,8 +476,8 @@ class DatabaseSeeder extends Seeder
                 'status' => 'ACTIVE',
             ],
             [
-                'code' => 'ARILHA10',
-                'name' => 'ARILHA Launch Offer 10% Off',
+                'code' => 'BEADSBLISS10',
+                'name' => 'BEADSBLISS Launch Offer 10% Off',
                 'description' => 'Enjoy 10% flat discount on orders above ₹999.',
                 'discount_type' => 'PERCENTAGE',
                 'discount_value' => 10.00,
@@ -539,11 +541,11 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Earrings',
                 'slug' => 'earrings',
-                'description' => 'Explore Arilha\'s collection of elegant earrings designed for everyday wear and special occasions.',
+                'description' => 'Explore BeadsBliss\'s collection of elegant earrings designed for everyday wear and special occasions.',
                 'image_url' => 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=800&auto=format&fit=crop',
                 'banner_url' => 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=1600&auto=format&fit=crop',
-                'seo_title' => 'Earrings | Anti-Tarnish & Gold Plated Jewellery | Arilha',
-                'seo_description' => 'Explore Arilha\'s collection of elegant earrings designed for everyday wear and special occasions.',
+                'seo_title' => 'Earrings | Anti-Tarnish & Gold Plated Jewellery | BeadsBliss',
+                'seo_description' => 'Explore BeadsBliss\'s collection of elegant earrings designed for everyday wear and special occasions.',
                 'sort_order' => 1,
                 'status' => 'ACTIVE',
             ],
@@ -553,7 +555,7 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Sleek layered chains, gold pendants, and daily worn neckpieces.',
                 'image_url' => 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=800&auto=format&fit=crop',
                 'banner_url' => 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1600&auto=format&fit=crop',
-                'seo_title' => 'Gold & Layered Chains | Arilha Jewellery',
+                'seo_title' => 'Gold & Layered Chains | BeadsBliss Jewellery',
                 'seo_description' => 'Discover delicate, waterproof daily chains and statement gold neckpieces.',
                 'sort_order' => 2,
                 'status' => 'ACTIVE',
@@ -564,7 +566,7 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Minimal stacking rings, solitaire crystal bands, and bold statement rings.',
                 'image_url' => 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=800&auto=format&fit=crop',
                 'banner_url' => 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=1600&auto=format&fit=crop',
-                'seo_title' => 'Stackable & Statement Rings | Arilha',
+                'seo_title' => 'Stackable & Statement Rings | BeadsBliss',
                 'seo_description' => 'Shop handcrafted gold and rose gold stacking rings for women.',
                 'sort_order' => 3,
                 'status' => 'ACTIVE',
@@ -575,7 +577,7 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Modern anti-tarnish cuffs, floral bangles, and delicate wrist charms.',
                 'image_url' => 'https://images.unsplash.com/photo-1611591475140-4388636a26f6?q=80&w=800&auto=format&fit=crop',
                 'banner_url' => 'https://images.unsplash.com/photo-1611591475140-4388636a26f6?q=80&w=1600&auto=format&fit=crop',
-                'seo_title' => 'Gold-Plated Bracelets & Cuffs | Arilha',
+                'seo_title' => 'Gold-Plated Bracelets & Cuffs | BeadsBliss',
                 'seo_description' => 'Discover elegant wrist cuffs, adjustable charm bracelets and bangles.',
                 'sort_order' => 4,
                 'status' => 'ACTIVE',
@@ -586,7 +588,7 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Royal Kundan chokers, bridal sets, and handcrafted statement necklaces.',
                 'image_url' => 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=800&auto=format&fit=crop',
                 'banner_url' => 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1600&auto=format&fit=crop',
-                'seo_title' => 'Bridal & Kundan Necklaces | Arilha',
+                'seo_title' => 'Bridal & Kundan Necklaces | BeadsBliss',
                 'seo_description' => 'Exquisite Kundan choker sets and traditional bridal necklaces.',
                 'sort_order' => 5,
                 'status' => 'ACTIVE',
@@ -597,8 +599,8 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Timeless luxury watches and jewellery-inspired wristwear.',
                 'image_url' => 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&auto=format&fit=crop',
                 'banner_url' => 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1600&auto=format&fit=crop',
-                'seo_title' => 'Women\'s Watches & Luxury Timepieces | Arilha',
-                'seo_description' => 'Explore luxury watches and statement wristpieces from Arilha.',
+                'seo_title' => 'Women\'s Watches & Luxury Timepieces | BeadsBliss',
+                'seo_description' => 'Explore luxury watches and statement wristpieces from BeadsBliss.',
                 'sort_order' => 6,
                 'status' => 'ACTIVE',
             ],
@@ -608,7 +610,7 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Freshly dropped anti-tarnish and festive jewellery designs.',
                 'image_url' => 'https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=800&auto=format&fit=crop',
                 'banner_url' => 'https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=1600&auto=format&fit=crop',
-                'seo_title' => 'New Arrivals Jewellery | Arilha',
+                'seo_title' => 'New Arrivals Jewellery | BeadsBliss',
                 'seo_description' => 'Shop the latest drop of anti-tarnish gold jewellery and Kundan pieces.',
                 'sort_order' => 7,
                 'status' => 'ACTIVE',
@@ -619,8 +621,8 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Our most loved and iconic jewellery pieces as rated by customers.',
                 'image_url' => 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=800&auto=format&fit=crop',
                 'banner_url' => 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=1600&auto=format&fit=crop',
-                'seo_title' => 'Best Seller Jewellery | Arilha',
-                'seo_description' => 'Explore Arilha\'s top trending and most popular jewellery items.',
+                'seo_title' => 'Best Seller Jewellery | BeadsBliss',
+                'seo_description' => 'Explore BeadsBliss\'s top trending and most popular jewellery items.',
                 'sort_order' => 8,
                 'status' => 'ACTIVE',
             ],
@@ -630,8 +632,8 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Festive jewellery for your Diwali celebrations. Celebrate every moment in gold.',
                 'image_url' => 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=800&auto=format&fit=crop',
                 'banner_url' => 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1600&auto=format&fit=crop',
-                'seo_title' => 'Diwali Jewellery Collection | Arilha',
-                'seo_description' => 'Discover festive jewellery from Arilha, featuring elegant pieces for Diwali celebrations.',
+                'seo_title' => 'Diwali Jewellery Collection | BeadsBliss',
+                'seo_description' => 'Discover festive jewellery from BeadsBliss, featuring elegant pieces for Diwali celebrations.',
                 'sort_order' => 9,
                 'status' => 'ACTIVE',
             ],
@@ -641,7 +643,7 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Premium budget-friendly luxury jewellery under ₹999.',
                 'image_url' => 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=800&auto=format&fit=crop',
                 'banner_url' => 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=1600&auto=format&fit=crop',
-                'seo_title' => 'Exclusive 999 Jewellery Collection | Arilha',
+                'seo_title' => 'Exclusive 999 Jewellery Collection | BeadsBliss',
                 'seo_description' => 'Explore high-grade gold plated daily wear jewellery all under ₹999.',
                 'sort_order' => 10,
                 'status' => 'ACTIVE',

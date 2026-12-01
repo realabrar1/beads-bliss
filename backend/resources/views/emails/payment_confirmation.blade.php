@@ -32,6 +32,6 @@
 </div>
 
 <p class="paragraph">
-    Your order is now confirmed and moves to fulfillment. You can track your shipment status from your ARILHA customer account dashboard.
+    Your order is now confirmed and moves to fulfillment. You can track your shipment status from your BEADSBLISS customer account dashboard.
 </p>
 @endsection

@@ -13,12 +13,12 @@ export default function TrafficSourcesPage() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    document.title = 'Traffic Sources & UTM Campaigns | ARILHA Admin';
+    document.title = 'Traffic Sources & UTM Campaigns | BEADSBLISS Admin';
 
     const loadData = async () => {
       setIsLoading(true);
       try {
-        const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.arilha.com/api/v1';
+        const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.beadsbliss.com/api/v1';
         const [res1, res2] = await Promise.all([
           fetch(`${apiBaseUrl}/admin/analytics/traffic-sources?range=${range}`),
           fetch(`${apiBaseUrl}/admin/analytics/landing-pages?range=${range}`),

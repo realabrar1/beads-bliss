@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'My Wishlist | ARILHA',
-  description: 'Saved wishlist items at ARILHA by Irsa Khan.',
+  title: 'My Wishlist | BEADSBLISS',
+  description: 'Saved wishlist items at BeadsBliss.',
   robots: {
     index: false,
     follow: false,

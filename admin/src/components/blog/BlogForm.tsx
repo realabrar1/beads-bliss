@@ -245,7 +245,7 @@ export const BlogForm: React.FC<BlogFormProps> = ({ initialData, isEditing = fal
   };
 
   // Computed SEO Checklist
-  const currentSeoTitle = formData.seo_title || (formData.title ? `${formData.title} | Arilha` : '');
+  const currentSeoTitle = formData.seo_title || (formData.title ? `${formData.title} | BeadsBliss` : '');
   const currentMetaDesc = formData.meta_description || (formData.excerpt ? formData.excerpt : '');
   const currentSlug = formData.slug || '';
   const wordCount = formData.content ? formData.content.replace(/<[^>]+>/g, '').trim().split(/\s+/).filter(Boolean).length : 0;
@@ -282,7 +282,7 @@ export const BlogForm: React.FC<BlogFormProps> = ({ initialData, isEditing = fal
             {isEditing ? 'Edit Blog Article' : 'Create New Blog Article'}
           </h1>
           <p className="text-xs text-neutral-500 mt-0.5">
-            Craft SEO-first jewellery styling guides, care tips, and heritage stories for Arilha.
+            Craft SEO-first jewellery styling guides, care tips, and heritage stories for BeadsBliss.
           </p>
         </div>
 
@@ -367,7 +367,7 @@ export const BlogForm: React.FC<BlogFormProps> = ({ initialData, isEditing = fal
                 </label>
                 <div className="flex items-center space-x-2">
                   <span className="text-xs text-neutral-400 font-mono select-none">
-                    arilha.com/blog/
+                    beadsbliss.com/blog/
                   </span>
                   <Input
                     value={formData.slug}
@@ -462,7 +462,7 @@ export const BlogForm: React.FC<BlogFormProps> = ({ initialData, isEditing = fal
                 </span>
                 <div className="space-y-1">
                   <div className="text-xs text-[#202124] font-sans truncate flex items-center gap-1">
-                    <span>https://arilha.com</span>
+                    <span>https://beadsbliss.com</span>
                     <span className="text-neutral-400">›</span>
                     <span>blog</span>
                     <span className="text-neutral-400">›</span>
@@ -500,7 +500,7 @@ export const BlogForm: React.FC<BlogFormProps> = ({ initialData, isEditing = fal
                 <Input
                   value={formData.seo_title}
                   onChange={(e) => setFormData((prev) => ({ ...prev, seo_title: e.target.value }))}
-                  placeholder={formData.title ? `${formData.title} | Arilha` : 'SEO Title'}
+                  placeholder={formData.title ? `${formData.title} | BeadsBliss` : 'SEO Title'}
                 />
               </div>
 
@@ -657,7 +657,7 @@ export const BlogForm: React.FC<BlogFormProps> = ({ initialData, isEditing = fal
               {/* Related Products Picker */}
               <div>
                 <label className="text-xs font-bold text-neutral-800 uppercase tracking-wider block mb-2">
-                  Select Related Arilha Products
+                  Select Related BeadsBliss Products
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto p-2 border border-neutral-200 rounded-xl">
                   {productsList.map((prod) => {

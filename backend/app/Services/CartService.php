@@ -117,6 +117,10 @@ class CartService
             return ['success' => false, 'message' => 'This product is currently unavailable.'];
         }
 
+        if ($variant->product->is_free_gift_only) {
+            return ['success' => false, 'message' => 'This item is an exclusive promotional free gift and cannot be purchased directly.'];
+        }
+
         $availableStock = $variant->stock;
         if ($availableStock <= 0) {
             return ['success' => false, 'message' => 'Sorry, this product variant is out of stock.'];

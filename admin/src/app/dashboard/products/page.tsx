@@ -33,7 +33,7 @@ export default function ProductsPage() {
   const [isArchiving, setIsArchiving] = useState(false);
 
   useEffect(() => {
-    document.title = 'Products | ARILHA Admin';
+    document.title = 'Products | BEADSBLISS Admin';
   }, []);
 
   // Debounce search input
@@ -174,7 +174,14 @@ export default function ProductsPage() {
                           )}
                         </div>
                         <div>
-                          <p className="font-bold text-neutral-900">{p.name}</p>
+                          <div className="flex items-center gap-1.5">
+                            <p className="font-bold text-neutral-900">{p.name}</p>
+                            {(p as any).is_free_gift_only && (
+                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-purple-100 text-purple-700 shrink-0">
+                                🎁 Free Gift Only
+                              </span>
+                            )}
+                          </div>
                           <p className="text-[11px] text-neutral-400">/{p.slug}</p>
                         </div>
                       </div>
@@ -222,7 +229,14 @@ export default function ProductsPage() {
                   </div>
                   <div className="flex-1 min-w-0 space-y-1">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-xs font-bold text-neutral-900 truncate">{p.name}</h3>
+                      <div className="flex items-center gap-1.5 truncate">
+                        <h3 className="text-xs font-bold text-neutral-900 truncate">{p.name}</h3>
+                        {(p as any).is_free_gift_only && (
+                          <span className="text-[9px] font-bold px-1 py-0.5 rounded bg-purple-100 text-purple-700 shrink-0">
+                            🎁 Gift
+                          </span>
+                        )}
+                      </div>
                       <Badge variant={p.status === 'ACTIVE' ? 'success' : 'neutral'}>
                         {p.status}
                       </Badge>

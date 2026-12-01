@@ -116,7 +116,7 @@ class AuthController extends Controller
                     ]
                 );
 
-                $frontendUrl = env('FRONTEND_URL', 'https://arilha.com');
+                $frontendUrl = env('FRONTEND_URL', 'https://beadsbliss.com');
                 $resetLink = "{$frontendUrl}/login/reset-password?token={$token}&email=" . urlencode($user->email);
 
                 \App\Jobs\SendEmailNotificationJob::dispatch(
@@ -310,7 +310,7 @@ class AuthController extends Controller
 
         // Direct Google OAuth URL fallback
         $clientId = config('services.google.client_id') ?: env('GOOGLE_CLIENT_ID', '1042125952884-m68nnefo4hc8nqknodjppd4d609flabb.apps.googleusercontent.com');
-        $redirectUri = config('services.google.redirect') ?: env('GOOGLE_REDIRECT_URI', 'https://arilha.com/auth/google/callback');
+        $redirectUri = config('services.google.redirect') ?: env('GOOGLE_REDIRECT_URI', 'https://beadsbliss.com/auth/google/callback');
 
         $url = 'https://accounts.google.com/o/oauth2/v2/auth?' . http_build_query([
             'client_id' => $clientId,
@@ -329,7 +329,7 @@ class AuthController extends Controller
      */
     public function googleCallback(Request $request)
     {
-        $frontendUrl = rtrim(env('FRONTEND_URL', 'https://arilha.com'), '/');
+        $frontendUrl = rtrim(env('FRONTEND_URL', 'https://beadsbliss.com'), '/');
 
         if ($request->has('error')) {
             $errorReason = $request->input('error_description') ?: $request->input('error');
@@ -501,7 +501,7 @@ class AuthController extends Controller
 
         if (!$user) {
             $name = $isEmail ? explode('@', $identifier)[0] : 'Customer';
-            $email = $isEmail ? $identifier : ($identifier . '@customer.arilha.com');
+            $email = $isEmail ? $identifier : ($identifier . '@customer.beadsbliss.com');
             $phone = $isEmail ? null : $identifier;
 
             $user = \App\Models\User::create([

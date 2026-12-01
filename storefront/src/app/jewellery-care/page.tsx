@@ -20,13 +20,13 @@ export default function JewelleryCarePage() {
           <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#B38548]/10 rounded-full blur-3xl pointer-events-none" />
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B38548]/20 border border-[#B38548]/30 text-[#D4AF37] text-xs font-medium mb-4">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>ARILHA CARE GUIDE</span>
+            <span>BEADSBLISS CARE GUIDE</span>
           </div>
           <h1 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-[#FAF6F0] mb-4">
             Live in Your Jewelry
           </h1>
           <p className="text-sm sm:text-base text-neutral-300 max-w-xl mx-auto leading-relaxed">
-            Shower, swim, and sweat with confidence. Learn how to keep your anti-tarnish, gold-plated ARILHA pieces shining effortlessly every day.
+            Shower, swim, and sweat with confidence. Learn how to keep your anti-tarnish, gold-plated BEADSBLISS pieces shining effortlessly every day.
           </p>
         </div>
 
@@ -77,7 +77,7 @@ export default function JewelleryCarePage() {
                 <h4 className="font-semibold text-neutral-900 text-sm">Storage & Pouches</h4>
               </div>
               <p className="text-xs text-neutral-600 leading-relaxed pl-10">
-                When not wearing your pieces, store them individually in your soft ARILHA microfiber pouch to prevent scratches and chain tangling.
+                When not wearing your pieces, store them individually in your soft BEADSBLISS microfiber pouch to prevent scratches and chain tangling.
               </p>
             </div>
 
@@ -122,7 +122,7 @@ export default function JewelleryCarePage() {
 
           <div className="space-y-6 divide-y divide-neutral-100">
             <div className="pt-4 space-y-1">
-              <h3 className="font-semibold text-sm text-neutral-900">Can I wear ARILHA jewellery while showering or working out?</h3>
+              <h3 className="font-semibold text-sm text-neutral-900">Can I wear BEADSBLISS jewellery while showering or working out?</h3>
               <p className="text-xs text-neutral-600 leading-relaxed">
                 Yes! Our waterproof stainless steel and 18k gold PVD plated chains, rings, and bracelets are specifically designed for continuous daily wear.
               </p>

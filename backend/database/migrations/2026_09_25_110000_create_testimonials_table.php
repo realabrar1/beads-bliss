@@ -24,7 +24,7 @@ return new class extends Migration
         DB::table('testimonials')->insert([
             [
                 'name' => 'Ananya R.',
-                'quote' => 'The design, quality, and anti-tarnish finish are incredible. ARILHA is my go-to jewellery brand now!',
+                'quote' => 'The design, quality, and anti-tarnish finish are incredible. BeadsBliss is my go-to jewellery brand now!',
                 'verified' => 'Verified Buyer',
                 'rating' => 5,
                 'sort_order' => 1,
@@ -44,7 +44,7 @@ return new class extends Migration
             ],
             [
                 'name' => 'Neha K.',
-                'quote' => 'Chic everyday jewellery by Irsa Khan at such accessible prices. Highly recommended!',
+                'quote' => 'Chic everyday jewellery with stunning craftsmanship at such accessible prices. Highly recommended!',
                 'verified' => 'Verified Buyer',
                 'rating' => 5,
                 'sort_order' => 3,

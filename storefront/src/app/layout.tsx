@@ -21,9 +21,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'ARILHA — Modern Indian Jewellery | Anti-Tarnish & Everyday Jewellery',
-  description: 'Discover ARILHA by Irsa Khan — modern Indian jewellery designed for everyday wear, celebrations and every version of you. Explore gold-plated, anti-tarnish, kundan and statement jewellery.',
-  metadataBase: new URL('https://arilha.com'),
+  title: 'BeadsBliss — Modern Indian Jewellery | Anti-Tarnish & Everyday Jewellery',
+  description: 'Discover BeadsBliss — modern Indian jewellery designed for everyday wear, celebrations and every version of you. Explore gold-plated, anti-tarnish, kundan and statement jewellery.',
+  metadataBase: new URL('https://beadsbliss.com'),
   alternates: {
     canonical: '/',
   },
@@ -37,25 +37,25 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: 'ARILHA — Modern Indian Jewellery',
+    title: 'BeadsBliss — Modern Indian Jewellery',
     description: 'Modern Indian jewellery designed for everyday moments, celebrations and every version of you.',
     type: 'website',
-    url: 'https://arilha.com',
-    siteName: 'ARILHA',
+    url: 'https://beadsbliss.com',
+    siteName: 'BeadsBliss',
     images: [
       {
-        url: 'https://arilha.com/logo.png',
+        url: 'https://beadsbliss.com/logo.png',
         width: 1200,
         height: 630,
-        alt: 'ARILHA - Modern Indian Jewellery by Irsa Khan',
+        alt: 'BeadsBliss - Modern Indian Jewellery',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ARILHA — Modern Indian Jewellery',
-    description: 'Modern Indian jewellery designed for everyday moments, celebrations and every version of you. ARILHA by Irsa Khan.',
-    images: ['https://arilha.com/logo.png'],
+    title: 'BeadsBliss — Modern Indian Jewellery',
+    description: 'Modern Indian jewellery designed for everyday moments, celebrations and every version of you. BeadsBliss.',
+    images: ['https://beadsbliss.com/logo.png'],
   },
   verification: {
     other: {
@@ -81,11 +81,12 @@ export default function RootLayout({
         <link rel="apple-touch-icon" sizes="180x180" href="/favicon.svg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet" />
         <meta name="p:domain_verify" content="eac7e6d6b0859b4055a5c532daddb477" />
-        <link rel="alternate" hrefLang="en" href="https://arilha.com" />
-        <link rel="alternate" hrefLang="kn" href="https://arilha.com/kn" />
-        <link rel="alternate" hrefLang="ml" href="https://arilha.com/ml" />
+        <link rel="alternate" hrefLang="en" href="https://beadsbliss.com" />
+        <link rel="alternate" hrefLang="kn" href="https://beadsbliss.com/kn" />
+        <link rel="alternate" hrefLang="ml" href="https://beadsbliss.com/ml" />
       </head>
       <body className="flex flex-col min-h-screen bg-[#FDFBF7] text-neutral-900 antialiased selection:bg-[#B38548] selection:text-white font-sans max-w-full w-full overflow-x-hidden">
         <Suspense fallback={null}>
@@ -96,7 +97,7 @@ export default function RootLayout({
               <JsonLd type="Organization" />
               <JsonLd type="WebSite" />
               <Header />
-              <main className="flex-1 pb-20 sm:pb-0 min-w-0 max-w-full overflow-x-hidden">{children}</main>
+              <main className="flex-1 min-w-0 max-w-full overflow-x-hidden">{children}</main>
               <Footer />
               <MobileBottomNav />
             </AnalyticsTrackerProvider>

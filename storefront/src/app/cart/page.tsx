@@ -45,7 +45,7 @@ export default function CartPage() {
   };
 
   useEffect(() => {
-    document.title = 'Your Cart | ARILHA';
+    document.title = 'Your Cart | BEADSBLISS';
     fetchCart();
   }, []);
 

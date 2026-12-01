@@ -5,7 +5,7 @@ import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Truck, Plus, Trash2, Edit2, Save, CheckCircle2, Calculator } from 'lucide-react';
 import Link from 'next/link';
-import { getAdminToken } from '@/services/api';
+import { apiClient } from '@/services/apiClient';
 
 interface ShippingRule {
   id?: number;
@@ -24,7 +24,7 @@ export default function ShippingManagementPage() {
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = 'Shipping & Fulfillment | ARILHA Admin';
+    document.title = 'Shipping & Fulfillment | BEADSBLISS Admin';
   }, []);
 
   const [feeForm, setFeeForm] = useState({
@@ -34,7 +34,7 @@ export default function ShippingManagementPage() {
   const [savingFees, setSavingFees] = useState(false);
 
   const [policyForm, setPolicyForm] = useState({
-    title: 'ARILHA Shipping & Delivery Policy',
+    title: 'BEADSBLISS Shipping & Delivery Policy',
     dispatch_time: '24 - 48 Hours',
     free_shipping_threshold: 1499,
     content: '',
@@ -51,31 +51,33 @@ export default function ShippingManagementPage() {
 
   const fetchShippingData = async () => {
     setLoading(true);
-    const token = getAdminToken();
     try {
-      const res = await fetch('http://localhost:8000/api/v1/admin/shipping-rules', {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      const json = await res.json();
-      if (json.success && json.data) {
-        setRules(json.data.rules || []);
-        if (json.data.cod_fee !== undefined) {
+      const res = await apiClient<{
+        rules: ShippingRule[];
+        cod_fee?: number;
+        prepaid_fee?: number;
+        policy?: any;
+      }>('/admin/shipping-rules');
+      if (res.success && res.data) {
+        setRules(res.data.rules || []);
+        if (res.data.cod_fee !== undefined) {
           setFeeForm({
-            cod_fee: json.data.cod_fee ?? 100,
-            prepaid_fee: json.data.prepaid_fee ?? 50,
+            cod_fee: Number(res.data.cod_fee),
+            prepaid_fee: Number(res.data.prepaid_fee),
           });
         }
-        if (json.data.policy) {
+        if (res.data.policy) {
           setPolicyForm({
-            title: json.data.policy.title || 'ARILHA Shipping & Delivery Policy',
-            dispatch_time: json.data.policy.dispatch_time || '24 - 48 Hours',
-            free_shipping_threshold: json.data.policy.free_shipping_threshold || 2000,
-            content: json.data.policy.content || '',
+            title: res.data.policy.title || 'BEADSBLISS Shipping & Delivery Policy',
+            dispatch_time: res.data.policy.dispatch_time || '24 - 48 Hours',
+            free_shipping_threshold: res.data.policy.free_shipping_threshold || 2000,
+            content: res.data.policy.content || '',
           });
         }
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
+      showToast(err.message || 'Failed to load shipping data.');
     } finally {
       setLoading(false);
     }
@@ -87,22 +89,18 @@ export default function ShippingManagementPage() {
 
   const handleSaveFees = async () => {
     setSavingFees(true);
-    const token = getAdminToken();
     try {
-      const res = await fetch('http://localhost:8000/api/v1/admin/shipping-fees', {
+      const res = await apiClient('/admin/shipping-fees', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
         body: JSON.stringify(feeForm),
       });
-      const json = await res.json();
-      if (json.success) {
+      if (res.success) {
         showToast('Default payment shipping charges updated successfully!');
+        fetchShippingData();
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
+      showToast(err.message || 'Failed to update default shipping charges.');
     } finally {
       setSavingFees(false);
     }
@@ -110,22 +108,18 @@ export default function ShippingManagementPage() {
 
   const handleSavePolicy = async () => {
     setSavingPolicy(true);
-    const token = getAdminToken();
     try {
-      const res = await fetch('http://localhost:8000/api/v1/admin/policies/shipping', {
+      const res = await apiClient('/admin/policies/shipping', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
         body: JSON.stringify(policyForm),
       });
-      const json = await res.json();
-      if (json.success) {
+      if (res.success) {
         showToast('Shipping policy updated successfully!');
+        fetchShippingData();
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
+      showToast(err.message || 'Failed to update shipping policy.');
     } finally {
       setSavingPolicy(false);
     }
@@ -133,18 +127,12 @@ export default function ShippingManagementPage() {
 
   const handleCreateRule = async (e: React.FormEvent) => {
     e.preventDefault();
-    const token = getAdminToken();
     try {
-      const res = await fetch('http://localhost:8000/api/v1/admin/shipping-rules', {
+      const res = await apiClient('/admin/shipping-rules', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
         body: JSON.stringify(newRule),
       });
-      const json = await res.json();
-      if (json.success) {
+      if (res.success) {
         showToast('New shipping rule created!');
         setNewRule({
           name: '',
@@ -156,26 +144,25 @@ export default function ShippingManagementPage() {
         });
         fetchShippingData();
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
+      showToast(err.message || 'Failed to create shipping rule.');
     }
   };
 
   const handleDeleteRule = async (id: number) => {
     if (!confirm('Are you sure you want to delete this shipping rule?')) return;
-    const token = getAdminToken();
     try {
-      const res = await fetch(`http://localhost:8000/api/v1/admin/shipping-rules/${id}`, {
+      const res = await apiClient(`/admin/shipping-rules/${id}`, {
         method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` },
       });
-      const json = await res.json();
-      if (json.success) {
+      if (res.success) {
         showToast('Shipping rule deleted.');
         fetchShippingData();
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
+      showToast(err.message || 'Failed to delete shipping rule.');
     }
   };
 

@@ -3,10 +3,10 @@ import Link from 'next/link';
 import { ChevronLeft, ShieldCheck, Lock, FileText } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | ARILHA',
-  description: "Read ARILHA by Irsa Khan's privacy policy regarding how we collect, use, protect and handle customer personal data and order details.",
+  title: 'Privacy Policy | BEADSBLISS',
+  description: "Read BeadsBliss's privacy policy regarding how we collect, use, protect and handle customer personal data and order details.",
   alternates: {
-    canonical: 'https://arilha.com/privacy',
+    canonical: 'https://beadsbliss.com/privacy',
   },
 };
 
@@ -63,7 +63,7 @@ export default function PrivacyPolicyPage() {
               1. Information We Collect
             </h2>
             <p>
-              When you browse our online store, register an account, or make a purchase, ARILHA collects necessary information to complete your order:
+              When you browse our online store, register an account, or make a purchase, BEADSBLISS collects necessary information to complete your order:
             </p>
             <ul className="list-disc list-inside space-y-1 text-neutral-600 pl-2">
               <li>Full Name, Email Address, and Contact Mobile Number</li>
@@ -93,7 +93,7 @@ export default function PrivacyPolicyPage() {
               3. Data Protection & Security
             </h2>
             <p>
-              ARILHA implements industry-standard technical and organizational security measures to protect your data against unauthorized access, alteration, disclosure, or destruction.
+              BEADSBLISS implements industry-standard technical and organizational security measures to protect your data against unauthorized access, alteration, disclosure, or destruction.
             </p>
           </div>
 
@@ -114,7 +114,7 @@ export default function PrivacyPolicyPage() {
               If you have any questions, concerns, or requests regarding this Privacy Policy or your personal data rights, please contact us at:
             </p>
             <div className="p-4 bg-[#FAF6F0] rounded-2xl border border-[#EFE6D8] font-mono text-xs text-neutral-900">
-              Email: arilha017@gmail.com
+              Email: info.beadsbliss@gmail.com
             </div>
           </div>
 

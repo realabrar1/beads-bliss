@@ -133,13 +133,13 @@ class PublicBlogController extends Controller
             ->take(30)
             ->get();
 
-        $siteUrl = 'https://arilha.com';
+        $siteUrl = 'https://beadsbliss.com';
 
         $xml = new \SimpleXMLElement('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"></rss>');
         $channel = $xml->addChild('channel');
-        $channel->addChild('title', 'ARILHA Blog — Modern Indian Jewellery Insights & Styling Guides');
+        $channel->addChild('title', 'BEADSBLISS Blog — Modern Indian Jewellery Insights & Styling Guides');
         $channel->addChild('link', "{$siteUrl}/blog");
-        $channel->addChild('description', 'Discover styling tips, gold-plated jewellery care guides, Kundan jewellery heritage, and trend reports from ARILHA by Irsa Khan.');
+        $channel->addChild('description', 'Discover styling tips, gold-plated jewellery care guides, Kundan jewellery heritage, and trend reports from BEADSBLISS.');
         $channel->addChild('language', 'en-us');
         $channel->addChild('pubDate', now()->toRfc2822String());
 

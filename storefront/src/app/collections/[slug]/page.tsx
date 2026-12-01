@@ -29,15 +29,15 @@ export async function generateMetadata({ params }: CollectionPageProps): Promise
 
   if (!res || !res.success || !res.data) {
     return {
-      title: 'Collection Not Found | Arilha',
+      title: 'Collection Not Found | BeadsBliss',
     };
   }
 
   const col = res.data.collection;
-  const title = col.seo_title || `${col.name} | Anti-Tarnish & Gold-Plated Jewellery | ARILHA`;
-  const description = col.seo_description || col.description || `Explore ARILHA's curated ${col.name} collection. Modern Indian jewellery by Irsa Khan.`;
+  const title = col.seo_title || `${col.name} | Anti-Tarnish & Gold-Plated Jewellery | BEADSBLISS`;
+  const description = col.seo_description || col.description || `Explore BEADSBLISS's curated ${col.name} collection. Modern Indian jewellery.`;
   const ogImage = col.banner_url || col.image_url || 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1200&auto=format&fit=crop';
-  const canonicalUrl = `https://arilha.com/collections/${col.slug}`;
+  const canonicalUrl = `https://beadsbliss.com/collections/${col.slug}`;
 
   return {
     title,
@@ -100,19 +100,19 @@ export default async function CollectionDetailPage({ params, searchParams }: Col
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://arilha.com',
+        item: 'https://beadsbliss.com',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Collections',
-        item: 'https://arilha.com/collections',
+        item: 'https://beadsbliss.com/collections',
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: collection.name,
-        item: `https://arilha.com/collections/${collection.slug}`,
+        item: `https://beadsbliss.com/collections/${collection.slug}`,
       },
     ],
   };
@@ -127,7 +127,7 @@ export default async function CollectionDetailPage({ params, searchParams }: Col
       '@type': 'ListItem',
       position: idx + 1,
       name: item.name,
-      url: `https://arilha.com/product/${item.slug}`,
+      url: `https://beadsbliss.com/product/${item.slug}`,
     })),
   };
 

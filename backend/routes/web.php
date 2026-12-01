@@ -4,13 +4,18 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return response()->json([
-        'name' => 'ARILHA API',
+        'name' => 'BEADSBLISS API',
         'status' => 'online'
     ]);
 });
 
 Route::get('/auth/google/redirect', [\App\Http\Controllers\Api\V1\AuthController::class, 'googleRedirect']);
 Route::get('/auth/google/callback', [\App\Http\Controllers\Api\V1\AuthController::class, 'googleCallback']);
+
+// Google Merchant Product Feed Endpoints
+Route::get('/google-merchant.xml', [\App\Http\Controllers\Api\V1\ProductFeedController::class, 'googleMerchant']);
+Route::get('/feeds/google-merchant.xml', [\App\Http\Controllers\Api\V1\ProductFeedController::class, 'googleMerchant']);
+Route::get('/feeds/google-merchant', [\App\Http\Controllers\Api\V1\ProductFeedController::class, 'googleMerchant']);
 
 // Webhook endpoints directly accessible under /api/ (outside /api/v1 prefix)
 Route::match(['get', 'post'], '/api/shiprocket/webhook', [\App\Http\Controllers\Api\V1\ShiprocketWebhookController::class, 'handleWebhook']);

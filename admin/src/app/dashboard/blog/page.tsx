@@ -271,7 +271,7 @@ export default function BlogAdminListPage() {
                       {/* Actions */}
                       <td className="py-3.5 px-4 text-right space-x-1">
                         <a
-                          href={`https://arilha.com/blog/${post.slug}`}
+                          href={`https://beadsbliss.com/blog/${post.slug}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-block p-1.5 text-neutral-400 hover:text-neutral-900 rounded-lg hover:bg-neutral-100 transition-colors"

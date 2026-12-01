@@ -62,6 +62,8 @@ export default function CheckoutPage() {
   const [shippingMethods, setShippingMethods] = useState<ShippingMethod[]>([]);
   const [selectedMethodId, setSelectedMethodId] = useState<number | null>(null);
   const [paymentOption, setPaymentOption] = useState<'UPI' | 'CARD' | 'NETBANKING' | 'COD'>('UPI');
+  const [codShippingFee, setCodShippingFee] = useState<number>(100);
+  const [prepaidShippingFee, setPrepaidShippingFee] = useState<number>(50);
 
   // Free Gift State
   const [selectedFreeGiftId, setSelectedFreeGiftId] = useState<number | null>(null);
@@ -88,6 +90,8 @@ export default function CheckoutPage() {
       const res = await checkoutService.getSummary(code, selectedMethodId ?? undefined, payOpt, giftId ?? undefined);
       if (res.success && res.data) {
         setCart(res.data);
+        if (res.data.shipping?.cod_fee !== undefined) setCodShippingFee(Number(res.data.shipping.cod_fee));
+        if (res.data.shipping?.prepaid_fee !== undefined) setPrepaidShippingFee(Number(res.data.shipping.prepaid_fee));
         if (res.data.free_gift && !res.data.free_gift.eligible) {
           // Clear free gift selection if no longer eligible
           setSelectedFreeGiftId(null);
@@ -99,13 +103,13 @@ export default function CheckoutPage() {
   };
 
   useEffect(() => {
-    document.title = 'Checkout | ARILHA';
+    document.title = 'Checkout | BEADSBLISS';
     const fetchInitialData = async () => {
       setLoadingCart(true);
       try {
         // Pre-fill customer details if stored
         if (typeof window !== 'undefined') {
-          const userStr = localStorage.getItem('arilha_customer_user') || localStorage.getItem('femmeera_customer_user');
+          const userStr = localStorage.getItem('beadsbliss_customer_user') || localStorage.getItem('femmeera_customer_user');
           if (userStr) {
             try {
               const userObj = JSON.parse(userStr);
@@ -119,7 +123,7 @@ export default function CheckoutPage() {
         const [cartRes, addrRes, shipRes, settingsRes] = await Promise.all([
           checkoutService.getSummary('', undefined, 'UPI'),
           addressService.getAddresses().catch(() => ({ success: false, data: [] })),
-          shippingService.getMethods().catch(() => ({ success: false, data: { methods: [], free_shipping_threshold: 1499 } })),
+          shippingService.getMethods().catch(() => ({ success: false, data: { methods: [], free_shipping_threshold: 1499, cod_fee: 100, prepaid_fee: 50 } })),
           cmsService.getSettings().catch(() => ({ success: false, data: {} })),
         ]);
 
@@ -131,6 +135,13 @@ export default function CheckoutPage() {
           setCodEnabled(isCodOn);
           setOnlineEnabled(isOnlineOn);
 
+          if (settingsObj.shipping_cod_fee !== undefined) {
+            setCodShippingFee(Number(settingsObj.shipping_cod_fee));
+          }
+          if (settingsObj.shipping_prepaid_fee !== undefined) {
+            setPrepaidShippingFee(Number(settingsObj.shipping_prepaid_fee));
+          }
+
           if (!isOnlineOn && isCodOn) {
             setPaymentOption('COD');
           } else if (!isCodOn && isOnlineOn) {
@@ -140,6 +151,8 @@ export default function CheckoutPage() {
 
         if (cartRes.success && cartRes.data) {
           setCart(cartRes.data);
+          if (cartRes.data.shipping?.cod_fee !== undefined) setCodShippingFee(Number(cartRes.data.shipping.cod_fee));
+          if (cartRes.data.shipping?.prepaid_fee !== undefined) setPrepaidShippingFee(Number(cartRes.data.shipping.prepaid_fee));
           if (cartRes.data.applied_coupon) {
             setCouponCode(cartRes.data.applied_coupon.code);
           }
@@ -154,6 +167,8 @@ export default function CheckoutPage() {
 
         if (shipRes.success && shipRes.data) {
           setShippingMethods(shipRes.data.methods);
+          if (shipRes.data.cod_fee !== undefined) setCodShippingFee(Number(shipRes.data.cod_fee));
+          if (shipRes.data.prepaid_fee !== undefined) setPrepaidShippingFee(Number(shipRes.data.prepaid_fee));
           if (shipRes.data.methods.length > 0) {
             setSelectedMethodId(shipRes.data.methods[0].id);
           }
@@ -281,7 +296,7 @@ export default function CheckoutPage() {
           pincode: shippingPayload.pincode,
           country: 'India',
         };
-        localStorage.setItem('arilha_customer_address', JSON.stringify(addressObj));
+        localStorage.setItem('beadsbliss_customer_address', JSON.stringify(addressObj));
         localStorage.setItem('femmeera_customer_address', JSON.stringify(addressObj));
 
         const userObj = {
@@ -289,9 +304,9 @@ export default function CheckoutPage() {
           email: shippingPayload.email,
           phone: shippingPayload.phone,
         };
-        localStorage.setItem('arilha_customer_user', JSON.stringify(userObj));
+        localStorage.setItem('beadsbliss_customer_user', JSON.stringify(userObj));
         localStorage.setItem('femmeera_customer_user', JSON.stringify(userObj));
-        window.dispatchEvent(new Event('arilha-auth-updated'));
+        window.dispatchEvent(new Event('beadsbliss-auth-updated'));
         window.dispatchEvent(new Event('femmeera-auth-updated'));
       }
 
@@ -321,7 +336,7 @@ export default function CheckoutPage() {
         key: paymentOrder.key_id,
         amount: Math.round(paymentOrder.amount * 100),
         currency: paymentOrder.currency || 'INR',
-        name: 'Arilha Couture',
+        name: 'BeadsBliss Couture',
         description: `Payment for Order #${paymentOrder.order_number}`,
         order_id: paymentOrder.provider_payment_order_id,
         handler: async function (response: any) {
@@ -403,6 +418,8 @@ export default function CheckoutPage() {
   const giftOptions = freeGiftInfo?.options || [];
   const selectedGiftObj = giftOptions.find((g) => g.product_id === selectedFreeGiftId);
   const finalTotalAmount = cart.total || cart.subtotal || 0;
+  const currentCodFee = cart?.shipping?.cod_fee ?? codShippingFee;
+  const currentPrepaidFee = cart?.shipping?.prepaid_fee ?? prepaidShippingFee;
 
   return (
     <div className="min-h-screen bg-[#FDFBF7] py-8 px-4 sm:px-6 lg:px-8 space-y-10">
@@ -734,7 +751,12 @@ export default function CheckoutPage() {
                           className="text-[#B38548]"
                         />
                         <div>
-                          <span className="font-bold text-neutral-900 block">UPI</span>
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-neutral-900 block">UPI</span>
+                            <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">
+                              Shipping: {cart?.shipping?.is_free_shipping ? 'FREE' : `₹${currentPrepaidFee}`}
+                            </span>
+                          </div>
                           <span className="text-[11px] text-neutral-500">Google Pay, PhonePe, Paytm, BHIM</span>
                         </div>
                       </div>
@@ -760,7 +782,12 @@ export default function CheckoutPage() {
                           className="text-[#B38548]"
                         />
                         <div>
-                          <span className="font-bold text-neutral-900 block">{t('checkout.online_payment', 'Online Payment')}</span>
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-neutral-900 block">{t('checkout.online_payment', 'Online Payment')}</span>
+                            <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">
+                              Shipping: {cart?.shipping?.is_free_shipping ? 'FREE' : `₹${currentPrepaidFee}`}
+                            </span>
+                          </div>
                           <span className="text-[11px] text-neutral-500">UPI, Credit/Debit Cards, NetBanking (Visa, Mastercard, RuPay)</span>
                         </div>
                       </div>
@@ -786,7 +813,12 @@ export default function CheckoutPage() {
                           className="text-[#B38548]"
                         />
                         <div>
-                          <span className="font-bold text-neutral-900 block">{t('checkout.cod', 'Cash on Delivery (COD)')}</span>
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-neutral-900 block">{t('checkout.cod', 'Cash on Delivery (COD)')}</span>
+                            <span className="text-[10px] font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-full">
+                              Shipping: {cart?.shipping?.is_free_shipping ? 'FREE' : `₹${currentCodFee}`}
+                            </span>
+                          </div>
                           <span className="text-[11px] text-neutral-500">Pay when delivered to your address</span>
                         </div>
                       </div>
@@ -1016,18 +1048,16 @@ export default function CheckoutPage() {
                 ) : null}
 
                 <div className="flex justify-between">
-                  <span>{t('cart.shipping', 'Shipping')}</span>
+                  <span>
+                    {t('cart.shipping', 'Shipping')}
+                    <span className="text-neutral-400 font-normal ml-1">
+                      ({paymentOption === 'COD' ? 'COD' : 'Prepaid'})
+                    </span>
+                  </span>
                   <span className="font-bold text-emerald-700">
                     {cart.shipping?.is_free_shipping || cart.shipping?.amount === 0 ? t('cart.free', 'FREE') : `₹${cart.shipping?.amount || 0}`}
                   </span>
                 </div>
-
-                {paymentOption === 'COD' && (
-                  <div className="flex justify-between text-amber-900">
-                    <span>COD Handling Fee</span>
-                    <span className="font-semibold">₹100</span>
-                  </div>
-                )}
 
                 <div className="flex justify-between font-bold text-base text-neutral-900 pt-3 border-t border-[#F5EDE0]">
                   <span>{t('cart.total', 'Total Amount')}</span>

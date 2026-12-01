@@ -5,7 +5,7 @@ import { TestimonialsManager } from '@/components/customers/TestimonialsManager'
 
 export default function TestimonialsPage() {
   useEffect(() => {
-    document.title = 'Client Testimonials | ARILHA Admin';
+    document.title = 'Client Testimonials | BEADSBLISS Admin';
   }, []);
 
   return (

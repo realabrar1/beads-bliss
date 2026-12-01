@@ -31,7 +31,7 @@ export default function AnalyticsPagesPage() {
   const fetchPages = async () => {
     setIsLoading(true);
     try {
-      const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.arilha.com/api/v1';
+      const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.beadsbliss.com/api/v1';
       const res = await fetch(`${apiBaseUrl}/admin/analytics/pages?range=${range}&sort=${sort}`);
       if (res.ok) {
         const json = await res.json();
@@ -47,7 +47,7 @@ export default function AnalyticsPagesPage() {
     setSelectedUrl(url);
     setIsDetailLoading(true);
     try {
-      const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.arilha.com/api/v1';
+      const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.beadsbliss.com/api/v1';
       const res = await fetch(`${apiBaseUrl}/admin/analytics/pages/detail?url=${encodeURIComponent(url)}&range=${range}`);
       if (res.ok) {
         const json = await res.json();
@@ -60,7 +60,7 @@ export default function AnalyticsPagesPage() {
   };
 
   useEffect(() => {
-    document.title = 'Most Viewed Pages | ARILHA Admin Analytics';
+    document.title = 'Most Viewed Pages | BEADSBLISS Admin Analytics';
     fetchPages();
   }, [range, sort]);
 

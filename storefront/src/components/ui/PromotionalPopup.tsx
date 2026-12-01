@@ -12,7 +12,7 @@ export const PromotionalPopup: React.FC = () => {
 
   useEffect(() => {
     // Check if dismissed previously in session
-    const dismissed = sessionStorage.getItem('arilha_popup_dismissed') || sessionStorage.getItem('femmeera_popup_dismissed');
+    const dismissed = sessionStorage.getItem('beadsbliss_popup_dismissed') || sessionStorage.getItem('femmeera_popup_dismissed');
     if (dismissed) return;
 
     cmsService.getPromotionalPopup().then((res) => {
@@ -28,7 +28,7 @@ export const PromotionalPopup: React.FC = () => {
 
   const handleDismiss = () => {
     setIsOpen(false);
-    sessionStorage.setItem('arilha_popup_dismissed', 'true');
+    sessionStorage.setItem('beadsbliss_popup_dismissed', 'true');
     sessionStorage.setItem('femmeera_popup_dismissed', 'true');
   };
 

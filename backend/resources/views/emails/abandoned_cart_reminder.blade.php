@@ -6,7 +6,7 @@
     Hi {{ $customer_name ?? 'Valued Customer' }},
 </p>
 <p class="paragraph">
-    You left some beautiful Arilha jewellery pieces in your cart. Your selected pieces are still waiting for you!
+    You left some beautiful BeadsBliss jewellery pieces in your cart. Your selected pieces are still waiting for you!
 </p>
 
 <div style="text-align: center; margin: 30px 0;">

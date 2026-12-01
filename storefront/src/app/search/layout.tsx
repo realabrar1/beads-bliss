@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Search Results | ARILHA',
-  description: 'Search jewellery products at ARILHA by Irsa Khan.',
+  title: 'Search Results | BEADSBLISS',
+  description: 'Search jewellery products at BeadsBliss.',
   robots: {
     index: false,
     follow: false,

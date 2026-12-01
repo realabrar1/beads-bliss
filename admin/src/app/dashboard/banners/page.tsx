@@ -827,8 +827,8 @@ export default function HeroBannersAdminPage() {
         </form>
       </Card>
 
-      {/* SECTION 5: WATCHES CLICKABLE BANNER (BEFORE WHY CHOOSE ARILHA) */}
-      <Card title="Homepage Clickable Watches Banner Section" subtitle="Control title, subtitle, image background, click-through redirect URL, and display status for the Watches banner before 'Why Choose Arilha?'">
+      {/* SECTION 5: WATCHES CLICKABLE BANNER (BEFORE WHY CHOOSE BEADSBLISS) */}
+      <Card title="Homepage Clickable Watches Banner Section" subtitle="Control title, subtitle, image background, click-through redirect URL, and display status for the Watches banner before 'Why Choose BeadsBliss?'">
         <form onSubmit={handleSaveWatch} className="p-4 space-y-4 text-xs">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
             

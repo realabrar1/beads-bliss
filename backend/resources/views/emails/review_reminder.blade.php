@@ -1,12 +1,12 @@
 @extends('emails.layout')
 
 @section('content')
-<h2 class="h2-title">How are you loving your Arilha jewellery? 💕</h2>
+<h2 class="h2-title">How are you loving your BeadsBliss jewellery? 💕</h2>
 <p class="paragraph">
     Hi {{ $customer_name ?? 'Valued Customer' }},
 </p>
 <p class="paragraph">
-    We hope you're enjoying your recent Arilha jewellery order (<strong>#{ $order_number ?? '' }</strong>). We'd love to know what you think about your new pieces.
+    We hope you're enjoying your recent BeadsBliss jewellery order (<strong>#{ $order_number ?? '' }</strong>). We'd love to know what you think about your new pieces.
 </p>
 
 <div style="text-align: center; margin: 30px 0;">

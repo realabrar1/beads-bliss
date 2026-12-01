@@ -10,7 +10,7 @@ export default function RealtimeAnalyticsPage() {
 
   const fetchRealtime = async () => {
     try {
-      const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.arilha.com/api/v1';
+      const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.beadsbliss.com/api/v1';
       const res = await fetch(`${apiBaseUrl}/admin/analytics/realtime`, { cache: 'no-store' });
       if (res.ok) {
         const json = await res.json();
@@ -23,7 +23,7 @@ export default function RealtimeAnalyticsPage() {
   };
 
   useEffect(() => {
-    document.title = 'Real-Time Active Visitors | ARILHA Admin';
+    document.title = 'Real-Time Active Visitors | BEADSBLISS Admin';
     fetchRealtime();
     const interval = setInterval(fetchRealtime, 3000);
     return () => clearInterval(interval);
@@ -60,7 +60,7 @@ export default function RealtimeAnalyticsPage() {
           <h2 className="text-4xl sm:text-5xl font-black tracking-tight text-white">
             {isLoading ? '...' : (data?.active_visitor_count || 0)}
           </h2>
-          <p className="text-xs text-neutral-400">Active visitors currently browsing ARILHA storefront</p>
+          <p className="text-xs text-neutral-400">Active visitors currently browsing BEADSBLISS storefront</p>
         </div>
 
         <button

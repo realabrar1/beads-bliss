@@ -260,7 +260,7 @@ class ShiprocketService
             'billing_pincode' => $address['pincode'] ?? '560001',
             'billing_state' => $address['state'] ?? 'Karnataka',
             'billing_country' => 'India',
-            'billing_email' => $order->user->email ?? 'customer@arilha.com',
+            'billing_email' => $order->user->email ?? 'customer@beadsbliss.com',
             'billing_phone' => $rawPhone,
             'shipping_is_billing' => true,
             'order_items' => $orderItems,

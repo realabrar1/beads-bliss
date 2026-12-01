@@ -1,7 +1,7 @@
 import { ApiResponse } from '@/types';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1';
-const GUEST_SESSION_KEY = 'arilha_guest_session_id';
+const GUEST_SESSION_KEY = 'beadsbliss_guest_session_id';
 
 export const getGuestSessionId = (): string => {
   if (typeof window === 'undefined') return '';
@@ -29,7 +29,7 @@ export async function apiClient<T>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<ApiResponse<T>> {
-  const token = typeof window !== 'undefined' ? (localStorage.getItem('arilha_customer_token') || localStorage.getItem('femmeera_customer_token')) : null;
+  const token = typeof window !== 'undefined' ? (localStorage.getItem('beadsbliss_customer_token') || localStorage.getItem('femmeera_customer_token')) : null;
   const guestSessionId = typeof window !== 'undefined' ? getGuestSessionId() : '';
 
   const headers: Record<string, string> = {
@@ -77,7 +77,7 @@ export async function apiClient<T>(
     }
     return {
       success: false,
-      message: 'Unable to connect to ARILHA backend service.',
+      message: 'Unable to connect to BEADSBLISS backend service.',
       data: [] as unknown as T,
     };
   }

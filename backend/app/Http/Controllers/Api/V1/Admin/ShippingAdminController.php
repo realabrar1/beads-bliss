@@ -137,6 +137,7 @@ class ShippingAdminController extends Controller
             [
                 'group_name' => 'shipping',
                 'value_content' => (string) $validated['cod_fee'],
+                'created_at' => now(),
                 'updated_at' => now(),
             ]
         );
@@ -146,6 +147,7 @@ class ShippingAdminController extends Controller
             [
                 'group_name' => 'shipping',
                 'value_content' => (string) $validated['prepaid_fee'],
+                'created_at' => now(),
                 'updated_at' => now(),
             ]
         );
@@ -153,7 +155,10 @@ class ShippingAdminController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Default shipping charges updated successfully.',
-            'data' => $validated,
+            'data' => [
+                'cod_fee' => (float) $validated['cod_fee'],
+                'prepaid_fee' => (float) $validated['prepaid_fee'],
+            ],
         ]);
     }
 }

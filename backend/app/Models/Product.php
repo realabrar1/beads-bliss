@@ -31,6 +31,14 @@ class Product extends Model
         'shipping_type',
         'delivery_estimate',
         'return_policy_type',
+        'is_free_gift_only',
+    ];
+
+    protected $casts = [
+        'is_free_gift_only' => 'boolean',
+        'is_featured' => 'boolean',
+        'is_new' => 'boolean',
+        'is_best_seller' => 'boolean',
     ];
 
     public function category()

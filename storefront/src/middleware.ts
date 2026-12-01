@@ -29,7 +29,7 @@ export function middleware(request: NextRequest) {
     url.pathname = remainingPath === '/' ? '/' : remainingPath;
 
     const response = NextResponse.rewrite(url);
-    response.cookies.set('arilha_language', locale, { path: '/', maxAge: 31536000 });
+    response.cookies.set('beadsbliss_language', locale, { path: '/', maxAge: 31536000 });
     return response;
   }
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $subject ?? 'ARILHA' }}</title>
+    <title>{{ $subject ?? 'BEADSBLISS' }}</title>
     <style>
         body {
             margin: 0;
@@ -141,8 +141,8 @@
     <div class="wrapper">
         <div class="container">
             <div class="header">
-                <h1>ARILHA</h1>
-                <p>MODERN INDIAN JEWELLERY BY IRSA KHAN</p>
+                <h1>BEADSBLISS</h1>
+                <p>MODERN INDIAN JEWELLERY</p>
             </div>
 
             <div class="content">
@@ -150,9 +150,9 @@
             </div>
 
             <div class="footer">
-                <p style="margin-top: 0;">Need help with your order? Contact ARILHA Support.</p>
-                <p>Email: <a href="mailto:arilha017@gmail.com">arilha017@gmail.com</a></p>
-                <p style="font-size: 11px; color: #999999; margin-bottom: 0;">&copy; {{ date('Y') }} ARILHA by Irsa Khan. All rights reserved.</p>
+                <p style="margin-top: 0;">Need help with your order? Contact BEADSBLISS Support.</p>
+                <p>Email: <a href="mailto:info.beadsbliss@gmail.com">info.beadsbliss@gmail.com</a></p>
+                <p style="font-size: 11px; color: #999999; margin-bottom: 0;">&copy; {{ date('Y') }} BEADSBLISS. All rights reserved.</p>
             </div>
         </div>
     </div>

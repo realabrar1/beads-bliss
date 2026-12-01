@@ -1,0 +1,157 @@
+{
+  "version": "1.0",
+  "store": "BeadsBliss",
+  "aesthetic": "Warm Ivory, Antique Gold, Deep Charcoal, Sage & Emerald Accents",
+  "categories": {
+    "banners": [
+      {
+        "file": "hero_banner_full.jpg",
+        "role": "Homepage Master Full-Width Hero Banner (Adorn yourself with Timeless Beauty)"
+      },
+      {
+        "file": "hero_arch_necklace.jpg",
+        "role": "Homepage Hero Arched Temple Necklace Focal Point"
+      },
+      {
+        "file": "hero_full_banner.jpg",
+        "role": "Homepage Hero Full Width Background"
+      },
+      {
+        "file": "stay_in_style_banner.jpg",
+        "role": "New Arrivals Side Lifestyle Model Banner"
+      },
+      {
+        "file": "pdp_elegance_banner.jpg",
+        "role": "Product Details Elegance in Every Detail Banner"
+      }
+    ],
+    "categories": [
+      {
+        "file": "cat_necklaces.jpg",
+        "title": "Necklaces"
+      },
+      {
+        "file": "cat_earrings.jpg",
+        "title": "Earrings"
+      },
+      {
+        "file": "cat_bangles.jpg",
+        "title": "Bangles"
+      },
+      {
+        "file": "cat_beaded.jpg",
+        "title": "Beaded Jewellery"
+      },
+      {
+        "file": "cat_temple.jpg",
+        "title": "Temple Jewellery"
+      },
+      {
+        "file": "cat_custom.jpg",
+        "title": "Custom Pieces"
+      },
+      {
+        "file": "cat_collections.jpg",
+        "title": "Collections"
+      }
+    ],
+    "products": [
+      {
+        "file": "col_pearl_set.jpg",
+        "title": "Elegant Pearl Sets",
+        "price": 4999
+      },
+      {
+        "file": "col_temple_necklace.jpg",
+        "title": "Traditional Temple Necklaces",
+        "price": 6499
+      },
+      {
+        "file": "col_pearl_elegance.jpg",
+        "title": "Pearl Elegance",
+        "price": 5999
+      },
+      {
+        "file": "col_beaded_charm.jpg",
+        "title": "Beaded Charm Collection",
+        "price": 1499
+      },
+      {
+        "file": "col_classic_earrings.jpg",
+        "title": "Classic Earrings",
+        "price": 1299
+      },
+      {
+        "file": "na_green_stone.jpg",
+        "title": "Green Stone Necklace",
+        "price": 5499
+      },
+      {
+        "file": "na_kundan_choker.jpg",
+        "title": "Kundan Choker Set",
+        "price": 7999
+      },
+      {
+        "file": "na_traditional_haram.jpg",
+        "title": "Traditional Haaram",
+        "price": 6999
+      },
+      {
+        "file": "na_pearl_layered.jpg",
+        "title": "Pearl Layered Necklace",
+        "price": 5499
+      },
+      {
+        "file": "na_elegant_earrings.jpg",
+        "title": "Elegant Earrings",
+        "price": 1899
+      }
+    ],
+    "instagram": [
+      {
+        "file": "reel_1_green_necklace.jpg",
+        "views": "125K",
+        "duration": "0:15"
+      },
+      {
+        "file": "reel_2_earrings_hand.jpg",
+        "views": "98K",
+        "duration": "0:12"
+      },
+      {
+        "file": "reel_3_temple_haram.jpg",
+        "views": "210K",
+        "duration": "0:14"
+      },
+      {
+        "file": "reel_4_pearl_bracelet.jpg",
+        "views": "176K",
+        "duration": "0:13"
+      },
+      {
+        "file": "reel_5_layered_pearl.jpg",
+        "views": "93K",
+        "duration": "0:15"
+      },
+      {
+        "file": "reel_6_pink_earrings.jpg",
+        "views": "140K",
+        "duration": "0:12"
+      }
+    ],
+    "decorations": [
+      {
+        "file": "footer_calligraphy.png",
+        "role": "Footer Brand Signature - Where Jewellery Meets Joy"
+      },
+      {
+        "file": "google_review_badge.png",
+        "role": "Google 4.8 Stars Trust Badge"
+      },
+      {
+        "file": "header_logo.png",
+        "role": "Brand Logo Emblem"
+      }
+    ]
+  }
+}

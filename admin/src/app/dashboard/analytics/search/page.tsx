@@ -11,12 +11,12 @@ export default function AnalyticsSearchPage() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    document.title = 'Search Behavior Analytics | ARILHA Admin';
+    document.title = 'Search Behavior Analytics | BEADSBLISS Admin';
 
     const loadData = async () => {
       setIsLoading(true);
       try {
-        const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.arilha.com/api/v1';
+        const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.beadsbliss.com/api/v1';
         const res = await fetch(`${apiBaseUrl}/admin/analytics/search?range=${range}`);
         if (res.ok) {
           const json = await res.json();

@@ -45,12 +45,13 @@ export default function EditProductClient() {
   const [formData, setFormData] = useState({
     name: '',
     sku: '',
-    brand: 'ARILHA',
+    brand: 'BEADSBLISS',
     gender: 'WOMEN',
     status: 'ACTIVE',
     category_id: '',
     description: '',
     short_description: '',
+    is_featured: false,
   });
 
   interface ProductImageItem {
@@ -107,12 +108,13 @@ export default function EditProductClient() {
         setFormData({
           name: p.name || '',
           sku: p.sku || '',
-          brand: p.brand || 'ARILHA',
+          brand: p.brand || 'BEADSBLISS',
           gender: p.gender || 'WOMEN',
           status: p.status || 'ACTIVE',
           category_id: p.category_id ? String(p.category_id) : '',
           description: p.description || '',
           short_description: p.short_description || '',
+          is_featured: Boolean(p.is_featured),
         });
 
         if (p.product_type) {
@@ -212,6 +214,7 @@ export default function EditProductClient() {
           collection_ids: selectedCollectionIds,
           description: formData.description,
           short_description: formData.short_description,
+          is_featured: formData.is_featured,
           images: formattedImagesPayload,
         }),
       });
@@ -486,6 +489,18 @@ export default function EditProductClient() {
             value={formData.description}
             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
           />
+
+          <div className="pt-2 border-t border-neutral-100">
+            <label className="flex items-center space-x-2.5 text-xs font-semibold text-neutral-800 cursor-pointer p-2.5 rounded-lg border border-neutral-200 bg-neutral-50 hover:bg-neutral-100 transition-colors w-fit">
+              <input
+                type="checkbox"
+                checked={formData.is_featured}
+                onChange={(e) => setFormData((p) => ({ ...p, is_featured: e.target.checked }))}
+                className="w-4 h-4 rounded text-[#B38548] focus:ring-[#B38548]"
+              />
+              <span>Show in Featured Products Section (Homepage)</span>
+            </label>
+          </div>
 
           <div className="pt-2 flex justify-end">
             <Button type="submit" isLoading={isSavingProduct} size="sm">

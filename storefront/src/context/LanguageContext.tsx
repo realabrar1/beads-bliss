@@ -43,7 +43,7 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export const STORAGE_KEY = 'arilha_language';
+export const STORAGE_KEY = 'beadsbliss_language';
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const router = useRouter();
@@ -101,7 +101,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           url.searchParams.set('lang', newLang);
         }
         window.history.replaceState({}, '', url.toString());
-        window.dispatchEvent(new Event('arilha-language-changed'));
+        window.dispatchEvent(new Event('beadsbliss-language-changed'));
       }
     } catch {}
   }, []);

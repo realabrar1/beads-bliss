@@ -11,15 +11,17 @@ import {
   ChevronLeft,
   Gem,
   CheckCircle2,
-  Smile
+  Smile,
+  MapPin,
+  Instagram
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'About ARILHA | ARILHA by Irsa Khan',
+  title: 'About BeadsBliss | Modern Indian Jewellery',
   description:
-    'Discover the story behind ARILHA by Irsa Khan — modern Indian jewellery designed to be a part of everyday life.',
+    'Discover the story behind BeadsBliss — handcrafted modern Indian jewellery designed to be a part of everyday life.',
   alternates: {
-    canonical: 'https://arilha.com/about',
+    canonical: 'https://beadsbliss.com/about',
   },
 };
 
@@ -46,19 +48,25 @@ export default function AboutPage() {
                   OUR BRAND STORY
                 </span>
                 <h1 className="font-serif text-4xl sm:text-6xl font-medium tracking-tight text-neutral-900 leading-none">
-                  ARILHA
+                  BeadsBliss
                 </h1>
               </div>
 
               <p className="font-serif italic text-lg sm:text-2xl text-[#8C6430] leading-snug max-w-xl">
-                &ldquo;Modern Indian jewellery designed to be a part of every day life.&rdquo;
+                &ldquo;Custom Jewellery in Bangalore ✨ — Beaded • Natural Stone • Handmade Jewellery — Ready-made &amp; Customized Necklaces&rdquo;
               </p>
 
               <div className="w-16 h-0.5 bg-[#B38548] pt-0.5" />
 
               <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-lg font-light">
-                Founded by creator Irsa Khan, ARILHA blends heritage craftsmanship with contemporary, lightweight edits. Created for women who celebrate their individuality every single day.
+                At BeadsBliss, we blend heritage Indian craftsmanship with contemporary, lightweight edits. Created for women who celebrate their individuality, confidence, and elegance every single day.
               </p>
+
+              {/* Store Address Badge */}
+              <div className="pt-2 flex items-start gap-2.5 text-xs text-neutral-700 bg-white/70 border border-[#E8DEC8] p-3.5 rounded-2xl max-w-lg">
+                <MapPin className="w-4 h-4 text-[#B38548] shrink-0 mt-0.5" />
+                <span><strong>Visit Our Store:</strong> 156, 30th cross road, 6th Main Rd, 4th Block, Jayanagar, Bengaluru, Karnataka 560011</span>
+              </div>
             </div>
 
             {/* Right Hero Image Frame */}
@@ -66,14 +74,14 @@ export default function AboutPage() {
               <div className="relative w-full aspect-4/3 sm:aspect-16/10 lg:aspect-4/3 rounded-3xl overflow-hidden shadow-xl border border-[#EFE6D8]">
                 <Image
                   src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1200&auto=format&fit=crop"
-                  alt="ARILHA Luxury Jewellery Model Editorial"
+                  alt="BeadsBliss Luxury Jewellery Editorial"
                   fill
                   priority
                   className="object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 text-white font-serif italic text-xs sm:text-sm tracking-wide bg-neutral-900/60 backdrop-blur-xs px-4 py-1.5 rounded-full border border-white/20">
-                  ARILHA Signature Editorial Edit
+                  BeadsBliss Signature Editorial Edit
                 </div>
               </div>
             </div>
@@ -84,7 +92,7 @@ export default function AboutPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-24 py-12 sm:py-20">
 
-        {/* 2. JEWELLERY MADE FOR REAL LIFE (2-Column Asymmetric Section) */}
+        {/* 2. JEWELLERY MADE FOR REAL LIFE */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
 
           {/* Left Arched Product Photography */}
@@ -111,7 +119,7 @@ export default function AboutPage() {
 
             <div className="space-y-4 text-xs sm:text-sm text-neutral-600 leading-relaxed font-light">
               <p>
-                At ARILHA, we create jewellery that feels as special as your everyday moments. Our designs are inspired by modern Indian women — confident, graceful and always on the go.
+                At BeadsBliss, we create jewellery that feels as special as your everyday moments. Our designs are inspired by modern women — confident, graceful, and always expressive.
               </p>
               <p>
                 From timeless classics to contemporary styles, each piece is crafted with care, blending tradition with today&apos;s trends. Because jewellery isn&apos;t just an accessory, it&apos;s a part of your story.
@@ -120,76 +128,87 @@ export default function AboutPage() {
 
             <div className="pt-2 border-t border-[#EFE6D8]">
               <p className="font-serif italic text-lg sm:text-xl text-[#B38548] font-medium">
-                ARILHA is about wearing jewellery your way.
+                BeadsBliss is about wearing jewellery your way.
               </p>
             </div>
           </div>
 
         </section>
 
-        {/* 3. MEET IRSA KHAN (FOUNDER & CREATOR CARD) */}
+        {/* 3. OUR ARTISAN CRAFT & HERITAGE */}
         <section className="bg-[#F5EFE6] rounded-3xl p-6 sm:p-10 lg:p-12 border border-[#E8DEC8] shadow-xs">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
-            {/* Founder Portrait */}
+            {/* Handcrafted Visual */}
             <div className="lg:col-span-4">
               <div className="relative aspect-3/4 w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-md border border-[#E4D7C2] bg-neutral-200">
                 <Image
-                  src="/images/irsa.webp"
-                  alt="Irsa Khan - Founder & Creator of ARILHA"
+                  src="https://images.unsplash.com/photo-1611591475140-4388636a26f6?q=80&w=1000&auto=format&fit=crop"
+                  alt="BeadsBliss Handcrafted Artisanal Jewellery"
                   fill
-                  className="object-cover object-top"
+                  className="object-cover"
                 />
               </div>
             </div>
 
-            {/* Founder Bio & Quote */}
+            {/* Craft Bio & Values */}
             <div className="lg:col-span-8 space-y-4 sm:space-y-5">
               <div>
                 <span className="text-[10px] font-bold tracking-[0.25em] text-[#B38548] uppercase block">
-                  FOUNDER &amp; CREATOR
+                  HANDCRAFTED HERITAGE
                 </span>
                 <h2 className="font-serif text-3xl sm:text-4xl text-neutral-900 font-medium tracking-tight mt-1">
-                  Meet Irsa Khan
+                  The Art of BeadsBliss
                 </h2>
               </div>
 
               <div className="space-y-3 text-xs sm:text-sm text-neutral-700 leading-relaxed font-light">
                 <p className="font-medium text-[#8C6430] text-sm">
-                  The creator behind ARILHA.
+                  Handcrafted with passion. Designed for everyday luxury.
                 </p>
                 <p>
-                  Irsa Khan is the creative and face behind ARILHA. With her experience as a fashion creator and style influencer, Irsa brings her personal sense of fashion, styling and self-expression directly into every product line.
+                  At BeadsBliss, every piece is curated with obsessive attention to detail. We combine fine Indian metalsmithing, luminous pearls, natural gemstones, and anti-tarnish 18K gold-plating to ensure your jewellery stays radiant for years.
                 </p>
                 <p>
-                  ARILHA brings together tradition, modernity, contemporary fashion and anti-tarnish jewellery designed to be worn far beyond special occasions.
+                  Our collections transition seamlessly from morning boardroom presentations to evening celebrations and festive milestones.
                 </p>
               </div>
 
               <div className="pt-4 border-t border-[#E8DEC8]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h4 className="font-serif text-xl text-neutral-900 font-bold">
-                    Created by Irsa. Made for you.
+                    Handcrafted for you.
                   </h4>
                   <span className="text-xs font-serif italic text-[#B38548] block">
-                    ARILHA by Irsa Khan
+                    BeadsBliss Official Store
                   </span>
                 </div>
 
-                <Link
-                  href="/collections/irsa-favourite"
-                  className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#B38548] hover:bg-[#966C32] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-xs shrink-0 self-start sm:self-auto"
-                >
-                  <span>Explore Irsa&apos;s Picks</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                <div className="flex items-center gap-3">
+                  <a
+                    href="https://www.instagram.com/beadsblissofficial/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center space-x-1.5 px-4 py-2.5 bg-white border border-[#E8DEC8] hover:border-[#B38548] text-neutral-800 text-xs font-semibold rounded-xl transition-all"
+                  >
+                    <Instagram className="w-3.5 h-3.5 text-[#B38548]" />
+                    <span>@beadsblissofficial</span>
+                  </a>
+                  <Link
+                    href="/shop"
+                    className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#B38548] hover:bg-[#966C32] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-xs"
+                  >
+                    <span>Explore Shop</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </div>
             </div>
 
           </div>
         </section>
 
-        {/* 4. OUR MISSION (DARK LUXURY CONTRAST STRIP) */}
+        {/* 4. OUR MISSION */}
         <section id="our-mission" className="relative rounded-3xl overflow-hidden bg-[#595246] text-white shadow-xl scroll-mt-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
 
@@ -202,7 +221,7 @@ export default function AboutPage() {
                 To make beautiful jewellery a part of everyday life.
               </h2>
               <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed font-light">
-                At ARILHA, our mission is to bring you jewellery that feels effortless, expressive and accessible. We believe every woman deserves pieces that make her feel special — every single day.
+                At BeadsBliss, our mission is to bring you jewellery that feels effortless, expressive, and accessible. We believe every woman deserves pieces that make her feel special — every single day.
               </p>
             </div>
 
@@ -210,7 +229,7 @@ export default function AboutPage() {
             <div className="lg:col-span-6 relative h-64 sm:h-80 lg:h-full min-h-[300px]">
               <Image
                 src="https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=1200&auto=format&fit=crop"
-                alt="ARILHA Anti-tarnish Gold Jewellery Mission"
+                alt="BeadsBliss Anti-tarnish Gold Jewellery Mission"
                 fill
                 className="object-cover"
               />
@@ -220,7 +239,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* 5. WHAT GUIDES US (CORE VALUES 4 CARDS) */}
+        {/* 5. WHAT GUIDES US */}
         <section className="space-y-8">
           <div className="text-center space-y-2">
             <span className="text-[10px] font-bold tracking-[0.25em] text-[#B38548] uppercase block">
@@ -233,7 +252,6 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
 
-            {/* Card 1 */}
             <div className="bg-[#FAF7F2] p-6 rounded-2xl border border-[#EFE6D8] hover:border-[#B38548] hover:shadow-md transition-all text-center space-y-3 group">
               <div className="w-12 h-12 rounded-full bg-[#F4EEE5] group-hover:bg-[#B38548] group-hover:text-white text-[#B38548] flex items-center justify-center mx-auto transition-colors border border-[#E7DEC8]">
                 <Gem className="w-5 h-5" />
@@ -246,7 +264,6 @@ export default function AboutPage() {
               </p>
             </div>
 
-            {/* Card 2 */}
             <div className="bg-[#FAF7F2] p-6 rounded-2xl border border-[#EFE6D8] hover:border-[#B38548] hover:shadow-md transition-all text-center space-y-3 group">
               <div className="w-12 h-12 rounded-full bg-[#F4EEE5] group-hover:bg-[#B38548] group-hover:text-white text-[#B38548] flex items-center justify-center mx-auto transition-colors border border-[#E7DEC8]">
                 <Sparkles className="w-5 h-5" />
@@ -259,7 +276,6 @@ export default function AboutPage() {
               </p>
             </div>
 
-            {/* Card 3 */}
             <div className="bg-[#FAF7F2] p-6 rounded-2xl border border-[#EFE6D8] hover:border-[#B38548] hover:shadow-md transition-all text-center space-y-3 group">
               <div className="w-12 h-12 rounded-full bg-[#F4EEE5] group-hover:bg-[#B38548] group-hover:text-white text-[#B38548] flex items-center justify-center mx-auto transition-colors border border-[#E7DEC8]">
                 <ShieldCheck className="w-5 h-5" />
@@ -272,7 +288,6 @@ export default function AboutPage() {
               </p>
             </div>
 
-            {/* Card 4 */}
             <div className="bg-[#FAF7F2] p-6 rounded-2xl border border-[#EFE6D8] hover:border-[#B38548] hover:shadow-md transition-all text-center space-y-3 group">
               <div className="w-12 h-12 rounded-full bg-[#F4EEE5] group-hover:bg-[#B38548] group-hover:text-white text-[#B38548] flex items-center justify-center mx-auto transition-colors border border-[#E7DEC8]">
                 <Truck className="w-5 h-5" />
@@ -298,12 +313,12 @@ export default function AboutPage() {
               More than just jewellery.
             </h2>
             <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-light pt-2">
-              We promise to bring you pieces that make you feel confident, beautiful and uniquely you — because you deserve nothing less.
+              We promise to bring you pieces that make you feel confident, beautiful, and uniquely you — because you deserve nothing less.
             </p>
           </div>
 
           <p className="font-serif italic text-2xl sm:text-3xl text-[#B38548]">
-            Stay beautiful. Stay Arilha.
+            Stay beautiful. Stay BeadsBliss.
           </p>
 
           <div className="pt-2">

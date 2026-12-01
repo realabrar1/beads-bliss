@@ -10,7 +10,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
-import { Search, Eye, ShoppingBag, ChevronLeft, ChevronRight, SlidersHorizontal } from 'lucide-react';
+import { Search, Eye, ShoppingBag, ChevronLeft, ChevronRight, SlidersHorizontal, Gift } from 'lucide-react';
 
 export default function OrdersPage() {
   const [orders, setOrders] = useState<DetailedOrder[]>([]);
@@ -26,7 +26,7 @@ export default function OrdersPage() {
   const [lastPage, setLastPage] = useState(1);
 
   useEffect(() => {
-    document.title = 'Orders | ARILHA Admin';
+    document.title = 'Orders | BEADSBLISS Admin';
   }, []);
 
   useEffect(() => {
@@ -171,7 +171,41 @@ export default function OrdersPage() {
               <tbody className="divide-y divide-neutral-100">
                 {orders.map((o) => (
                   <tr key={o.id} className="hover:bg-neutral-50/80 transition-colors">
-                    <td className="py-3.5 px-4 font-mono font-extrabold text-neutral-900">{o.order_number}</td>
+                    <td className="py-3.5 px-4">
+                      <span className="font-mono font-extrabold text-neutral-900 block">{o.order_number}</span>
+                      {/* Products Thumbnail Stack */}
+                      {o.items && o.items.length > 0 && (
+                        <div className="flex items-center -space-x-1.5 mt-1.5 overflow-hidden">
+                          {o.items.slice(0, 3).map((it) => (
+                            <div
+                              key={it.id}
+                              className={`w-7 h-9 rounded-md overflow-hidden border bg-neutral-100 shrink-0 shadow-2xs relative ${
+                                it.is_free_gift ? 'border-emerald-400 ring-1 ring-emerald-200' : 'border-white'
+                              }`}
+                              title={`${it.product_name_snapshot}${it.is_free_gift ? ' (Free Gift)' : ''}`}
+                            >
+                              {it.image_url ? (
+                                <img src={it.image_url} alt="" className="w-full h-full object-cover" />
+                              ) : (
+                                <div className="w-full h-full flex items-center justify-center text-[7px] text-neutral-400 font-bold bg-neutral-200">
+                                  {it.is_free_gift ? '🎁' : '•'}
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                          {o.items.length > 3 && (
+                            <div className="w-7 h-9 rounded-md border border-white bg-neutral-200 text-neutral-600 font-bold text-[9px] flex items-center justify-center shrink-0">
+                              +{o.items.length - 3}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                      {(o.items?.some((i) => i.is_free_gift) || o.free_gift_eligibility?.is_eligible) && (
+                        <span className="inline-flex items-center gap-1 text-[9px] text-emerald-700 font-bold mt-1">
+                          <Gift className="w-2.5 h-2.5 text-emerald-600" /> Free Gift
+                        </span>
+                      )}
+                    </td>
                     <td className="py-3.5 px-4">
                       <p className="font-bold text-neutral-900">{o.user?.name || o.shipping_address_snapshot?.name || 'Customer'}</p>
                       <p className="text-[11px] text-neutral-400">{o.user?.email}</p>
@@ -211,6 +245,37 @@ export default function OrdersPage() {
                   </div>
                   {getOrderStatusBadge(o.order_status)}
                 </div>
+
+                {/* Mobile Product Thumbnails */}
+                {o.items && o.items.length > 0 && (
+                  <div className="flex items-center gap-2 mt-2 pt-2 border-t border-neutral-100">
+                    {o.items.slice(0, 4).map((it) => (
+                      <div
+                        key={it.id}
+                        className={`w-8 h-10 rounded-md overflow-hidden border bg-neutral-100 shrink-0 relative ${
+                          it.is_free_gift ? 'border-emerald-400 ring-1 ring-emerald-200' : 'border-neutral-200'
+                        }`}
+                        title={it.product_name_snapshot}
+                      >
+                        {it.image_url ? (
+                          <img src={it.image_url} alt="" className="w-full h-full object-cover" />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-[8px] text-neutral-400">
+                            {it.is_free_gift ? '🎁' : '•'}
+                          </div>
+                        )}
+                        {it.is_free_gift && (
+                          <span className="absolute bottom-0 inset-x-0 bg-emerald-700 text-[6px] text-white text-center font-bold">
+                            FREE
+                          </span>
+                        )}
+                      </div>
+                    ))}
+                    {o.items.length > 4 && (
+                      <span className="text-[10px] text-neutral-500 font-bold">+{o.items.length - 4} more</span>
+                    )}
+                  </div>
+                )}
 
                 <div className="mt-3 pt-3 border-t border-neutral-100 flex items-center justify-between">
                   <div>

@@ -44,11 +44,14 @@ export interface CartPayload {
     method_id?: number | null;
     method_name: string;
     estimated_days: string;
-    base_price: number;
+    base_price?: number;
     amount: number;
     is_free_shipping: boolean;
-    free_shipping_threshold: number;
-    amount_needed_for_free_shipping: number;
+    free_shipping_threshold?: number;
+    amount_needed_for_free_shipping?: number;
+    cod_fee?: number;
+    prepaid_fee?: number;
+    payment_method?: string;
   };
   tax: {
     rule_name: string;

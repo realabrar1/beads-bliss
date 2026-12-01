@@ -29,7 +29,7 @@ function ShopPageContent() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    document.title = 'Shop Jewellery | ARILHA';
+    document.title = 'Shop Jewellery | BEADSBLISS';
     categoryService.getCategories().then((res) => {
       if (res.success && res.data) {
         setCategories(res.data);
@@ -110,7 +110,7 @@ function ShopPageContent() {
         <div>
           <span className="text-[10px] font-black uppercase tracking-widest text-[#B38548] flex items-center gap-1">
             <Sparkles className="w-3 h-3 text-[#B38548]" />
-            ARILHA COLLECTION 2026
+            BEADSBLISS COLLECTION 2026
           </span>
           <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-neutral-900 mt-1">
             {search ? `${t('nav.search_title', 'Search Results')}: "${search}"` : categorySlug ? tCategory(categorySlug.replace('-', ' ')) : t('shop.title', 'Shop All Jewellery')}
@@ -240,8 +240,8 @@ function ShopPageContent() {
             <div className="space-y-6 pt-4 border-t border-neutral-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-rose-600 block">
-                    {t('home.irsas_favourite', 'RECOMMENDED FOR YOU')}
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#B38548] block">
+                    {t('home.curated_favourites', 'CURATED FOR YOU')}
                   </span>
                   <h2 className="text-xl font-black uppercase tracking-tight text-neutral-900">
                     {t('product.related_products', 'You Might Also Like')}

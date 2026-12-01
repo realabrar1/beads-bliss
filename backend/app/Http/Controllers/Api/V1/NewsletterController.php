@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Schema;
 class NewsletterController extends Controller
 {
     /**
-     * Subscribe customer email to ARILHA newsletter
+     * Subscribe customer email to BEADSBLISS newsletter
      * POST /api/v1/newsletter/subscribe
      */
     public function subscribe(Request $request): JsonResponse
@@ -31,7 +31,7 @@ class NewsletterController extends Controller
                 $table->id();
                 $table->string('email', 191)->unique();
                 $table->boolean('is_active')->default(true);
-                $table->string('coupon_code', 50)->default('ARILHA10');
+                $table->string('coupon_code', 50)->default('BEADSBLISS10');
                 $table->timestamps();
             });
         }
@@ -44,7 +44,7 @@ class NewsletterController extends Controller
             DB::table('newsletter_subscribers')->insert([
                 'email' => $email,
                 'is_active' => true,
-                'coupon_code' => 'ARILHA10',
+                'coupon_code' => 'BEADSBLISS10',
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
@@ -54,8 +54,8 @@ class NewsletterController extends Controller
         // 3. Dispatch Admin Alert & Store Notification for new subscribers
         if ($isNew) {
             try {
-                // Admin Email Alert to arilha017@gmail.com
-                $adminEmail = env('ADMIN_NOTIFICATION_EMAIL', 'arilha017@gmail.com');
+                // Admin Email Alert to info.beadsbliss@gmail.com
+                $adminEmail = env('ADMIN_NOTIFICATION_EMAIL', 'info.beadsbliss@gmail.com');
                 SendEmailNotificationJob::dispatch(
                     'welcome_email',
                     $adminEmail,
@@ -70,7 +70,7 @@ class NewsletterController extends Controller
                 // Live Store Notification in Admin Dashboard Header
                 StoreNotification::createNotification(
                     'New Subscriber Joined',
-                    "Email {$email} subscribed to the ARILHA Club.",
+                    "Email {$email} subscribed to the BEADSBLISS Club.",
                     'user',
                     '/dashboard/customers'
                 );
@@ -79,10 +79,10 @@ class NewsletterController extends Controller
                 SendEmailNotificationJob::dispatch(
                     'welcome_email',
                     $email,
-                    'ARILHA Club Member',
+                    'BEADSBLISS Club Member',
                     [
-                        'customer_name' => 'ARILHA Club Member',
-                        'coupon_code' => 'ARILHA10',
+                        'customer_name' => 'BEADSBLISS Club Member',
+                        'coupon_code' => 'BEADSBLISS10',
                     ]
                 );
             } catch (\Throwable $ex) {
@@ -92,9 +92,9 @@ class NewsletterController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Thank you for joining the ARILHA Club! Use promo code ARILHA10 for 10% off your order.',
+            'message' => 'Thank you for joining the BEADSBLISS Club! Use promo code BEADSBLISS10 for 10% off your order.',
             'data' => [
-                'coupon_code' => 'ARILHA10',
+                'coupon_code' => 'BEADSBLISS10',
                 'discount' => '10% OFF',
                 'is_new' => $isNew,
             ],

@@ -28,7 +28,7 @@ class OrderAdminService
         ?string $status = null,
         ?string $paymentStatus = null
     ): LengthAwarePaginator {
-        $query = Order::with(['user', 'items']);
+        $query = Order::with(['user', 'items.product.images', 'items.variant.product.images']);
 
         if ($search) {
             $query->where(function ($q) use ($search) {
@@ -59,7 +59,7 @@ class OrderAdminService
      */
     public function getOrderDetails(int $orderId): Order
     {
-        return Order::with(['user', 'items.variant.product', 'statusHistory.changer', 'latestPayment'])
+        return Order::with(['user', 'items.product.images', 'items.variant.product.images', 'statusHistory.changer', 'latestPayment'])
             ->findOrFail($orderId);
     }
 
@@ -153,6 +153,21 @@ class OrderAdminService
                 null,
                 ['carrier' => $carrier, 'tracking_number' => $trackingNumber]
             );
+
+            // Dispatch Order Shipped & Tracking Email to Customer
+            try {
+                $freshOrder = $order->fresh(['items', 'user']);
+                $orderData = $freshOrder ? $freshOrder->toArray() : $order->load(['items', 'user'])->toArray();
+                $shippingAddress = $order->shipping_address_snapshot ?? $order->shipping_address ?? [];
+                $customerEmail = $shippingAddress['email'] ?? $order->user?->email ?? '';
+                $customerName = $shippingAddress['name'] ?? $order->user?->name ?? 'Valued Customer';
+
+                if (!empty($customerEmail)) {
+                    \App\Jobs\SendEmailNotificationJob::dispatchSync('order_shipped', $customerEmail, $customerName, ['order' => $orderData]);
+                }
+            } catch (\Throwable $ex) {
+                \Illuminate\Support\Facades\Log::warning("OrderAdminService: Failed to dispatch tracking email: " . $ex->getMessage());
+            }
 
             return $order->load(['items', 'statusHistory']);
         });

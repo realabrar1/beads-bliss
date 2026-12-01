@@ -13,7 +13,7 @@ const fallbackSlides: PublicLifestyleSlide[] = [
     id: 1,
     title: 'DAILY WEAR',
     subtitle: 'Anti-tarnish minimalist rings & hoops',
-    image_url: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=800&auto=format&fit=crop',
+    image_url: '/images/ui-assets/lifestyle_daily_wear.jpg',
     link_url: '/collections/rings',
     sort_order: 1,
     is_active: 1,
@@ -22,7 +22,7 @@ const fallbackSlides: PublicLifestyleSlide[] = [
     id: 2,
     title: 'OFFICE WEAR',
     subtitle: 'Sleek chains & subtle elegance',
-    image_url: 'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?q=80&w=800&auto=format&fit=crop',
+    image_url: '/images/ui-assets/lifestyle_office_wear.jpg',
     link_url: '/collections/chains',
     sort_order: 2,
     is_active: 1,
@@ -31,7 +31,7 @@ const fallbackSlides: PublicLifestyleSlide[] = [
     id: 3,
     title: 'PARTY WEAR',
     subtitle: 'Statement earrings & glamour edits',
-    image_url: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=800&auto=format&fit=crop',
+    image_url: '/images/ui-assets/lifestyle_party_wear.jpg',
     link_url: '/collections/earrings',
     sort_order: 3,
     is_active: 1,
@@ -40,17 +40,17 @@ const fallbackSlides: PublicLifestyleSlide[] = [
     id: 4,
     title: 'WEDDING WEAR',
     subtitle: 'Royal Kundan & luxury bridal sets',
-    image_url: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=800&auto=format&fit=crop',
+    image_url: '/images/ui-assets/lifestyle_wedding_wear.jpg',
     link_url: '/collections/necklaces',
     sort_order: 4,
     is_active: 1,
   },
   {
     id: 5,
-    title: 'VACATION WEAR',
-    subtitle: 'Waterproof cuffs & boho bracelets',
-    image_url: 'https://images.unsplash.com/photo-1611591475140-4388636a26f6?q=80&w=800&auto=format&fit=crop',
-    link_url: '/collections/bracelets',
+    title: 'FESTIVE WEAR',
+    subtitle: 'Royal Festive Gold Jewellery',
+    image_url: '/images/ui-assets/lifestyle_festive_wear.jpg',
+    link_url: '/collections/diwali',
     sort_order: 5,
     is_active: 1,
   },
@@ -178,12 +178,20 @@ export const LifestyleCarousel: React.FC<LifestyleCarouselProps> = ({ initialSli
   if (total === 0) return null;
 
   return (
-    <section className="w-full py-6 sm:py-10 bg-white overflow-hidden select-none">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-6 sm:mb-8 text-center">
-        <h2 className="font-serif text-xl sm:text-2xl text-neutral-900 font-medium tracking-widest uppercase">
-          {t('home.for_every_you')}
-        </h2>
-        <div className="w-12 h-0.5 bg-[#B38548] mx-auto mt-2"></div>
+    <section className="w-full pt-2 sm:pt-4 pb-6 sm:pb-10 bg-transparent overflow-hidden select-none">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-6 sm:mb-8 text-center space-y-1">
+        <div className="flex items-center justify-center space-x-2 text-[#A57426]">
+          <span className="text-sm">⁘</span>
+          <span className="w-6 sm:w-10 h-[1px] bg-[#A57426]/50"></span>
+          <h2 className="font-serif text-2xl sm:text-3xl text-[#2B231D] tracking-tight font-normal">
+            For Every You
+          </h2>
+          <span className="w-6 sm:w-10 h-[1px] bg-[#A57426]/50"></span>
+          <span className="text-sm">⁘</span>
+        </div>
+        <p className="text-xs sm:text-sm text-[#6D5A47] font-sans">
+          Jewellery curated for every mood, occasion and celebration
+        </p>
       </div>
 
       {/* Carousel Container */}

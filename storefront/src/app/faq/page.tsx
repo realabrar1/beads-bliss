@@ -4,36 +4,36 @@ import { ChevronLeft, HelpCircle, CreditCard, Truck, RotateCcw, Mail, Sparkles }
 import { JsonLd } from '@/components/ui/JsonLd';
 
 export const metadata: Metadata = {
-  title: "ARILHA FAQ — Jewellery, Orders, Shipping, Returns & Care",
-  description: "Find answers about ARILHA jewellery, orders, payments, COD, fast shipping across India, 7-day returns, exchanges, jewellery care and more.",
+  title: "BEADSBLISS FAQ — Jewellery, Orders, Shipping, Returns & Care",
+  description: "Find answers about BEADSBLISS jewellery, orders, payments, COD, fast shipping across India, 7-day returns, exchanges, jewellery care and more.",
   alternates: {
-    canonical: 'https://arilha.com/faq',
+    canonical: 'https://beadsbliss.com/faq',
   },
 };
 
 const faqs = [
   {
-    category: "About ARILHA & Products",
+    category: "About BEADSBLISS & Products",
     icon: Sparkles,
     items: [
       {
-        q: "What is ARILHA?",
-        a: "ARILHA is a modern Indian jewellery brand created with the belief that jewellery should not be saved only for special occasions — it should be part of your everyday moments.",
+        q: "What is BEADSBLISS?",
+        a: "BEADSBLISS is a modern Indian jewellery brand created with the belief that jewellery should not be saved only for special occasions — it should be part of your everyday moments.",
       },
       {
-        q: "Who created ARILHA?",
-        a: "Irsa Khan is the creator and face behind ARILHA. With her experience as a creator and influencer, Irsa brings her personal sense of fashion, styling, and self-expression into every collection.",
+        q: "Who is behind BeadsBliss?",
+        a: "BeadsBliss is an artisanal jewellery brand based in Bengaluru, Karnataka. Our passionate team of designers and master craftsmen curate every collection with attention to quality, authentic Indian heritage, and contemporary design.",
       },
       {
-        q: "What type of jewellery does ARILHA sell?",
-        a: "ARILHA offers a curated range of modern Indian and everyday jewellery including:\n• Gold-plated jewellery & Anti-tarnish pieces\n• Kundan & Bridal jewellery sets\n• Jhumkas, Hoop & Drop Earrings\n• Necklaces, Chokers & Layered Chains\n• Bracelets, Bangles & Stacking Rings",
+        q: "What type of jewellery does BEADSBLISS sell?",
+        a: "BEADSBLISS offers a curated range of modern Indian and everyday jewellery including:\n• Gold-plated jewellery & Anti-tarnish pieces\n• Kundan & Bridal jewellery sets\n• Jhumkas, Hoop & Drop Earrings\n• Necklaces, Chokers & Layered Chains\n• Bracelets, Bangles & Stacking Rings",
       },
       {
-        q: "Is ARILHA jewellery anti-tarnish?",
+        q: "Is BEADSBLISS jewellery anti-tarnish?",
         a: "Selected pieces in our everyday collections are specifically documented and treated with high-grade anti-tarnish coatings to ensure long-lasting shine for daily wear. Please refer to individual product detail pages for specific anti-tarnish specifications.",
       },
       {
-        q: "Is ARILHA jewellery water-resistant?",
+        q: "Is BEADSBLISS jewellery water-resistant?",
         a: "Certain stainless-steel and anti-tarnish items offer water resistance for everyday splash contact. However, to preserve the luster of gold-plating and gemstones, we recommend avoiding prolonged immersion in water.",
       },
       {
@@ -56,11 +56,11 @@ const faqs = [
       },
       {
         q: "What payment methods are available?",
-        a: "ARILHA supports multiple secure payment methods:\n• UPI & Wallets (Google Pay, PhonePe, Paytm)\n• Debit & Credit Cards (Visa, Mastercard, RuPay)\n• Cash on Delivery (COD) for eligible pincodes across India.",
+        a: "BEADSBLISS supports multiple secure payment methods:\n• UPI & Wallets (Google Pay, PhonePe, Paytm)\n• Debit & Credit Cards (Visa, Mastercard, RuPay)\n• Cash on Delivery (COD) for eligible pincodes across India.",
       },
       {
         q: "How can I track my order?",
-        a: "After placing an order, log in to your ARILHA account and visit 'My Orders' to view real-time dispatch updates and live courier tracking information.",
+        a: "After placing an order, log in to your BEADSBLISS account and visit 'My Orders' to view real-time dispatch updates and live courier tracking information.",
       },
     ],
   },
@@ -74,7 +74,7 @@ const faqs = [
       },
       {
         q: "What is the return policy?",
-        a: "We accept returns on eligible items within 7 days of delivery. Items must be unused, undamaged, and in their original ARILHA packaging. Please refer to our Return Policy page for step-by-step instructions.",
+        a: "We accept returns on eligible items within 7 days of delivery. Items must be unused, undamaged, and in their original BEADSBLISS packaging. Please refer to our Return Policy page for step-by-step instructions.",
       },
     ],
   },
@@ -103,7 +103,7 @@ export default function FAQPage() {
             Frequently Asked Questions
           </h1>
           <p className="text-xs sm:text-sm text-neutral-600 max-w-lg mx-auto leading-relaxed">
-            Find answers to common questions about ARILHA jewellery, care instructions, shipping, payments, and returns.
+            Find answers to common questions about BEADSBLISS jewellery, care instructions, shipping, payments, and returns.
           </p>
         </div>
 

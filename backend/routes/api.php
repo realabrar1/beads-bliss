@@ -40,14 +40,14 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| API v1 Routes - ARILHA E-Commerce Engine
+| API v1 Routes - BEADSBLISS E-Commerce Engine
 |--------------------------------------------------------------------------
 */
 
 Route::get('/health', function () {
     return response()->json([
         'success' => true,
-        'message' => 'ARILHA REST API v1 is operational.',
+        'message' => 'BEADSBLISS REST API v1 is operational.',
         'version' => '1.0.0',
         'timestamp' => now()->toIso8601String(),
     ]);
@@ -120,7 +120,10 @@ Route::get('/products/{id}/reviews', [PublicCatalogController::class, 'productRe
 Route::get('/products/{id}/review-eligibility', [PublicCatalogController::class, 'reviewEligibility']);
 Route::get('/products/{slug}', [PublicCatalogController::class, 'productBySlug']);
 Route::get('/feeds/google-merchant', [\App\Http\Controllers\Api\V1\ProductFeedController::class, 'googleMerchant']);
+Route::get('/feeds/google-merchant.xml', [\App\Http\Controllers\Api\V1\ProductFeedController::class, 'googleMerchant']);
 Route::get('/feed/google-merchant', [\App\Http\Controllers\Api\V1\ProductFeedController::class, 'googleMerchant']);
+Route::get('/feed/google-merchant.xml', [\App\Http\Controllers\Api\V1\ProductFeedController::class, 'googleMerchant']);
+Route::get('/google-merchant.xml', [\App\Http\Controllers\Api\V1\ProductFeedController::class, 'googleMerchant']);
 
 Route::prefix('cms')->group(function () {
     Route::get('/hero-banners', [CMSPublicController::class, 'heroBanners']);
@@ -225,6 +228,7 @@ Route::middleware(['auth:sanctum', 'admin.access'])->prefix('admin')->group(func
         Route::get('/items', [\App\Http\Controllers\Api\V1\Admin\FreeGiftAdminController::class, 'indexItems']);
         Route::post('/items', [\App\Http\Controllers\Api\V1\Admin\FreeGiftAdminController::class, 'storeItem']);
         Route::put('/items/{id}', [\App\Http\Controllers\Api\V1\Admin\FreeGiftAdminController::class, 'updateItem']);
+        Route::post('/items/{id}/toggle-exclusivity', [\App\Http\Controllers\Api\V1\Admin\FreeGiftAdminController::class, 'toggleExclusivity']);
         Route::delete('/items/{id}', [\App\Http\Controllers\Api\V1\Admin\FreeGiftAdminController::class, 'destroyItem']);
     });
     Route::get('/analytics/visitors', [VisitorController::class, 'getStats']);

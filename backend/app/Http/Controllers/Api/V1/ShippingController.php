@@ -20,12 +20,15 @@ class ShippingController extends Controller
     {
         $methods = $this->shippingService->getAvailableMethods();
         $threshold = $this->shippingService->getFreeShippingThreshold();
+        $fees = $this->shippingService->getPaymentMethodDefaultFees();
 
         return response()->json([
             'success' => true,
             'data' => [
                 'methods' => $methods,
                 'free_shipping_threshold' => $threshold,
+                'cod_fee' => $fees['cod_fee'],
+                'prepaid_fee' => $fees['prepaid_fee'],
             ],
         ], 200);
     }

@@ -65,7 +65,7 @@ export const shiprocketService = {
   },
 
   /**
-   * Create Shiprocket shipment for ARILHA order
+   * Create Shiprocket shipment for BEADSBLISS order
    */
   async createShipment(
     orderId: number,

@@ -67,7 +67,7 @@ class CartCheckoutService
                 }
 
                 if (!$user) {
-                    $dummyEmail = !empty($email) ? $email : ('guest_' . Str::random(8) . '@arilha.com');
+                    $dummyEmail = !empty($email) ? $email : ('guest_' . Str::random(8) . '@beadsbliss.com');
                     $user = User::create([
                         'name' => $name,
                         'email' => $dummyEmail,
@@ -366,7 +366,7 @@ class CartCheckoutService
                         );
                     }
 
-                    $adminEmail = config('mail.from.address') ?: env('ADMIN_NOTIFICATION_EMAIL', 'arilha017@gmail.com');
+                    $adminEmail = config('mail.from.address') ?: env('ADMIN_NOTIFICATION_EMAIL', 'info.beadsbliss@gmail.com');
                     \App\Jobs\SendEmailNotificationJob::dispatchSync(
                         'admin_new_order',
                         $adminEmail,

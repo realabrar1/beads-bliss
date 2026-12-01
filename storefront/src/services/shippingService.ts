@@ -14,6 +14,8 @@ export interface ShippingMethod {
 export interface ShippingMethodsResponse {
   methods: ShippingMethod[];
   free_shipping_threshold: number;
+  cod_fee?: number;
+  prepaid_fee?: number;
 }
 
 export interface ServiceabilityResponse {

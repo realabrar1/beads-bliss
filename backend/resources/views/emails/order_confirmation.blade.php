@@ -70,6 +70,6 @@
 </div>
 
 <div style="text-align: center; margin-top: 25px;">
-    <a href="https://arilha.com/account/orders" class="btn">View Order Details</a>
+    <a href="https://beadsbliss.com/account/orders" class="btn">View Order Details</a>
 </div>
 @endsection

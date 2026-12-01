@@ -43,8 +43,8 @@ export default function CustomersPage() {
 
   useEffect(() => {
     document.title = activeTab === 'testimonials'
-      ? 'Customer Testimonials | ARILHA Admin'
-      : 'Customers Directory | ARILHA Admin';
+      ? 'Customer Testimonials | BEADSBLISS Admin'
+      : 'Customers Directory | BEADSBLISS Admin';
   }, [activeTab]);
 
   const fetchCustomers = async (search?: string) => {

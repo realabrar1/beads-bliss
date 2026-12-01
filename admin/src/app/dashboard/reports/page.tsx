@@ -34,7 +34,7 @@ export default function ReportsPage() {
   const periods = ['Today', 'Last 7 Days', 'Last 30 Days', 'This Month', 'This Quarter', 'Year to Date (YTD)'];
 
   useEffect(() => {
-    document.title = 'Analytics & Reports | ARILHA Admin';
+    document.title = 'Analytics & Reports | BEADSBLISS Admin';
 
     const loadData = async () => {
       setIsLoading(true);
@@ -46,7 +46,7 @@ export default function ReportsPage() {
       } catch (e) {}
 
       try {
-        const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.arilha.com/api/v1';
+        const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.beadsbliss.com/api/v1';
         const res = await fetch(`${apiBaseUrl}/admin/analytics/visitors`);
         if (res.ok) {
           const json = await res.json();
@@ -66,7 +66,7 @@ export default function ReportsPage() {
   const handleExportCSV = () => {
     const reportDate = new Date().toLocaleDateString('en-IN');
     const rows = [
-      ['ARILHA E-COMMERCE BUSINESS ANALYTICS REPORT'],
+      ['BEADSBLISS E-COMMERCE BUSINESS ANALYTICS REPORT'],
       [`Generated On`, reportDate],
       [`Selected Period`, period],
       [],
@@ -88,7 +88,7 @@ export default function ReportsPage() {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `ARILHA_Full_Business_Report_${period.replace(/\s+/g, '_')}.csv`);
+    link.setAttribute('download', `BEADSBLISS_Full_Business_Report_${period.replace(/\s+/g, '_')}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

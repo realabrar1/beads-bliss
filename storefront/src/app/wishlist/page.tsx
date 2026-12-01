@@ -13,7 +13,7 @@ export default function WishlistPage() {
   const { t, getLocalizedPath } = useLanguage();
 
   useEffect(() => {
-    document.title = 'Wishlist | ARILHA';
+    document.title = 'Wishlist | BEADSBLISS';
     setWishlist(wishlistService.getWishlist());
   }, []);
 

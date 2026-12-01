@@ -82,7 +82,7 @@ const categoryTranslations: Record<string, { kn: string; ml: string }> = {
 
 // Collection Name Translations
 const collectionTranslations: Record<string, { kn: string; ml: string }> = {
-  'irsa-favourite': { kn: 'ಇರ್ಸಾ ಅವರ ಪ್ರಿಯವಾದವುಗಳು', ml: 'ഇർസയുടെ പ്രിയപ്പെട്ടവ' },
+  'beadsbliss-favourite': { kn: 'ಇರ್ಸಾ ಅವರ ಪ್ರಿಯವಾದವುಗಳು', ml: 'ഇർസയുടെ പ്രിയപ്പെട്ടവ' },
   'diwali': { kn: 'ದೀಪಾವಳಿ ಮತ್ತು ಹಬ್ಬದ ಸಂಗ್ರಹ', ml: 'ആഘോഷ കളക്ഷനുകൾ' },
   'bestsellers': { kn: 'ಅತ್ಯುತ್ತಮ ಮಾರಾಟದ ಆಭರಣಗಳು', ml: 'ഏറ്റവും കൂടുതൽ വിറ്റഴിക്കപ്പെടുന്നവ' },
   'anti-tarnish': { kn: 'ಆಂಟಿ-ಟಾರ್ನಿಷ್ ಸಂಗ್ರಹ', ml: 'ആന്റി-ടാർണിഷ് കളക്ഷൻ' },

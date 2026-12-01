@@ -33,19 +33,19 @@ export async function generateMetadata({ params }: SingleBlogPageProps): Promise
 
   if (!res.success || !res.data) {
     return {
-      title: 'Article Not Found | ARILHA Blog',
+      title: 'Article Not Found | BEADSBLISS Blog',
       description: 'The requested blog post could not be found.',
     };
   }
 
   const post: PublicBlogPost = res.data;
-  const seoTitle = post.seo_title || `${post.title} | ARILHA`;
+  const seoTitle = post.seo_title || `${post.title} | BEADSBLISS`;
   const metaDesc = post.meta_description || post.excerpt;
-  const canonicalUrl = post.canonical_url || `https://arilha.com/blog/${post.slug}`;
+  const canonicalUrl = post.canonical_url || `https://beadsbliss.com/blog/${post.slug}`;
 
   const ogTitle = post.og_title || seoTitle;
   const ogDesc = post.og_description || metaDesc;
-  const ogImg = post.og_image || post.featured_image || 'https://arilha.com/logo.png';
+  const ogImg = post.og_image || post.featured_image || 'https://beadsbliss.com/logo.png';
 
   const twTitle = post.twitter_title || ogTitle;
   const twDesc = post.twitter_description || ogDesc;
@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: SingleBlogPageProps): Promise
   return {
     title: seoTitle,
     description: metaDesc,
-    metadataBase: new URL('https://arilha.com'),
+    metadataBase: new URL('https://beadsbliss.com'),
     alternates: {
       canonical: canonicalUrl,
     },
@@ -66,11 +66,11 @@ export async function generateMetadata({ params }: SingleBlogPageProps): Promise
       title: ogTitle,
       description: ogDesc,
       url: canonicalUrl,
-      siteName: 'ARILHA',
+      siteName: 'BEADSBLISS',
       type: 'article',
       publishedTime: post.published_at || post.created_at,
       modifiedTime: post.updated_at,
-      authors: [post.author?.name || 'ARILHA Editorial Team'],
+      authors: [post.author?.name || 'BEADSBLISS Editorial Team'],
       images: [
         {
           url: ogImg,
@@ -103,7 +103,7 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
   }
 
   const post: PublicBlogPost = res.data;
-  const canonicalUrl = post.canonical_url || `https://arilha.com/blog/${post.slug}`;
+  const canonicalUrl = post.canonical_url || `https://beadsbliss.com/blog/${post.slug}`;
 
   // Structured Data (JSON-LD) for BlogPosting
   const blogPostingSchema = {
@@ -111,20 +111,20 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.excerpt,
-    image: post.featured_image ? [post.featured_image] : ['https://arilha.com/logo.png'],
+    image: post.featured_image ? [post.featured_image] : ['https://beadsbliss.com/logo.png'],
     datePublished: post.published_at || post.created_at,
     dateModified: post.updated_at,
     author: {
       '@type': 'Organization',
-      name: post.author?.name || 'ARILHA Editorial Team',
-      url: 'https://arilha.com',
+      name: post.author?.name || 'BEADSBLISS Editorial Team',
+      url: 'https://beadsbliss.com',
     },
     publisher: {
       '@type': 'Organization',
-      name: 'ARILHA',
+      name: 'BEADSBLISS',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://arilha.com/logo.png',
+        url: 'https://beadsbliss.com/logo.png',
       },
     },
     mainEntityOfPage: {
@@ -135,9 +135,9 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
 
   // Breadcrumbs JSON-LD
   const breadcrumbsData = [
-    { name: 'Home', item: 'https://arilha.com' },
-    { name: 'Blog', item: 'https://arilha.com/blog' },
-    ...(post.category ? [{ name: post.category.name, item: `https://arilha.com/blog?category=${post.category.slug}` }] : []),
+    { name: 'Home', item: 'https://beadsbliss.com' },
+    { name: 'Blog', item: 'https://beadsbliss.com/blog' },
+    ...(post.category ? [{ name: post.category.name, item: `https://beadsbliss.com/blog?category=${post.category.slug}` }] : []),
     { name: post.title, item: canonicalUrl },
   ];
 
@@ -196,7 +196,7 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
                   {post.author?.name ? post.author.name.charAt(0) : 'A'}
                 </div>
                 <div>
-                  <span className="font-semibold text-neutral-900 block">{post.author?.name || 'ARILHA Editorial Team'}</span>
+                  <span className="font-semibold text-neutral-900 block">{post.author?.name || 'BEADSBLISS Editorial Team'}</span>
                   <span className="text-[10px] text-neutral-500">Author &amp; Style Specialist</span>
                 </div>
               </div>
@@ -509,11 +509,11 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
           </section>
         )}
 
-        {/* ARILHA BRAND PROMO CTA */}
+        {/* BEADSBLISS BRAND PROMO CTA */}
         <section className="bg-gradient-to-r from-[#FAF4EB] to-[#F5EBE0] border border-[#E8DEC8] rounded-2xl p-8 text-center space-y-4">
           <Sparkles className="w-8 h-8 text-[#B38548] mx-auto" />
           <h2 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-medium">
-            Explore Handcrafted Jewellery by ARILHA
+            Explore Handcrafted Jewellery by BEADSBLISS
           </h2>
           <p className="text-xs sm:text-sm text-neutral-600 max-w-xl mx-auto leading-relaxed">
             From anti-tarnish daily wear to statement Kundan sets, discover modern Indian pieces designed for every version of you.

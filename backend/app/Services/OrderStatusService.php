@@ -94,9 +94,11 @@ class OrderStatusService
 
             // Dispatch Order Status Change Email Notifications
             try {
-                $orderData = $order->fresh()->load('items')->toArray();
-                $customerEmail = $order->shipping_address['email'] ?? $order->user->email ?? '';
-                $customerName = $order->shipping_address['name'] ?? $order->user->name ?? '';
+                $freshOrder = $order->fresh(['items', 'user']);
+                $orderData = $freshOrder ? $freshOrder->toArray() : $order->load(['items', 'user'])->toArray();
+                $shippingAddress = $order->shipping_address_snapshot ?? $order->shipping_address ?? [];
+                $customerEmail = $shippingAddress['email'] ?? $order->user?->email ?? '';
+                $customerName = $shippingAddress['name'] ?? $order->user?->name ?? 'Valued Customer';
 
                 if (!empty($customerEmail)) {
                     if ($newStatus === 'PROCESSING') {

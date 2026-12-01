@@ -5,7 +5,7 @@ import { collectionService } from '@/services/collectionService';
 import { blogService } from '@/services/blogService';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://arilha.com';
+  const baseUrl = 'https://beadsbliss.com';
 
   // Base static routes
   const staticRoutes: MetadataRoute.Sitemap = [

@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * ARILHA Storefront Production Customer Analytics Tracker
+ * BEADSBLISS Storefront Production Customer Analytics Tracker
  * Non-blocking, privacy-conscious, asynchronous tracking system.
  */
 
@@ -36,7 +36,7 @@ class AnalyticsTracker {
   private currentPath: string = '';
 
   constructor() {
-    this.apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.arilha.com/api/v1';
+    this.apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.beadsbliss.com/api/v1';
     if (typeof window !== 'undefined') {
       this.visitorId = this.getOrCreateVisitorId();
       this.sessionId = this.getOrCreateSessionId();
@@ -45,25 +45,25 @@ class AnalyticsTracker {
   }
 
   private getOrCreateVisitorId(): string {
-    let vid = localStorage.getItem('arilha_visitor_id');
+    let vid = localStorage.getItem('beadsbliss_visitor_id');
     if (!vid) {
       vid = 'v_' + Math.random().toString(36).substring(2, 15) + Date.now().toString(36);
-      localStorage.setItem('arilha_visitor_id', vid);
+      localStorage.setItem('beadsbliss_visitor_id', vid);
     }
     return vid;
   }
 
   private getOrCreateSessionId(): string {
-    let sid = sessionStorage.getItem('arilha_session_id');
-    let lastActive = sessionStorage.getItem('arilha_session_last');
+    let sid = sessionStorage.getItem('beadsbliss_session_id');
+    let lastActive = sessionStorage.getItem('beadsbliss_session_last');
     const now = Date.now();
 
     // Reset session if inactive for more than 30 minutes (1800000 ms)
     if (!sid || (lastActive && now - parseInt(lastActive, 10) > 1800000)) {
       sid = 's_' + Math.random().toString(36).substring(2, 15) + now.toString(36);
-      sessionStorage.setItem('arilha_session_id', sid);
+      sessionStorage.setItem('beadsbliss_session_id', sid);
     }
-    sessionStorage.setItem('arilha_session_last', now.toString());
+    sessionStorage.setItem('beadsbliss_session_last', now.toString());
     return sid;
   }
 
@@ -154,7 +154,7 @@ class AnalyticsTracker {
     this.timerInterval = setInterval(() => {
       if (document.visibilityState === 'visible') {
         this.activeTimeSeconds += 1;
-        sessionStorage.setItem('arilha_session_last', Date.now().toString());
+        sessionStorage.setItem('beadsbliss_session_last', Date.now().toString());
       }
     }, 1000);
   }
@@ -191,7 +191,7 @@ class AnalyticsTracker {
       collection_id: data.collection_id || null,
       category_id: data.category_id || null,
       referrer_url: document.referrer || null,
-      landing_page: sessionStorage.getItem('arilha_landing_page') || data.page_url,
+      landing_page: sessionStorage.getItem('beadsbliss_landing_page') || data.page_url,
       traffic_source: this.getTrafficSource(),
       utm_source: utm.utm_source,
       utm_medium: utm.utm_medium,
@@ -206,8 +206,8 @@ class AnalyticsTracker {
       max_scroll_percentage: this.maxScrollPercentage,
     };
 
-    if (!sessionStorage.getItem('arilha_landing_page')) {
-      sessionStorage.setItem('arilha_landing_page', data.page_url);
+    if (!sessionStorage.getItem('beadsbliss_landing_page')) {
+      sessionStorage.setItem('beadsbliss_landing_page', data.page_url);
     }
 
     try {

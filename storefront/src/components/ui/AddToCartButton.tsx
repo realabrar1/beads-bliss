@@ -68,16 +68,16 @@ export const AddToCartButton: React.FC<AddToCartButtonProps> = ({
   useEffect(() => {
     syncCartState();
 
-    window.addEventListener('arilha-cart-updated', syncCartState);
+    window.addEventListener('beadsbliss-cart-updated', syncCartState);
     window.addEventListener('femmeera-cart-updated', syncCartState);
     return () => {
-      window.removeEventListener('arilha-cart-updated', syncCartState);
+      window.removeEventListener('beadsbliss-cart-updated', syncCartState);
       window.removeEventListener('femmeera-cart-updated', syncCartState);
     };
   }, [targetVariantId]);
 
   const dispatchCartEvent = () => {
-    window.dispatchEvent(new Event('arilha-cart-updated'));
+    window.dispatchEvent(new Event('beadsbliss-cart-updated'));
     window.dispatchEvent(new Event('femmeera-cart-updated'));
   };
 

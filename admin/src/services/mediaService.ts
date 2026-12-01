@@ -19,7 +19,7 @@ export const mediaService = {
     formData.append('file', file);
     formData.append('folder', folder);
 
-    const token = typeof window !== 'undefined' ? (localStorage.getItem('arilha_admin_token') || localStorage.getItem('femmeera_admin_token') || '') : '';
+    const token = typeof window !== 'undefined' ? (localStorage.getItem('beadsbliss_admin_token') || localStorage.getItem('femmeera_admin_token') || '') : '';
     const apiBase = (process.env.NEXT_PUBLIC_API_BASE_URL || 'http://127.0.0.1:8000/api/v1').replace(/\/+$/, '');
 
     const res = await fetch(`${apiBase}/admin/media/upload`, {

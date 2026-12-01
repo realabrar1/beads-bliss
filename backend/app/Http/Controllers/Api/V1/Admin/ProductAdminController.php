@@ -78,6 +78,7 @@ class ProductAdminController extends Controller
             'brand' => 'nullable|string|max:100',
             'gender' => 'required|in:WOMEN,MEN,UNISEX',
             'status' => 'required|in:ACTIVE,INACTIVE,ARCHIVED',
+            'is_featured' => 'nullable|boolean',
             'description' => 'nullable|string',
             'short_description' => 'nullable|string',
             'collection_ids' => 'nullable|array',
@@ -94,11 +95,13 @@ class ProductAdminController extends Controller
             'name' => $request->input('name'),
             'slug' => Str::slug($request->input('name')) . '-' . Str::random(5),
             'sku' => $request->input('sku'),
-            'brand' => $request->input('brand', 'ARILHA'),
+            'brand' => $request->input('brand', 'BEADSBLISS'),
             'gender' => $request->input('gender', 'WOMEN'),
             'status' => $request->input('status', 'ACTIVE'),
             'description' => $request->input('description'),
             'short_description' => $request->input('short_description'),
+            'is_free_gift_only' => $request->boolean('is_free_gift_only', false),
+            'is_featured' => $request->boolean('is_featured', false),
         ]);
 
         if ($request->has('collection_ids')) {
@@ -154,6 +157,7 @@ class ProductAdminController extends Controller
             'brand' => 'nullable|string|max:100',
             'gender' => 'required|in:WOMEN,MEN,UNISEX',
             'status' => 'required|in:ACTIVE,INACTIVE,ARCHIVED',
+            'is_featured' => 'nullable|boolean',
             'description' => 'nullable|string',
             'short_description' => 'nullable|string',
             'collection_ids' => 'nullable|array',
@@ -173,6 +177,8 @@ class ProductAdminController extends Controller
             'status' => $request->input('status', $product->status),
             'description' => $request->input('description'),
             'short_description' => $request->input('short_description'),
+            'is_free_gift_only' => $request->has('is_free_gift_only') ? $request->boolean('is_free_gift_only') : $product->is_free_gift_only,
+            'is_featured' => $request->has('is_featured') ? $request->boolean('is_featured') : $product->is_featured,
         ]);
 
         if ($request->has('collection_ids')) {

@@ -1,7 +1,7 @@
 @extends('emails.layout')
 
 @section('content')
-<h2 class="h2-title">It's back! Your Arilha favourite is available 💕</h2>
+<h2 class="h2-title">It's back! Your BeadsBliss favourite is available 💕</h2>
 <p class="paragraph">
     Hi {{ $customer_name ?? 'Valued Customer' }},
 </p>

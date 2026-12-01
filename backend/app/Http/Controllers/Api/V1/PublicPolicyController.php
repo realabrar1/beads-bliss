@@ -22,7 +22,7 @@ class PublicPolicyController extends Controller
             'success' => true,
             'data' => [
                 'policy' => $policy ?: [
-                    'title' => 'ARILHA Shipping & Delivery Policy',
+                    'title' => 'BEADSBLISS Shipping & Delivery Policy',
                     'dispatch_time' => '24 - 48 Hours',
                     'free_shipping_threshold' => 1499,
                     'content' => 'We deliver across India with reliable courier partners. Orders above ₹1,499 qualify for FREE Express Shipping.',
@@ -43,7 +43,7 @@ class PublicPolicyController extends Controller
         return response()->json([
             'success' => true,
             'data' => $policy ?: [
-                'title' => 'ARILHA Return & Refund Policy',
+                'title' => 'BEADSBLISS Return & Refund Policy',
                 'return_window_days' => 7,
                 'allow_returns' => true,
                 'allow_exchanges' => true,

@@ -52,6 +52,20 @@ class ShippingService
     }
 
     /**
+     * Get configured payment method default shipping fees.
+     */
+    public function getPaymentMethodDefaultFees(): array
+    {
+        $codFee = (float) (DB::table('settings')->where('key_name', 'shipping_cod_fee')->value('value_content') ?? 100.00);
+        $prepaidFee = (float) (DB::table('settings')->where('key_name', 'shipping_prepaid_fee')->value('value_content') ?? 50.00);
+
+        return [
+            'cod_fee' => $codFee,
+            'prepaid_fee' => $prepaidFee,
+        ];
+    }
+
+    /**
      * Calculate shipping cost dynamically based on payment method:
      * - COD (Cash on Delivery): ₹100 shipping fee
      * - Prepaid (UPI / Card / Netbanking): ₹50 shipping fee

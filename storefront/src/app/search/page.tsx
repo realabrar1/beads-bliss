@@ -5,8 +5,8 @@ import { Search as SearchIcon } from 'lucide-react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Search Jewellery | ARILHA',
-  description: 'Search modern Indian jewellery, anti-tarnish pieces, Kundan sets and everyday accessories at ARILHA by Irsa Khan.',
+  title: 'Search Jewellery | BEADSBLISS',
+  description: 'Search modern Indian jewellery, anti-tarnish pieces, Kundan sets and everyday accessories at BeadsBliss.',
 };
 
 interface SearchPageProps {

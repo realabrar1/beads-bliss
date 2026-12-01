@@ -25,7 +25,7 @@ export const JewellerySizeGuideModal: React.FC<JewellerySizeGuideModalProps> = (
             </div>
             <div>
               <h3 className="font-serif font-bold text-base text-neutral-900">
-                {type === 'ring' ? 'ARILHA Ring Sizing Guide' : type === 'bracelet' ? 'ARILHA Bracelet Sizing Guide' : 'ARILHA Chain & Necklace Guide'}
+                {type === 'ring' ? 'BEADSBLISS Ring Sizing Guide' : type === 'bracelet' ? 'BEADSBLISS Bracelet Sizing Guide' : 'BEADSBLISS Chain & Necklace Guide'}
               </h3>
               <p className="text-[11px] text-neutral-500 font-medium">Find your perfect fit for comfortable everyday wear</p>
             </div>
@@ -84,7 +84,7 @@ export const JewellerySizeGuideModal: React.FC<JewellerySizeGuideModalProps> = (
           {type === 'bracelet' && (
             <div className="space-y-4">
               <p className="text-neutral-600 leading-relaxed">
-                ARILHA bracelets and bangles are designed for a comfortable wrist drop. Measure your wrist snugly and add 0.5 inches for a perfect fit.
+                BEADSBLISS bracelets and bangles are designed for a comfortable wrist drop. Measure your wrist snugly and add 0.5 inches for a perfect fit.
               </p>
 
               <div className="border border-[#EFE6D8] rounded-2xl overflow-hidden bg-white shadow-2xs">
@@ -121,7 +121,7 @@ export const JewellerySizeGuideModal: React.FC<JewellerySizeGuideModalProps> = (
           {(type === 'necklace' || type === 'chain' || type === 'choker' || type === 'anklet') && (
             <div className="space-y-4">
               <p className="text-neutral-600 leading-relaxed">
-                Refer to standard ARILHA chain lengths below to choose your desired drop position.
+                Refer to standard BEADSBLISS chain lengths below to choose your desired drop position.
               </p>
 
               <div className="border border-[#EFE6D8] rounded-2xl overflow-hidden bg-white shadow-2xs">

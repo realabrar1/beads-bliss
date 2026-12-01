@@ -6,7 +6,7 @@
     Dear {{ $order['shipping_address']['name'] ?? 'Customer' }},
 </p>
 <p class="paragraph">
-    Your order <strong>#{{ $order['order_number'] }}</strong> has been successfully delivered. We hope you adore your new ARILHA jewellery pieces!
+    Your order <strong>#{{ $order['order_number'] }}</strong> has been successfully delivered. We hope you adore your new BEADSBLISS jewellery pieces!
 </p>
 
 <div style="background-color: #F0FFF4; border: 1px solid #C6F6D5; border-radius: 12px; padding: 16px; margin: 20px 0; text-align: center;">
@@ -17,6 +17,6 @@
     If you have any feedback or require assistance with care or styling, our customer support is always available.
 </p>
 <div style="text-align: center; margin: 25px 0;">
-    <a href="https://arilha.com/account/orders" class="btn">Leave a Product Review</a>
+    <a href="https://beadsbliss.com/account/orders" class="btn">Leave a Product Review</a>
 </div>
 @endsection

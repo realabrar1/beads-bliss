@@ -134,7 +134,7 @@ class CustomerReturnController extends Controller
             );
 
             // 2. Admin Alert Email
-            $adminEmail = env('ADMIN_NOTIFICATION_EMAIL', 'arilha017@gmail.com');
+            $adminEmail = env('ADMIN_NOTIFICATION_EMAIL', 'info.beadsbliss@gmail.com');
             \App\Jobs\SendEmailNotificationJob::dispatch(
                 'admin_new_return',
                 $adminEmail,

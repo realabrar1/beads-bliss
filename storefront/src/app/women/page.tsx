@@ -6,10 +6,10 @@ import { ProductGrid } from '@/components/ui/ProductGrid';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Jewellery Collection | ARILHA',
-  description: 'Shop handcrafted gold-plated jewellery, anti-tarnish pieces, Kundan chokers, jhumkas and statement rings at ARILHA by Irsa Khan.',
+  title: 'Jewellery Collection | BEADSBLISS',
+  description: 'Shop handcrafted gold-plated jewellery, anti-tarnish pieces, Kundan chokers, jhumkas and statement rings at BeadsBliss.',
   alternates: {
-    canonical: 'https://arilha.com/women',
+    canonical: 'https://beadsbliss.com/women',
   },
 };
 
@@ -29,7 +29,7 @@ export default async function WomenPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-10">
       <div className="border-b border-neutral-200 pb-6 space-y-2">
         <span className="text-[10px] font-black uppercase tracking-widest text-[#B38548] block">
-          ARILHA EDIT
+          BEADSBLISS EDIT
         </span>
         <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-neutral-900">
           Women's Jewellery Collection

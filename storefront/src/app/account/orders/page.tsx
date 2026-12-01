@@ -55,7 +55,7 @@ export default function CustomerOrdersPage() {
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = 'My Orders | ARILHA';
+    document.title = 'My Orders | BEADSBLISS';
     const fetchOrders = async () => {
       setIsLoading(true);
       const user = authService.getStoredUser();

@@ -1,6 +1,6 @@
 import { Product } from '@/types';
 
-const WISHLIST_KEY = 'arilha_wishlist_items';
+const WISHLIST_KEY = 'beadsbliss_wishlist_items';
 
 export const wishlistService = {
   getWishlist(): Product[] {
@@ -28,7 +28,7 @@ export const wishlistService = {
 
     localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlist));
     if (typeof window !== 'undefined') {
-      window.dispatchEvent(new Event('arilha-wishlist-updated'));
+      window.dispatchEvent(new Event('beadsbliss-wishlist-updated'));
       window.dispatchEvent(new Event('femmeera-wishlist-updated'));
     }
     return { isWishlisted, wishlist };

@@ -1,12 +1,12 @@
 @extends('emails.layout')
 
 @section('content')
-<h2 class="h2-title">Your Arilha Verification Code</h2>
+<h2 class="h2-title">Your BeadsBliss Verification Code</h2>
 <p class="paragraph">
     Hi {{ $customer_name ?? 'Valued Customer' }},
 </p>
 <p class="paragraph">
-    Your Arilha verification code is:
+    Your BeadsBliss verification code is:
 </p>
 
 <div style="text-align: center; margin: 25px 0;">
@@ -24,6 +24,6 @@
 </p>
 <p class="paragraph" style="font-size: 13px; color: #7A7A7A;">
     Regards,<br>
-    <strong>Arilha Jewellery</strong>
+    <strong>BeadsBliss Jewellery</strong>
 </p>
 @endsection

@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FDFBF7;
-  --foreground: #222222;
-  --gold-primary: #B38548;
-  --gold-hover: #966C32;
+  --background: #FAF6F0;
+  --foreground: #2D241E;
+  --gold-primary: #A57426;
+  --gold-secondary: #B88E4F;
+  --gold-hover: #8F621D;
   --gold-light: #F4E8D7;
-  --beige-border: #EFE6D8;
+  --beige-border: #EFE7DC;
+  --beige-card: #F7F2EA;
+  --olive-dark: #2A362B;
 }
 
 @theme inline {
@@ -38,6 +41,25 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+/* Cardo Typography */
+.cardo-regular {
+  font-family: "Cardo", Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.cardo-bold {
+  font-family: "Cardo", Georgia, serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.cardo-regular-italic {
+  font-family: "Cardo", Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
 }
 
 .font-serif {

@@ -100,9 +100,9 @@ class SendEmailNotificationJob implements ShouldQueue
     protected function getDefaultSubjectForEvent(string $eventKey): string
     {
         $map = [
-            'welcome_email' => 'Welcome to ARILHA - Exclusive Jewelry & Fashion',
-            'login_otp' => 'Arilha Login OTP',
-            'order_confirmation' => 'Order Confirmation - ARILHA #{order_number}',
+            'welcome_email' => 'Welcome to BEADSBLISS - Exclusive Jewelry & Fashion',
+            'login_otp' => 'BeadsBliss Login OTP',
+            'order_confirmation' => 'Order Confirmation - BEADSBLISS #{order_number}',
             'payment_confirmation' => 'Payment Received for Order #{order_number}',
             'order_processing' => 'Your Order #{order_number} is being Processed',
             'order_shipped' => 'Your Order #{order_number} has been Shipped!',
@@ -112,12 +112,12 @@ class SendEmailNotificationJob implements ShouldQueue
             'return_rejected' => 'Update on Return Request for Order #{order_number}',
             'refund_initiated' => 'Refund Initiated for Order #{order_number}',
             'refund_completed' => 'Refund Processed Successfully for Order #{order_number}',
-            'password_reset' => 'Reset Your ARILHA Account Password',
+            'password_reset' => 'Reset Your BEADSBLISS Account Password',
             'admin_new_order' => '[ALERT] New Order Placed #{order_number}',
             'admin_new_return' => '[ALERT] New Return Request for Order #{order_number}',
             'admin_payment_failure' => '[ALERT] Payment Verification Failed for Order #{order_number}',
         ];
 
-        return $map[$eventKey] ?? 'Notification from ARILHA Store';
+        return $map[$eventKey] ?? 'Notification from BEADSBLISS Store';
     }
 }

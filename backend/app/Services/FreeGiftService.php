@@ -126,6 +126,7 @@ class FreeGiftService
         if (empty($options)) {
             $fallbackProducts = Product::with(['images', 'variants'])
                 ->where('status', 'ACTIVE')
+                ->where('is_free_gift_only', false)
                 ->take(4)
                 ->get();
 

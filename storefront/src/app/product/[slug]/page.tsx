@@ -28,29 +28,29 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
   if (!product) {
     return {
-      title: 'Jewellery Collection | ARILHA',
-      description: 'Discover modern Indian jewellery, gold-plated pieces, anti-tarnish items and statement designs at ARILHA by Irsa Khan.',
+      title: 'Jewellery Collection | BEADSBLISS',
+      description: 'Discover modern Indian jewellery, gold-plated pieces, anti-tarnish items and statement designs at BeadsBliss.',
       alternates: {
-        canonical: `https://arilha.com/product/${slug}`,
+        canonical: `https://beadsbliss.com/product/${slug}`,
       },
     };
   }
 
-  const title = `${product.name} | ARILHA`;
-  const rawDescription = product.description || product.short_description || `Buy ${product.name} online at ARILHA. Discover modern Indian jewellery by Irsa Khan.`;
+  const title = `${product.name} | BEADSBLISS`;
+  const rawDescription = product.description || product.short_description || `Buy ${product.name} online at BEADSBLISS. Discover modern Indian jewellery.`;
   const description = rawDescription.replace(/<[^>]*>?/gm, '').slice(0, 160).trim();
-  const mainImage = product.images?.[0]?.image_url || 'https://arilha.com/logo.png';
+  const mainImage = product.images?.[0]?.image_url || 'https://beadsbliss.com/logo.png';
 
   return {
     title,
     description,
     alternates: {
-      canonical: `https://arilha.com/product/${slug}`,
+      canonical: `https://beadsbliss.com/product/${slug}`,
     },
     openGraph: {
       title,
       description,
-      url: `https://arilha.com/product/${slug}`,
+      url: `https://beadsbliss.com/product/${slug}`,
       type: 'website',
       images: [
         {
@@ -88,12 +88,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   }
 
   const breadcrumbs = [
-    { name: 'Home', item: 'https://arilha.com' },
-    { name: 'Women', item: 'https://arilha.com/women' },
+    { name: 'Home', item: 'https://beadsbliss.com' },
+    { name: 'Women', item: 'https://beadsbliss.com/women' },
     ...(product?.category?.name
-      ? [{ name: product.category.name, item: `https://arilha.com/women/${product.category.slug}` }]
+      ? [{ name: product.category.name, item: `https://beadsbliss.com/women/${product.category.slug}` }]
       : []),
-    { name: product?.name || slug, item: `https://arilha.com/product/${slug}` },
+    { name: product?.name || slug, item: `https://beadsbliss.com/product/${slug}` },
   ];
 
   return (

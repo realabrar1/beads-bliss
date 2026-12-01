@@ -599,7 +599,7 @@ export default function CollectionsPage() {
 
             <Input
               label="SEO Title"
-              placeholder="e.g. Earrings | Anti-Tarnish & Gold Plated Jewellery | Arilha"
+              placeholder="e.g. Earrings | Anti-Tarnish & Gold Plated Jewellery | BeadsBliss"
               value={seoTitle}
               onChange={(e) => setSeoTitle(e.target.value)}
             />

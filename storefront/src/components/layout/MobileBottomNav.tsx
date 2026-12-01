@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Grid, Heart, ShoppingBag, User } from 'lucide-react';
+import { Home, LayoutGrid, Heart, User, ShoppingBag } from 'lucide-react';
 import { cartService } from '@/services/cartService';
 import { wishlistService } from '@/services/wishlistService';
 import { authService } from '@/services/authService';
@@ -19,57 +19,59 @@ export const MobileBottomNav: React.FC = () => {
       try {
         const res = await cartService.getCart();
         if (res.success && res.data) {
-          setCartCount(res.data.item_count);
+          setCartCount(res.data.item_count || 0);
         }
       } catch {}
       setWishlistCount(wishlistService.getWishlist().length);
       setIsLoggedIn(!!authService.getStoredToken());
     };
+
     update();
     window.addEventListener('storage', update);
-    window.addEventListener('arilha-wishlist-updated', update);
-    window.addEventListener('femmeera-wishlist-updated', update);
-    window.addEventListener('arilha-auth-updated', update);
-    window.addEventListener('femmeera-auth-updated', update);
+    window.addEventListener('beadsbliss-wishlist-updated', update);
+    window.addEventListener('beadsbliss-cart-updated', update);
+    window.addEventListener('beadsbliss-auth-updated', update);
+
     return () => {
       window.removeEventListener('storage', update);
-      window.removeEventListener('arilha-wishlist-updated', update);
-      window.removeEventListener('femmeera-wishlist-updated', update);
-      window.removeEventListener('arilha-auth-updated', update);
-      window.removeEventListener('femmeera-auth-updated', update);
+      window.removeEventListener('beadsbliss-wishlist-updated', update);
+      window.removeEventListener('beadsbliss-cart-updated', update);
+      window.removeEventListener('beadsbliss-auth-updated', update);
     };
   }, []);
 
   const navs = [
     { href: '/', label: 'Home', icon: Home },
-    { href: '/shop', label: 'Shop', icon: Grid },
+    { href: '/collections', label: 'Categories', icon: LayoutGrid },
     { href: '/wishlist', label: 'Wishlist', icon: Heart, badge: wishlistCount },
-    { href: '/cart', label: 'Cart', icon: ShoppingBag, badge: cartCount },
     { href: isLoggedIn ? '/account' : '/login', label: 'Account', icon: User },
+    { href: '/cart', label: 'Cart', icon: ShoppingBag, badge: cartCount },
   ];
 
   return (
-    <nav className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-neutral-200 px-1 py-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] grid grid-cols-5 items-center w-full max-w-full">
+    <nav className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FAF6F0]/95 backdrop-blur-md border-t border-[#EFE7DC] px-1 py-1.5 pb-[max(0.6rem,env(safe-area-inset-bottom))] grid grid-cols-5 items-center w-full max-w-full shadow-lg">
       {navs.map((n) => {
         const Icon = n.icon;
-        const isActive = pathname === n.href;
+        const isActive = pathname === n.href || (n.href === '/collections' && pathname.startsWith('/collections'));
         return (
           <Link
-            key={n.href}
+            key={n.label}
             href={n.href}
             className={`flex flex-col items-center justify-center py-1 w-full relative transition-colors ${
-              isActive ? 'text-black font-bold' : 'text-neutral-500 hover:text-neutral-800'
+              isActive ? 'text-[#A57426] font-bold' : 'text-[#5C4D3F] hover:text-[#2D241E]'
             }`}
           >
             <div className="relative">
               <Icon className="w-5 h-5" />
               {n.badge !== undefined && n.badge > 0 && (
-                <span className="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 bg-[#B38548] text-white font-bold text-[9px] rounded-full flex items-center justify-center">
+                <span className="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 bg-[#A57426] text-white font-bold text-[9px] rounded-full flex items-center justify-center shadow-xs">
                   {n.badge}
                 </span>
               )}
             </div>
-            <span className="text-[10px] tracking-tight mt-0.5 text-center truncate w-full px-0.5">{n.label}</span>
+            <span className="text-[10px] tracking-tight mt-0.5 text-center truncate w-full px-0.5">
+              {n.label}
+            </span>
           </Link>
         );
       })}

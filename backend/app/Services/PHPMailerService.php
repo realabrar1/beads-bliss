@@ -21,8 +21,8 @@ class PHPMailerService
         $username = config('mail.mailers.smtp.username') ?: env('MAIL_USERNAME', '');
         $password = config('mail.mailers.smtp.password') ?: env('MAIL_PASSWORD', '');
         $encryption = config('mail.mailers.smtp.encryption') ?: env('MAIL_ENCRYPTION', 'tls');
-        $fromAddress = config('mail.from.address') ?: env('MAIL_FROM_ADDRESS', 'no-reply@arilha.com');
-        $fromName = config('mail.from.name') ?: env('MAIL_FROM_NAME', 'ARILHA');
+        $fromAddress = config('mail.from.address') ?: env('MAIL_FROM_ADDRESS', 'no-reply@beadsbliss.com');
+        $fromName = config('mail.from.name') ?: env('MAIL_FROM_NAME', 'BEADSBLISS');
 
         // Server Settings
         $mail->isSMTP();
@@ -117,7 +117,7 @@ class PHPMailerService
         $host = env('MAIL_HOST', config('mail.mailers.smtp.host', '127.0.0.1'));
         $port = (int) env('MAIL_PORT', config('mail.mailers.smtp.port', 587));
         $username = env('MAIL_USERNAME', config('mail.mailers.smtp.username', ''));
-        $fromAddress = env('MAIL_FROM_ADDRESS', config('mail.from.address', 'no-reply@arilha.com'));
+        $fromAddress = env('MAIL_FROM_ADDRESS', config('mail.from.address', 'no-reply@beadsbliss.com'));
 
         try {
             $mail = $this->createMailer();
@@ -125,8 +125,8 @@ class PHPMailerService
             if (!empty($testRecipientEmail)) {
                 $mail->addAddress($testRecipientEmail, 'Test Recipient');
                 $mail->isHTML(true);
-                $mail->Subject = 'ARILHA SMTP Diagnostic Test Email';
-                $mail->Body = '<h1>ARILHA SMTP Connection Test</h1><p>This is a test email sent from ARILHA PHPMailer Service.</p>';
+                $mail->Subject = 'BEADSBLISS SMTP Diagnostic Test Email';
+                $mail->Body = '<h1>BEADSBLISS SMTP Connection Test</h1><p>This is a test email sent from BEADSBLISS PHPMailer Service.</p>';
                 $mail->send();
                 return [
                     'success' => true,

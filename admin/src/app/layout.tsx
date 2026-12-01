@@ -3,8 +3,8 @@ import "./globals.css";
 import { AdminLayout } from "@/components/layout/AdminLayout";
 
 export const metadata: Metadata = {
-  title: "ARILHA Admin Portal",
-  description: "Operational Command Center for ARILHA E-Commerce",
+  title: "BEADSBLISS Admin Portal",
+  description: "Operational Command Center for BEADSBLISS E-Commerce",
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' },

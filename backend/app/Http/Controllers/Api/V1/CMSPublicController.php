@@ -17,9 +17,9 @@ class CMSPublicController extends Controller
             return '';
         }
 
-        // Convert HTTP to HTTPS for production arilha domain to avoid mixed content image blocking
+        // Convert HTTP to HTTPS for production beadsbliss domain to avoid mixed content image blocking
         if (str_starts_with($path, 'http://')) {
-            if (str_contains($path, 'arilha.com')) {
+            if (str_contains($path, 'beadsbliss.com')) {
                 $path = str_replace('http://', 'https://', $path);
             }
             return $path;
@@ -38,7 +38,7 @@ class CMSPublicController extends Controller
         $cleanPath = (str_starts_with($path, 'storage/') || str_starts_with($path, '/storage/')) ? ltrim($path, '/') : 'storage/' . ltrim($path, '/');
         $fullUrl = asset($cleanPath);
 
-        if (str_starts_with($fullUrl, 'http://') && str_contains($fullUrl, 'arilha.com')) {
+        if (str_starts_with($fullUrl, 'http://') && str_contains($fullUrl, 'beadsbliss.com')) {
             $fullUrl = str_replace('http://', 'https://', $fullUrl);
         }
 
@@ -62,7 +62,7 @@ class CMSPublicController extends Controller
         }
 
         // Fallbacks if not set in DB
-        $settings['store_name'] = $settings['store_name'] ?? 'ARILHA';
+        $settings['store_name'] = $settings['store_name'] ?? 'BEADSBLISS';
         $settings['store_logo'] = $settings['store_logo'] ?? null;
         $settings['currency_symbol'] = $settings['currency_symbol'] ?? '₹';
         $settings['store_currency'] = $settings['store_currency'] ?? 'INR';
@@ -74,6 +74,8 @@ class CMSPublicController extends Controller
         $settings['promo_banner_fit'] = $settings['promo_banner_fit'] ?? 'cover';
         $settings['cod_enabled'] = $settings['cod_enabled'] ?? 'true';
         $settings['online_payment_enabled'] = $settings['online_payment_enabled'] ?? 'true';
+        $settings['shipping_cod_fee'] = $settings['shipping_cod_fee'] ?? '100';
+        $settings['shipping_prepaid_fee'] = $settings['shipping_prepaid_fee'] ?? '50';
 
         // Parse JSON settings for homepage shop categories & featured collections
         if (isset($settings['homepage_shop_categories']) && is_string($settings['homepage_shop_categories'])) {

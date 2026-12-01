@@ -13,7 +13,24 @@ import { Modal } from '@/components/ui/Modal';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { useToast } from '@/components/ui/Toast';
-import { ArrowLeft, Truck, Ban, CheckCircle2, MapPin, User as UserIcon, Clock, PackageCheck, CreditCard, ShieldCheck, Calculator } from 'lucide-react';
+import {
+  ArrowLeft,
+  Truck,
+  Ban,
+  CheckCircle2,
+  MapPin,
+  User as UserIcon,
+  Clock,
+  PackageCheck,
+  CreditCard,
+  ShieldCheck,
+  Calculator,
+  Gift,
+  Sparkles,
+  Package,
+  ZoomIn,
+  Info
+} from 'lucide-react';
 import Link from 'next/link';
 
 export default function OrderDetailsClient() {
@@ -28,6 +45,7 @@ export default function OrderDetailsClient() {
   const [error, setError] = useState<string | null>(null);
 
   // Modals state
+  const [selectedImagePreview, setSelectedImagePreview] = useState<{ url: string; title: string } | null>(null);
   const [cancelModalOpen, setCancelModalOpen] = useState(false);
   const [cancelReason, setCancelReason] = useState('');
   const [isCancelling, setIsCancelling] = useState(false);
@@ -272,25 +290,267 @@ export default function OrderDetailsClient() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: Order Items & Financial Breakdown */}
         <div className="lg:col-span-2 space-y-6">
-          {/* Order Items Table */}
-          <Card title="Ordered Items Snapshot" subtitle="Historical purchase record">
+          {/* Complimentary Free Gift Status Card */}
+          {order.free_gift_eligibility && (
+            <Card
+              title="Complimentary Free Gift Status"
+              subtitle={`Promotion: ${order.free_gift_eligibility.campaign_name} (Threshold: ₹${order.free_gift_eligibility.threshold})`}
+            >
+              {order.free_gift_eligibility.has_free_gift_claimed && order.free_gift_eligibility.claimed_gift ? (
+                /* Scenario 1: Gift is claimed and included with order */
+                <div className="p-4 bg-emerald-50/70 border border-emerald-200 rounded-2xl space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-emerald-800">
+                      <Gift className="w-5 h-5 text-emerald-600" />
+                      <span className="font-black text-xs uppercase tracking-wider">
+                        Free Gift Claimed & Reserved for Order
+                      </span>
+                    </div>
+                    <Badge variant="success">INCLUDED WITH ORDER</Badge>
+                  </div>
+
+                  <p className="text-xs text-emerald-700">
+                    This order met the ₹{order.free_gift_eligibility.threshold} requirement (Subtotal: ₹{order.subtotal.toLocaleString('en-IN')}) and the following complimentary gift was selected by the customer:
+                  </p>
+
+                  <div className="flex items-center gap-3.5 bg-white p-3 rounded-xl border border-emerald-200/80 shadow-2xs">
+                    <div
+                      className="w-16 h-20 rounded-lg overflow-hidden border border-emerald-300 bg-neutral-100 shrink-0 relative group cursor-pointer"
+                      onClick={() =>
+                        order.free_gift_eligibility?.claimed_gift?.image_url &&
+                        setSelectedImagePreview({
+                          url: order.free_gift_eligibility.claimed_gift.image_url,
+                          title: order.free_gift_eligibility.claimed_gift.product_name,
+                        })
+                      }
+                      title="Click to view full image"
+                    >
+                      {order.free_gift_eligibility.claimed_gift.image_url ? (
+                        <>
+                          <img
+                            src={order.free_gift_eligibility.claimed_gift.image_url}
+                            alt={order.free_gift_eligibility.claimed_gift.product_name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                          />
+                          <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                            <ZoomIn className="w-4 h-4" />
+                          </div>
+                        </>
+                      ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center text-emerald-600">
+                          <Gift className="w-6 h-6 mb-1 text-emerald-500" />
+                          <span className="text-[8px] font-bold">GIFT</span>
+                        </div>
+                      )}
+                      <span className="absolute bottom-0 inset-x-0 bg-emerald-700 text-[8px] text-white text-center font-bold py-0.5">
+                        FREE
+                      </span>
+                    </div>
+
+                    <div className="space-y-1 min-w-0">
+                      <p className="font-bold text-xs sm:text-sm text-neutral-900 truncate">
+                        {order.free_gift_eligibility.claimed_gift.product_name}
+                      </p>
+                      <p className="text-[11px] text-neutral-500">
+                        SKU: <span className="font-mono text-neutral-700 font-semibold">{order.free_gift_eligibility.claimed_gift.sku}</span> | Color: {order.free_gift_eligibility.claimed_gift.color} | Size: {order.free_gift_eligibility.claimed_gift.size}
+                      </p>
+                      <div className="flex items-center gap-2">
+                        <span className="text-emerald-700 font-extrabold text-xs">₹0.00 (100% Complimentary)</span>
+                        <span className="text-[10px] text-neutral-400 font-medium">Quantity: 1</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : order.free_gift_eligibility.is_eligible ? (
+                /* Scenario 2: Eligible (Subtotal >= ₹899), but customer didn't claim at checkout */
+                <div className="p-4 bg-amber-50/70 border border-amber-200 rounded-2xl space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-amber-800">
+                      <Sparkles className="w-5 h-5 text-amber-600" />
+                      <span className="font-black text-xs uppercase tracking-wider">
+                        Order Eligible for Complimentary Free Gift
+                      </span>
+                    </div>
+                    <Badge variant="warning">ELIGIBLE (UNCLAIMED)</Badge>
+                  </div>
+
+                  <p className="text-xs text-amber-900">
+                    Order Subtotal of <strong>₹{order.subtotal.toLocaleString('en-IN')}</strong> meets the qualifying threshold of <strong>₹{order.free_gift_eligibility.threshold}</strong>. The customer did not select a gift during checkout. You may include one of the eligible free gifts below in their package:
+                  </p>
+
+                  {order.free_gift_eligibility.eligible_gifts && order.free_gift_eligibility.eligible_gifts.length > 0 && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                      {order.free_gift_eligibility.eligible_gifts.map((gift) => (
+                        <div
+                          key={gift.gift_id || gift.product_id}
+                          className="flex items-center gap-3 bg-white p-2.5 rounded-xl border border-amber-200/80 shadow-2xs hover:border-[#B38548] transition-colors"
+                        >
+                          <div
+                            className="w-14 h-16 rounded-lg overflow-hidden border border-amber-300 bg-neutral-100 shrink-0 relative group cursor-pointer"
+                            onClick={() =>
+                              gift.image_url &&
+                              setSelectedImagePreview({
+                                url: gift.image_url,
+                                title: gift.title,
+                              })
+                            }
+                            title="Click to view full image"
+                          >
+                            <img
+                              src={gift.image_url}
+                              alt={gift.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                            />
+                            <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                              <ZoomIn className="w-3.5 h-3.5" />
+                            </div>
+                            <span className="absolute bottom-0 inset-x-0 bg-amber-600 text-[7px] text-white text-center font-bold py-0.5">
+                              FREE GIFT
+                            </span>
+                          </div>
+
+                          <div className="min-w-0 flex-1">
+                            <p className="font-bold text-xs text-neutral-900 truncate">{gift.title}</p>
+                            <p className="text-[10px] text-neutral-500">Worth ₹{gift.reference_price}</p>
+                            <span className="inline-block text-[9px] text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-semibold mt-0.5">
+                              Stock: {gift.stock}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                /* Scenario 3: Not eligible (Subtotal < threshold) */
+                <div className="p-3.5 bg-neutral-50 border border-neutral-200 rounded-xl flex items-center justify-between text-xs text-neutral-600">
+                  <div className="flex items-center gap-2">
+                    <Info className="w-4 h-4 text-neutral-400" />
+                    <span>
+                      Order Subtotal (₹{order.subtotal.toLocaleString('en-IN')}) is below the ₹{order.free_gift_eligibility.threshold} threshold required for a free gift.
+                    </span>
+                  </div>
+                  <Badge variant="neutral">NOT ELIGIBLE</Badge>
+                </div>
+              )}
+            </Card>
+          )}
+
+          {/* Order Items Table with Product Images & Free Gift Indicators */}
+          <Card
+            title="Ordered Items Snapshot"
+            subtitle="Historical purchase record with product images"
+            action={
+              <Badge variant="neutral">
+                {order.items.length} {order.items.length === 1 ? 'Item' : 'Items'}
+              </Badge>
+            }
+          >
             <div className="divide-y divide-neutral-100">
               {order.items.map((item) => (
-                <div key={item.id} className="py-3 flex items-center justify-between text-xs">
-                  <div className="space-y-0.5">
-                    <p className="font-bold text-neutral-900">{item.product_name_snapshot}</p>
-                    <p className="text-[11px] text-neutral-500">
-                      SKU: <span className="font-mono">{item.sku_snapshot}</span> | Size:{' '}
-                      <span className="font-bold text-neutral-800">{item.size_snapshot}</span> | Color:{' '}
-                      <span className="font-bold text-neutral-800">{item.color_snapshot}</span>
-                    </p>
-                    <p className="text-[11px] text-neutral-400">
-                      ₹{item.unit_price.toLocaleString('en-IN')} × {item.quantity}
-                    </p>
+                <div key={item.id} className="py-3.5 flex items-center justify-between gap-4 text-xs">
+                  {/* Left: Product Thumbnail Image */}
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div
+                      className={`w-16 h-20 rounded-xl overflow-hidden border shrink-0 relative group bg-[#FAF4EB] cursor-pointer transition-all ${
+                        item.is_free_gift ? 'border-emerald-300 ring-2 ring-emerald-100' : 'border-[#E8DEC8] hover:border-[#B38548]'
+                      }`}
+                      onClick={() =>
+                        item.image_url &&
+                        setSelectedImagePreview({
+                          url: item.image_url,
+                          title: item.product_name_snapshot,
+                        })
+                      }
+                      title={item.image_url ? 'Click to preview high-res image' : undefined}
+                    >
+                      {item.image_url ? (
+                        <>
+                          <img
+                            src={item.image_url}
+                            alt={item.product_name_snapshot}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                            onError={(e) => {
+                              (e.target as HTMLElement).style.display = 'none';
+                            }}
+                          />
+                          <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                            <ZoomIn className="w-4 h-4 drop-shadow-md" />
+                          </div>
+                        </>
+                      ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center text-neutral-400 p-1 text-center bg-neutral-100">
+                          {item.is_free_gift ? (
+                            <Gift className="w-5 h-5 text-emerald-500 mb-0.5" />
+                          ) : (
+                            <Package className="w-5 h-5 mb-0.5 opacity-60 text-neutral-400" />
+                          )}
+                          <span className="text-[9px] font-medium leading-none text-neutral-400">No Image</span>
+                        </div>
+                      )}
+
+                      {item.is_free_gift && (
+                        <span className="absolute bottom-0 inset-x-0 bg-emerald-700/95 text-[8px] text-white text-center font-bold py-0.5 uppercase tracking-wider shadow-xs">
+                          FREE GIFT
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Middle: Product Specs & Details */}
+                    <div className="space-y-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <p className="font-bold text-neutral-900 text-xs sm:text-sm truncate">
+                          {item.product_name_snapshot}
+                        </p>
+                        {item.is_free_gift && (
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-[10px] font-bold uppercase tracking-wider shrink-0">
+                            <Gift className="w-2.5 h-2.5 text-emerald-600" />
+                            Complimentary Gift
+                          </span>
+                        )}
+                      </div>
+
+                      <p className="text-[11px] text-neutral-500 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                        <span>
+                          SKU: <span className="font-mono text-neutral-700 font-semibold">{item.sku_snapshot}</span>
+                        </span>
+                        <span className="text-neutral-300">•</span>
+                        <span>
+                          Size: <span className="font-bold text-neutral-800">{item.size_snapshot}</span>
+                        </span>
+                        <span className="text-neutral-300">•</span>
+                        <span>
+                          Color: <span className="font-bold text-neutral-800">{item.color_snapshot}</span>
+                        </span>
+                      </p>
+
+                      <p className="text-[11px] text-neutral-400">
+                        {item.is_free_gift ? (
+                          <span className="text-emerald-600 font-bold">
+                            ₹0.00 (100% Complimentary) × {item.quantity}
+                          </span>
+                        ) : (
+                          <span>
+                            ₹{item.unit_price.toLocaleString('en-IN')} × {item.quantity}
+                          </span>
+                        )}
+                      </p>
+                    </div>
                   </div>
-                  <p className="font-black text-neutral-900 text-sm">
-                    ₹{item.total_amount.toLocaleString('en-IN')}
-                  </p>
+
+                  {/* Right: Item Total */}
+                  <div className="text-right shrink-0">
+                    {item.is_free_gift ? (
+                      <div>
+                        <span className="font-black text-emerald-600 text-sm block">FREE</span>
+                        <span className="text-[10px] text-neutral-400 line-through">₹299</span>
+                      </div>
+                    ) : (
+                      <p className="font-black text-neutral-900 text-sm">
+                        ₹{item.total_amount.toLocaleString('en-IN')}
+                      </p>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
@@ -553,6 +813,28 @@ export default function OrderDetailsClient() {
               Confirm Cancellation
             </Button>
           </div>
+        </div>
+      </Modal>
+
+      {/* High-Resolution Product & Free Gift Image Preview Modal */}
+      <Modal
+        isOpen={!!selectedImagePreview}
+        onClose={() => setSelectedImagePreview(null)}
+        title={selectedImagePreview?.title || 'Product Image Preview'}
+      >
+        <div className="flex flex-col items-center justify-center p-2 space-y-4">
+          <div className="max-h-[68vh] w-full overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50 shadow-inner flex items-center justify-center p-2">
+            {selectedImagePreview?.url && (
+              <img
+                src={selectedImagePreview.url}
+                alt={selectedImagePreview.title}
+                className="max-h-[62vh] w-auto max-w-full object-contain rounded-lg"
+              />
+            )}
+          </div>
+          <p className="text-xs font-bold text-neutral-800 text-center">
+            {selectedImagePreview?.title}
+          </p>
         </div>
       </Modal>
     </div>

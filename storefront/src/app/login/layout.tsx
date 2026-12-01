@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Sign In | ARILHA',
-  description: 'Sign in to your ARILHA account.',
+  title: 'Sign In | BEADSBLISS',
+  description: 'Sign in to your BEADSBLISS account.',
   robots: {
     index: false,
     follow: false,

@@ -1,5 +1,5 @@
 # AI Search Discovery & Technical Readiness Guide
-**Project:** ARILHA E-Commerce Platform (`arilha.com`)  
+**Project:** BeadsBliss E-Commerce Platform (`beadsbliss.com`)  
 **Document Purpose:** Technical architecture overview, verification status, and manual setup recommendations for search engine indexing, Google Merchant Center, and AI discovery.
 
 ---
@@ -31,7 +31,7 @@
 ## 2. What the Website is Ready For
 
 1. **Google & Bing Web Crawling**: Clean standards-compliant `robots.txt` and dynamic `sitemap.xml` automatically feed search bots.
-2. **Google Shopping & Meta Catalog Sync**: Public XML feed at `https://arilha.com/api/v1/feeds/google-merchant` is ready to link directly to Google Merchant Center and Meta Commerce Manager.
+2. **Google Shopping & Meta Catalog Sync**: Public XML feed at `https://beadsbliss.com/api/v1/feeds/google-merchant` is ready to link directly to Google Merchant Center and Meta Commerce Manager.
 3. **Structured Data Rich Results**: Validated `Product`, `Offer`, `BreadcrumbList`, `Organization`, `WebSite`, `FAQPage`, and `Article` JSON-LD schemas enable Google Rich Snippets (price badges, stock status, FAQ accordions, article metadata).
 4. **AI Agent Machine Readability**: `/llms.txt` and REST endpoints (`/api/v1/products`, `/api/v1/categories`) provide structured product and policy data for AI tools and commerce crawlers.
 
@@ -41,25 +41,25 @@
 
 ### A. Google Search Console
 1. Log in to [Google Search Console](https://search.google.com/search-console).
-2. Add property `https://arilha.com`.
+2. Add property `https://beadsbliss.com`.
 3. Verify domain ownership (via DNS TXT record or HTML tag).
-4. Submit sitemap URL: `https://arilha.com/sitemap.xml`.
+4. Submit sitemap URL: `https://beadsbliss.com/sitemap.xml`.
 
 ### B. Bing Webmaster Tools
 1. Log in to [Bing Webmaster Tools](https://www.bing.com/webmasters).
-2. Import property from Google Search Console or add `https://arilha.com` manually.
-3. Submit sitemap URL: `https://arilha.com/sitemap.xml`.
+2. Import property from Google Search Console or add `https://beadsbliss.com` manually.
+3. Submit sitemap URL: `https://beadsbliss.com/sitemap.xml`.
 
 ### C. Google Merchant Center
 1. Log in to [Google Merchant Center](https://merchants.google.com/).
-2. Create business account for **ARILHA**.
+2. Create business account for **BeadsBliss**.
 3. Under **Products -> Feeds**, add a new Scheduled Fetch feed.
-4. Set Feed URL to: `https://arilha.com/api/v1/feeds/google-merchant`.
+4. Set Feed URL to: `https://beadsbliss.com/api/v1/feeds/google-merchant`.
 5. Set fetch frequency to **Daily**.
 
 ### D. External Brand Authority Setup
-1. **Google Business Profile**: If ARILHA maintains an eligible physical office/studio presence in India, create a verified Google Business Profile to strengthen local entity authority.
-2. **Official Social Channels**: Link verified Instagram (`https://instagram.com/arilha`) and Facebook profiles to reinforce `sameAs` Organization schema.
+1. **Google Business Profile**: If BeadsBliss maintains an eligible physical office/studio presence in Bengaluru, create a verified Google Business Profile to strengthen local entity authority.
+2. **Official Social Channels**: Link verified Instagram (`https://www.instagram.com/beadsblissofficial/`) and Facebook profiles to reinforce `sameAs` Organization schema.
 3. **Organic Customer Reviews**: Encourage verified customers to leave authentic reviews on Google and website product pages.
 
 ---
@@ -67,6 +67,5 @@
 ## 4. Technical Discoverability vs. AI Recommendations Disclosure
 
 > **IMPORTANT NOTICE:**  
-> Technical SEO, structured data (JSON-LD), XML feeds, and `/llms.txt` ensure that search engines, web crawlers, and AI platforms can **accurately crawl, parse, and understand** ARILHA's public catalog and policies.  
->  
-> However, **no technical implementation guarantees** that AI platforms (such as ChatGPT, Google Gemini, Claude, Perplexity, or Grok) will explicitly cite, rank, or recommend ARILHA for specific user queries. AI model outputs are non-deterministic and rely on broader off-page brand authority, domain age, organic mentions, and independent consumer reviews over time.
+> Technical SEO, structured data (JSON-LD), XML feeds, and `/llms.txt` ensure that search engines, web crawlers, and AI platforms can **accurately crawl, parse, and understand** BeadsBliss's public catalog and policies.  
+> However, **NO agency, developer, or AI optimization tool can guarantee** organic AI citations, ChatGPT/Perplexity product recommendations, or #1 rankings on Google. AI and search engine ranking algorithms depend on real-world search demand, external backlinks, brand authority, review volume, and third-party independent sentiment over time.

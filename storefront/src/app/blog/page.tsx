@@ -7,32 +7,32 @@ import { blogService, PublicBlogPost, BlogPostCategory } from '@/services/blogSe
 export const revalidate = 60; // SSR with ISR every 60s
 
 export const metadata: Metadata = {
-  title: 'Blog & Jewellery Journal | ARILHA by Irsa Khan',
-  description: 'Explore expert styling guides, gold-plated jewellery care tips, Kundan heritage insights, and modern Indian fashion trends from ARILHA by Irsa Khan.',
-  metadataBase: new URL('https://arilha.com'),
+  title: 'Blog & Jewellery Journal | BeadsBliss',
+  description: 'Explore expert styling guides, gold-plated jewellery care tips, Kundan heritage insights, and modern Indian fashion trends from BeadsBliss.',
+  metadataBase: new URL('https://beadsbliss.com'),
   alternates: {
-    canonical: 'https://arilha.com/blog',
+    canonical: 'https://beadsbliss.com/blog',
     types: {
       'application/rss+xml': [
         {
-          url: 'https://arilha.com/blog/feed.xml',
-          title: 'ARILHA Blog Feed',
+          url: 'https://beadsbliss.com/blog/feed.xml',
+          title: 'BEADSBLISS Blog Feed',
         },
       ],
     },
   },
   openGraph: {
-    title: 'ARILHA Jewellery Blog & Journal',
-    description: 'Expert styling guides, gold-plated jewellery care tips, and Kundan heritage insights from ARILHA by Irsa Khan.',
-    url: 'https://arilha.com/blog',
-    siteName: 'ARILHA',
+    title: 'BEADSBLISS Jewellery Blog & Journal',
+    description: 'Expert styling guides, gold-plated jewellery care tips, and Kundan heritage insights from BeadsBliss.',
+    url: 'https://beadsbliss.com/blog',
+    siteName: 'BEADSBLISS',
     type: 'website',
     images: [
       {
-        url: 'https://arilha.com/logo.png',
+        url: 'https://beadsbliss.com/logo.png',
         width: 1200,
         height: 630,
-        alt: 'ARILHA Jewellery Blog',
+        alt: 'BEADSBLISS Jewellery Blog',
       },
     ],
   },
@@ -80,7 +80,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
         <header className="text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#F5EBE0] border border-[#E8DEC8] rounded-full text-xs font-semibold text-[#B38548] uppercase tracking-widest">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>ARILHA JOURNAL</span>
+            <span>BEADSBLISS JOURNAL</span>
           </div>
           <h1 className="font-serif text-3xl sm:text-5xl font-medium text-neutral-900 tracking-tight leading-tight">
             Stories, Styling &amp; Jewellery Care
@@ -265,7 +265,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
 
                     <div className="pt-3 border-t border-neutral-100 flex items-center justify-between">
                       <span className="text-[11px] text-neutral-500">
-                        By {post.author?.name || 'ARILHA Editorial'}
+                        By {post.author?.name || 'BEADSBLISS Editorial'}
                       </span>
                       <Link
                         href={`/blog/${post.slug}`}

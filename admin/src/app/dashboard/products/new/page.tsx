@@ -75,7 +75,7 @@ export default function AddProductPage() {
     description: '',
     short_description: '',
     category_id: '',
-    brand: 'ARILHA',
+    brand: 'BEADSBLISS',
     gender: 'WOMEN',
     status: 'ACTIVE',
     is_featured: false,
@@ -394,7 +394,7 @@ export default function AddProductPage() {
         collection_ids: selectedCollectionIds,
         description: formData.description,
         short_description: formData.short_description,
-        brand: formData.brand || 'ARILHA',
+        brand: formData.brand || 'BEADSBLISS',
         gender: formData.gender as 'WOMEN',
         status: formData.status as 'ACTIVE',
         is_featured: formData.is_featured,
@@ -610,14 +610,14 @@ export default function AddProductPage() {
                   <span>New Arrival Badge</span>
                 </label>
 
-                <label className="flex items-center space-x-2 text-xs font-semibold text-neutral-700 cursor-pointer">
+                <label className="flex items-center space-x-2 text-xs font-semibold text-neutral-800 cursor-pointer p-2 rounded-lg border border-neutral-200 bg-neutral-50 hover:bg-neutral-100 transition-colors">
                   <input
                     type="checkbox"
                     checked={formData.is_featured}
                     onChange={(e) => setFormData((p) => ({ ...p, is_featured: e.target.checked }))}
-                    className="w-4 h-4 rounded text-black focus:ring-black"
+                    className="w-4 h-4 rounded text-[#B38548] focus:ring-[#B38548]"
                   />
-                  <span>Featured Collection</span>
+                  <span>Show in Featured Products Section (Homepage)</span>
                 </label>
 
                 <label className="flex items-center space-x-2 text-xs font-semibold text-neutral-700 cursor-pointer">

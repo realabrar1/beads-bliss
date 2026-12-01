@@ -12,7 +12,7 @@ export default function AnalyticsCollectionsPage() {
   const fetchCollections = async () => {
     setIsLoading(true);
     try {
-      const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.arilha.com/api/v1';
+      const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.beadsbliss.com/api/v1';
       const res = await fetch(`${apiBaseUrl}/admin/analytics/collections?range=${range}`);
       if (res.ok) {
         const json = await res.json();
@@ -25,7 +25,7 @@ export default function AnalyticsCollectionsPage() {
   };
 
   useEffect(() => {
-    document.title = 'Collection Analytics | ARILHA Admin';
+    document.title = 'Collection Analytics | BEADSBLISS Admin';
     fetchCollections();
   }, [range]);
 

@@ -11,17 +11,17 @@ import Image from 'next/image';
 
 export default function SettingsPage() {
   const [settings, setSettings] = useState<SystemSettings>({
-    store_name: 'ARILHA',
+    store_name: 'BEADSBLISS',
     store_logo: '',
-    store_email: 'arilha017@gmail.com',
+    store_email: 'info.beadsbliss@gmail.com',
     store_phone: '+91 98765 43210',
     store_address: 'India',
     store_currency: 'INR',
     currency_symbol: '₹',
     free_shipping_threshold: '1499',
     announcement_bar: 'Free Shipping on Orders above ₹1499 | COD Available',
-    default_meta_title: "ARILHA — Modern Indian Jewellery | Anti-Tarnish & Everyday Jewellery",
-    default_meta_description: 'Discover ARILHA by Irsa Khan — modern Indian jewellery designed for everyday wear, celebrations and every version of you.',
+    default_meta_title: "BEADSBLISS — Modern Indian Jewellery | Anti-Tarnish & Everyday Jewellery",
+    default_meta_description: 'Discover BeadsBliss — modern Indian jewellery designed for everyday wear, celebrations and every version of you.',
     social_instagram: 'https://instagram.com',
     social_facebook: 'https://facebook.com',
     social_whatsapp: 'https://wa.me/919876543210',
@@ -167,7 +167,6 @@ export default function SettingsPage() {
                     </span>
                   </div>
                   <span className="text-[9px] font-serif italic text-neutral-500 tracking-wider -mt-0.5">
-                    by Irsa Khan
                   </span>
                   <span className="text-[9px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full mt-1.5">
                     Default Typography Active
@@ -205,7 +204,7 @@ export default function SettingsPage() {
               <p className="text-[11px] text-neutral-400">
                 {settings.store_logo
                   ? 'Custom image uploaded. Click "Use Default Typography Logo" to reset to standard AR✦LHA logo.'
-                  : 'No custom image uploaded. Website is using the standard AR✦LHA by Irsa Khan typography logo.'}
+                  : 'No custom image uploaded. Website is using the standard AR✦LHA typography logo.'}
               </p>
             </div>
           </div>
@@ -376,13 +375,13 @@ export default function SettingsPage() {
             label="Instagram Profile URL"
             value={settings.social_instagram || ''}
             onChange={(e) => setSettings({ ...settings, social_instagram: e.target.value })}
-            placeholder="https://instagram.com/arilha"
+            placeholder="https://www.instagram.com/beadsblissofficial/"
           />
           <Input
             label="Facebook Page URL"
             value={settings.social_facebook || ''}
             onChange={(e) => setSettings({ ...settings, social_facebook: e.target.value })}
-            placeholder="https://facebook.com/arilha"
+            placeholder="https://facebook.com/beadsbliss"
           />
           <Input
             label="WhatsApp Link / Business Number"
@@ -394,19 +393,19 @@ export default function SettingsPage() {
             label="YouTube Channel URL"
             value={settings.social_youtube || ''}
             onChange={(e) => setSettings({ ...settings, social_youtube: e.target.value })}
-            placeholder="https://youtube.com/@arilha"
+            placeholder="https://youtube.com/@beadsbliss"
           />
           <Input
             label="Pinterest Profile URL"
             value={settings.social_pinterest || ''}
             onChange={(e) => setSettings({ ...settings, social_pinterest: e.target.value })}
-            placeholder="https://pinterest.com/arilha"
+            placeholder="https://pinterest.com/beadsbliss"
           />
           <Input
             label="Twitter / X Profile URL"
             value={settings.social_twitter || ''}
             onChange={(e) => setSettings({ ...settings, social_twitter: e.target.value })}
-            placeholder="https://x.com/arilha"
+            placeholder="https://x.com/beadsbliss"
           />
         </div>
       </Card>

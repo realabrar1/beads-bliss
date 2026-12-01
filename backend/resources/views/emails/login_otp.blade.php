@@ -1,7 +1,7 @@
 @extends('emails.layout')
 
 @section('content')
-<h2 class="h2-title">Arilha Login OTP</h2>
+<h2 class="h2-title">BeadsBliss Login OTP</h2>
 <p class="paragraph">
     Your verification code is:
 </p>
