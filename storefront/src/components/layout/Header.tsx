@@ -46,6 +46,18 @@ export const Header: React.FC = () => {
   const [collectionsDropdownOpen, setCollectionsDropdownOpen] = useState(false);
 
   const searchRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!isSearchOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsSearchOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isSearchOpen]);
 
   useEffect(() => {
     setIsMounted(true);
@@ -226,8 +238,8 @@ export const Header: React.FC = () => {
             <Link
               href="/"
               className={`px-4 py-1.5 rounded-full text-xs font-sans font-medium transition-all duration-200 ${isHomeActive
-                  ? 'bg-[#EFE7DA] text-[#2D241E] shadow-2xs'
-                  : 'text-[#5C4D3F] hover:text-[#2D241E] hover:bg-[#F5EFE6]'
+                ? 'bg-[#EFE7DA] text-[#2D241E] shadow-2xs'
+                : 'text-[#5C4D3F] hover:text-[#2D241E] hover:bg-[#F5EFE6]'
                 }`}
             >
               Home
@@ -369,9 +381,21 @@ export const Header: React.FC = () => {
 
             {/* Search Trigger */}
             <button
-              onClick={() => setIsSearchOpen(true)}
+              onClick={() => {
+                setIsSearchOpen((prev) => {
+                  const next = !prev;
+                  if (next) {
+                    setTimeout(() => searchInputRef.current?.focus(), 60);
+                  }
+                  return next;
+                });
+              }}
               aria-label="Search store"
-              className="p-2 text-[#2D241E] hover:text-[#A57426] hover:bg-[#F3ECE2] rounded-full transition-colors"
+              aria-expanded={isSearchOpen}
+              className={`p-2 rounded-full transition-colors cursor-pointer ${isSearchOpen
+                  ? 'text-[#A57426] bg-[#F3ECE2]'
+                  : 'text-[#2D241E] hover:text-[#A57426] hover:bg-[#F3ECE2]'
+                }`}
             >
               <Search className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
             </button>
@@ -415,56 +439,74 @@ export const Header: React.FC = () => {
 
         </div>
 
-        {/* Floating Quick Search Overlay Modal */}
-        {isSearchOpen && (
-          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-start justify-center pt-20 px-4">
-            <div
-              ref={searchRef}
-              className="w-full max-w-xl bg-[#FAF6F0] rounded-3xl p-5 shadow-2xl border border-[#E9DFCF] space-y-4"
+        {/* Floating Search Bar Overlay Directly Below Main Navbar (Zero Layout Shift) */}
+        <div
+          ref={searchRef}
+          aria-hidden={!isSearchOpen}
+          className={`absolute left-0 right-0 top-full z-50 px-4 pt-2.5 transition-all duration-200 ease-out pointer-events-none ${
+            isSearchOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
+          }`}
+        >
+          <div
+            className={`max-w-[700px] w-full mx-auto relative ${
+              isSearchOpen ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
+          >
+            <form
+              onSubmit={handleSearchSubmit}
+              className="relative flex items-center gap-2 bg-[#FAF6F0]/95 backdrop-blur-md rounded-full px-3 py-1.5 border border-[#E9DFCF] shadow-lg"
             >
-              <div className="flex items-center justify-between pb-2 border-b border-[#E9DFCF]">
-                <span className="font-serif text-sm font-medium text-[#2B231D]">Search BeadsBliss</span>
-                <button
-                  onClick={() => setIsSearchOpen(false)}
-                  className="p-1 rounded-full text-[#5C4D3F] hover:bg-[#F3ECE2]"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              <form onSubmit={handleSearchSubmit} className="relative">
+              <div className="relative flex-1 flex items-center">
+                <Search className="w-4 h-4 text-[#A57426] ml-2 shrink-0" />
                 <input
+                  ref={searchInputRef}
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search by necklace, earrings, Kundan, pearl..."
-                  autoFocus
-                  className="w-full pl-4 pr-10 py-3 bg-white rounded-full text-xs text-[#2B231D] border border-[#E9DFCF] focus:outline-none focus:border-[#A57426]"
+                  tabIndex={isSearchOpen ? 0 : -1}
+                  className="w-full px-3 py-1.5 bg-transparent text-xs sm:text-sm text-[#2B231D] placeholder:text-[#8C7A6B] focus:outline-none"
                 />
-                <button type="submit" className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-[#8C7A6B]">
-                  <Search className="w-4 h-4" />
-                </button>
-              </form>
+              </div>
 
-              {/* Suggestions */}
-              {suggestions.length > 0 && (
-                <div className="space-y-1.5 max-h-60 overflow-y-auto">
-                  {suggestions.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => handleSelectSuggestion(item.slug)}
-                      className="w-full text-left p-2 hover:bg-white rounded-xl flex items-center justify-between transition-colors text-xs text-[#2B231D]"
-                    >
-                      <span className="font-medium">{item.name}</span>
-                      <span className="font-bold text-[#A57426]">₹{Number(item.price).toLocaleString('en-IN')}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+              <button
+                type="submit"
+                aria-label="Submit search"
+                tabIndex={isSearchOpen ? 0 : -1}
+                className="px-3.5 py-1.5 rounded-full bg-[#A57426] hover:bg-[#8E621E] text-white text-xs font-medium transition-colors cursor-pointer shrink-0"
+              >
+                Search
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsSearchOpen(false)}
+                aria-label="Close search"
+                tabIndex={isSearchOpen ? 0 : -1}
+                className="p-1.5 rounded-full text-[#5C4D3F] hover:bg-[#EFE5D5] transition-colors cursor-pointer shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </form>
+
+            {/* Live Search Suggestions Dropdown */}
+            {isSearchOpen && suggestions.length > 0 && (
+              <div className="absolute left-0 right-0 top-full mt-2 bg-[#FAF6F0] rounded-2xl border border-[#E9DFCF] shadow-xl p-2 space-y-1 max-h-64 overflow-y-auto z-50">
+                {suggestions.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleSelectSuggestion(item.slug)}
+                    className="w-full text-left px-3.5 py-2 hover:bg-white rounded-xl flex items-center justify-between transition-colors text-xs text-[#2B231D] cursor-pointer"
+                  >
+                    <span className="font-medium">{item.name}</span>
+                    <span className="font-bold text-[#A57426]">₹{Number(item.price).toLocaleString('en-IN')}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
-        )}
+        </div>
       </header>
 
       {/* Slide-out Drawers */}
