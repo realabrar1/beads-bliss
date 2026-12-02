@@ -104,9 +104,9 @@ function ShopPageContent() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8 min-h-[80vh]">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-2 pb-8 sm:py-8 space-y-3 sm:space-y-8 min-h-[80vh]">
       {/* Header Banner */}
-      <div className="border-b border-neutral-200 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="border-b border-neutral-200 pb-3 sm:pb-6 flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
         <div>
           <span className="text-[10px] font-black uppercase tracking-widest text-[#B38548] flex items-center gap-1">
             <Sparkles className="w-3 h-3 text-[#B38548]" />
@@ -143,16 +143,15 @@ function ShopPageContent() {
       </div>
 
       {/* Filter Tabs & Sort Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-2 border-b border-neutral-100">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pt-0 pb-2 sm:py-2 border-b border-neutral-100">
         {/* Category Filter Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 no-scrollbar">
           <button
             onClick={() => handleCategorySelect('')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors ${
-              categorySlug === ''
+            className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors ${categorySlug === ''
                 ? 'bg-black text-white'
                 : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
-            }`}
+              }`}
           >
             {t('shop.all_categories', 'All Products')}
           </button>
@@ -160,11 +159,10 @@ function ShopPageContent() {
             <button
               key={cat.id}
               onClick={() => handleCategorySelect(cat.slug)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors ${
-                categorySlug === cat.slug
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors ${categorySlug === cat.slug
                   ? 'bg-black text-white'
                   : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
-              }`}
+                }`}
             >
               {tCategory(cat.name)}
             </button>
@@ -209,9 +207,6 @@ function ShopPageContent() {
         </div>
       ) : products.length > 0 ? (
         <div className="space-y-4">
-          <p className="text-xs font-bold text-neutral-500">
-            {t('shop.showing_items', `Showing ${products.length} products`).replace('{count}', String(products.length))}
-          </p>
           <ProductGrid products={products} />
         </div>
       ) : (

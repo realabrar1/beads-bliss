@@ -138,12 +138,6 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ user, onNavigate }) 
       permission: 'coupons.view',
     },
     {
-      title: 'Free Gifts Offer',
-      href: '/dashboard/offers/free-gifts',
-      icon: <Sparkles className="w-4 h-4 text-[#B38548]" />,
-      badge: 'Offer Rule',
-    },
-    {
       title: 'Product Bundles',
       href: '/dashboard/bundles',
       icon: <Boxes className="w-4 h-4 text-[#B38548]" />,

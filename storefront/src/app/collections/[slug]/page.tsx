@@ -143,48 +143,16 @@ export default async function CollectionDetailPage({ params, searchParams }: Col
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
       />
 
-      {/* Breadcrumb Navigation */}
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 text-xs text-neutral-500 flex items-center space-x-2">
-        <Link href="/" className="hover:text-neutral-900 transition-colors">
-          Home
-        </Link>
-        <span>&gt;</span>
-        <Link href="/collections" className="hover:text-neutral-900 transition-colors">
-          Collections
-        </Link>
-        <span>&gt;</span>
-        <span className="font-bold text-neutral-900">{collection.name}</span>
-      </nav>
-
-      {/* Collection Hero Header (100% Full Width) */}
-      <section className="w-full -mt-4">
-        <div className="relative w-full bg-neutral-950 text-white min-h-[260px] sm:min-h-[360px] flex items-center py-10 sm:py-16 border-b border-[#E8DEC8] overflow-hidden">
-          <Image
-            src={bannerImage}
-            alt={collection.name}
-            fill
-            className="object-cover opacity-50"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-neutral-950/90 via-neutral-950/60 to-transparent" />
-
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full space-y-3">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-[10px] font-mono font-bold tracking-[0.2em] uppercase text-[#D4A86A]">
-              <Layers className="w-3 h-3 text-[#D4A86A]" />
-              <span>COLLECTION • {collection.product_count ?? products.length} ITEMS</span>
-            </div>
-
-            <h1 className="font-serif text-3xl sm:text-5xl font-medium tracking-tight uppercase">
-              {collection.name}
-            </h1>
-
-            {collection.description && (
-              <p className="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed max-w-2xl">
-                {collection.description}
-              </p>
-            )}
-          </div>
-        </div>
+      {/* Clean Collection Title & Description (No Banner or Item Count Pill) */}
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-2 pt-4">
+        <h1 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight uppercase text-[#2B231D]">
+          {collection.name}
+        </h1>
+        {collection.description && (
+          <p className="text-xs sm:text-sm text-[#5C4D3F] leading-relaxed">
+            {collection.description}
+          </p>
+        )}
       </section>
 
       {/* Collection Controls Bar (Sorting & Search Filters) */}

@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
       p.slug?.includes(slug) ||
       slug.includes(p.slug) ||
       p.name?.toLowerCase().includes(slug.replace(/-/g, ' ').toLowerCase())
-    ) || allProductsRes.data?.[0];
+    );
   }
 
   if (!product) {
@@ -84,7 +84,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       p.slug?.includes(slug) ||
       slug.includes(p.slug) ||
       p.name?.toLowerCase().includes(slug.replace(/-/g, ' ').toLowerCase())
-    ) || allProductsRes.data?.[0];
+    );
   }
 
   const breadcrumbs = [

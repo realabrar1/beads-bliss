@@ -10,6 +10,7 @@ import { SpiritualCollectionsSection } from '@/components/home/SpiritualCollecti
 import { HealingBannerSection } from '@/components/home/HealingBannerSection';
 import { FeaturedProductsSection } from '@/components/home/FeaturedProductsSection';
 import { LifestyleCarousel } from '@/components/home/LifestyleCarousel';
+import { WatchAndShopSection } from '@/components/home/WatchAndShopSection';
 import { CustomerReviewsSection } from '@/components/home/CustomerReviewsSection';
 import { NewsletterSection } from '@/components/home/NewsletterSection';
 
@@ -52,7 +53,10 @@ export default async function HomePage() {
       {/* 10. For Every You Section (Curated Lifestyle Occasion Carousel) */}
       <LifestyleCarousel />
 
-      {/* 11. Customer Reviews / Google Reviews (4.8/5 Rating & Verified Testimonials) */}
+      {/* 11. Watch & Shop Reels Section */}
+      <WatchAndShopSection />
+
+      {/* 12. Customer Reviews / Google Reviews (4.8/5 Rating & Verified Testimonials) */}
       <CustomerReviewsSection />
 
       {/* 10. Newsletter Subscription (Join Our Jewellery Journey) */}

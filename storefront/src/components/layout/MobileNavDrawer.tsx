@@ -46,7 +46,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
           {/* Top Drawer Header */}
           <div className="p-4 border-b border-[#EFE7DC] flex items-center justify-between bg-white/70">
             <Link href={getLocalizedPath('/')} onClick={onClose}>
-              <BrandLogo size="sm" />
+              <BrandLogo size="sm" href="" />
             </Link>
             <button
               onClick={onClose}

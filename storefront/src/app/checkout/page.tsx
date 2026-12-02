@@ -65,9 +65,6 @@ export default function CheckoutPage() {
   const [codShippingFee, setCodShippingFee] = useState<number>(100);
   const [prepaidShippingFee, setPrepaidShippingFee] = useState<number>(50);
 
-  // Free Gift State
-  const [selectedFreeGiftId, setSelectedFreeGiftId] = useState<number | null>(null);
-
   // Coupon
   const [couponCode, setCouponCode] = useState('');
   const [applyingCoupon, setApplyingCoupon] = useState(false);
@@ -80,22 +77,17 @@ export default function CheckoutPage() {
   const [placingOrder, setPlacingOrder] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
-  // Recalculate summary on server whenever paymentOption, couponCode, or selectedFreeGiftId changes
+  // Recalculate summary on server whenever paymentOption or couponCode changes
   const recalculateSummary = async (
     payOpt: 'UPI' | 'CARD' | 'NETBANKING' | 'COD' = paymentOption,
-    giftId: number | null = selectedFreeGiftId,
     code: string = couponCode
   ) => {
     try {
-      const res = await checkoutService.getSummary(code, selectedMethodId ?? undefined, payOpt, giftId ?? undefined);
+      const res = await checkoutService.getSummary(code, selectedMethodId ?? undefined, payOpt);
       if (res.success && res.data) {
         setCart(res.data);
         if (res.data.shipping?.cod_fee !== undefined) setCodShippingFee(Number(res.data.shipping.cod_fee));
         if (res.data.shipping?.prepaid_fee !== undefined) setPrepaidShippingFee(Number(res.data.shipping.prepaid_fee));
-        if (res.data.free_gift && !res.data.free_gift.eligible) {
-          // Clear free gift selection if no longer eligible
-          setSelectedFreeGiftId(null);
-        }
       }
     } catch {
       // Ignore background recalculation errors
@@ -184,18 +176,7 @@ export default function CheckoutPage() {
   // Handle Payment Method Switch & Recalculate
   const handlePaymentOptionChange = (newMethod: 'UPI' | 'CARD' | 'NETBANKING' | 'COD') => {
     setPaymentOption(newMethod);
-    let nextGiftId = selectedFreeGiftId;
-    if (cart && (cart.subtotal || 0) < 899) {
-      nextGiftId = null;
-      setSelectedFreeGiftId(null);
-    }
-    recalculateSummary(newMethod, nextGiftId);
-  };
-
-  const handleFreeGiftSelect = (productId: number) => {
-    const nextId = selectedFreeGiftId === productId ? null : productId;
-    setSelectedFreeGiftId(nextId);
-    recalculateSummary(paymentOption, nextId);
+    recalculateSummary(newMethod);
   };
 
   const handleApplyCoupon = async (e: React.FormEvent) => {
@@ -204,7 +185,7 @@ export default function CheckoutPage() {
 
     setApplyingCoupon(true);
     setCouponMsg(null);
-    const res = await checkoutService.getSummary(couponCode.trim(), selectedMethodId ?? undefined, paymentOption, selectedFreeGiftId ?? undefined);
+    const res = await checkoutService.getSummary(couponCode.trim(), selectedMethodId ?? undefined, paymentOption);
     setApplyingCoupon(false);
 
     if (res.success && res.data) {
@@ -275,7 +256,6 @@ export default function CheckoutPage() {
         shipping_method_id: selectedMethodId ?? undefined,
         coupon_code: couponCode,
         payment_method: paymentOption,
-        free_gift_product_id: selectedFreeGiftId ?? undefined,
       });
 
       if (!orderRes.success || !orderRes.data) {
@@ -413,10 +393,6 @@ export default function CheckoutPage() {
     );
   }
 
-  const freeGiftInfo = cart.free_gift;
-  const isFreeGiftEligible = freeGiftInfo?.eligible ?? (cart.subtotal >= 899);
-  const giftOptions = freeGiftInfo?.options || [];
-  const selectedGiftObj = giftOptions.find((g) => g.product_id === selectedFreeGiftId);
   const finalTotalAmount = cart.total || cart.subtotal || 0;
   const currentCodFee = cart?.shipping?.cod_fee ?? codShippingFee;
   const currentPrepaidFee = cart?.shipping?.prepaid_fee ?? prepaidShippingFee;
@@ -443,7 +419,7 @@ export default function CheckoutPage() {
               <div className="w-9 h-9 rounded-full bg-white border-2 border-[#B38548] text-[#B38548] font-bold text-xs flex items-center justify-center">
                 2
               </div>
-              <span className="text-[11px] font-semibold text-neutral-600">{t('checkout.payment_method', 'Payment & Free Gift')}</span>
+              <span className="text-[11px] font-semibold text-neutral-600">{t('checkout.payment_method', 'Payment Method')}</span>
             </div>
             <div className="h-0.5 bg-[#EFE6D8] w-12 sm:w-20 -mt-5"></div>
             <div className="flex flex-col items-center space-y-1">
@@ -560,30 +536,6 @@ export default function CheckoutPage() {
                       );
                     })}
                   </div>
-
-                  {/* Selected Free Gift Line Item */}
-                  {selectedGiftObj && (
-                    <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3.5 flex gap-3.5 items-center">
-                      <div className="relative w-16 h-20 bg-white rounded-xl overflow-hidden shrink-0 border border-amber-300">
-                        <img
-                          src={selectedGiftObj.image_url}
-                          alt={selectedGiftObj.title}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <div className="flex-1 text-xs space-y-0.5">
-                        <span className="px-2 py-0.5 bg-amber-700 text-white font-bold text-[9px] uppercase tracking-wider rounded-md">
-                          🎁 FREE GIFT INCLUDED
-                        </span>
-                        <h4 className="font-bold text-neutral-900 leading-snug mt-1">{selectedGiftObj.title}</h4>
-                        <p className="text-[10px] text-neutral-600">Qty: 1 • Size: Free Size</p>
-                      </div>
-                      <div className="text-right shrink-0">
-                        <span className="font-bold text-xs text-emerald-700 block">FREE (₹0)</span>
-                        <span className="text-[10px] text-neutral-400 line-through">₹{selectedGiftObj.reference_price}</span>
-                      </div>
-                    </div>
-                  )}
                 </div>
               )}
             </div>
@@ -760,11 +712,6 @@ export default function CheckoutPage() {
                           <span className="text-[11px] text-neutral-500">Google Pay, PhonePe, Paytm, BHIM</span>
                         </div>
                       </div>
-                      {isFreeGiftEligible && (
-                        <div className="flex items-center space-x-1 font-bold text-[10px] text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
-                          🎁 Free Gift Eligible
-                        </div>
-                      )}
                     </div>
                   </label>
                 )}
@@ -791,11 +738,6 @@ export default function CheckoutPage() {
                           <span className="text-[11px] text-neutral-500">UPI, Credit/Debit Cards, NetBanking (Visa, Mastercard, RuPay)</span>
                         </div>
                       </div>
-                      {isFreeGiftEligible && (
-                        <div className="flex items-center space-x-1 font-bold text-[10px] text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
-                          🎁 Free Gift Eligible
-                        </div>
-                      )}
                     </div>
                   </label>
                 )}
@@ -822,11 +764,6 @@ export default function CheckoutPage() {
                           <span className="text-[11px] text-neutral-500">Pay when delivered to your address</span>
                         </div>
                       </div>
-                      {isFreeGiftEligible && (
-                        <span className="text-[10px] text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full font-bold">
-                          🎁 Free Gift Unlocked
-                        </span>
-                      )}
                     </div>
                   </label>
                 )}
@@ -839,105 +776,7 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            {/* 4. FREE GIFT SELECTION SECTION */}
-            <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#EFE6D8] shadow-2xs space-y-4">
-              <div className="flex items-center justify-between border-b border-[#F5EDE0] pb-3">
-                <div className="flex items-center space-x-2">
-                  <Gift className="w-5 h-5 text-[#B38548]" />
-                  <h2 className="font-bold text-xs uppercase tracking-wider text-neutral-900">
-                    4. FREE GIFT OFFER
-                  </h2>
-                </div>
-                {selectedFreeGiftId && isFreeGiftEligible ? (
-                  <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full flex items-center gap-1">
-                    <Check className="w-3.5 h-3.5" /> Gift Selected (₹0)
-                  </span>
-                ) : null}
-              </div>
-
-              {/* Free Gift Banner based on ₹899 threshold */}
-              {isFreeGiftEligible ? (
-                <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/80 rounded-2xl p-4 text-xs space-y-1">
-                  <div className="font-bold text-amber-900 text-sm flex items-center gap-1.5">
-                    <span>🎁</span>
-                    <span>Free Gift Eligible</span>
-                  </div>
-                  <p className="text-amber-800 text-[11px]">
-                    Your order qualifies for a free gift! Select 1 complimentary item below.
-                  </p>
-                </div>
-              ) : (
-                <div className="bg-[#FAF4EB] border border-[#EFE6D8] rounded-2xl p-4 text-xs space-y-1 text-neutral-800">
-                  <div className="font-bold flex items-center gap-1.5 text-[#B38548]">
-                    <Gift className="w-4 h-4 text-[#B38548]" />
-                    <span>Free gift eligibility starts at ₹899.</span>
-                  </div>
-                  <p className="text-[11px] text-neutral-600">
-                    Your current subtotal is ₹{cart.subtotal.toLocaleString('en-IN')}. Add ₹{Math.max(0, 899 - cart.subtotal).toLocaleString('en-IN')} more to unlock your complimentary free gift.
-                  </p>
-                </div>
-              )}
-
-              {/* Free Gift Options Grid */}
-              {isFreeGiftEligible && giftOptions.length > 0 ? (
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                  {giftOptions.map((gift) => {
-                    const isSelected = selectedFreeGiftId === gift.product_id;
-                    return (
-                      <div
-                        key={gift.gift_id || gift.product_id}
-                        onClick={() => handleFreeGiftSelect(gift.product_id)}
-                        className={`relative rounded-2xl border p-3 cursor-pointer transition-all flex flex-col justify-between ${
-                          isSelected
-                            ? 'border-[#B38548] bg-[#FAF4EB] ring-2 ring-[#B38548] shadow-md'
-                            : 'border-[#EFE6D8] hover:border-[#B38548] bg-white'
-                        }`}
-                      >
-                        {isSelected && (
-                          <div className="absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-[#B38548] text-white flex items-center justify-center shadow-xs">
-                            <Check className="w-3.5 h-3.5" />
-                          </div>
-                        )}
-
-                        <div className="space-y-2">
-                          <div className="relative w-full h-24 rounded-xl bg-neutral-100 overflow-hidden border border-[#EFE6D8]">
-                            <img
-                              src={gift.image_url}
-                              alt={gift.title}
-                              className="w-full h-full object-cover"
-                            />
-                          </div>
-                          <div>
-                            <h4 className="font-bold text-xs text-neutral-900 line-clamp-1">{gift.title}</h4>
-                            <div className="flex items-center space-x-1.5 mt-0.5">
-                              <span className="font-bold text-xs text-emerald-700">FREE (₹0)</span>
-                              <span className="text-[10px] text-neutral-400 line-through">₹{gift.reference_price}</span>
-                            </div>
-                          </div>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleFreeGiftSelect(gift.product_id);
-                          }}
-                          className={`mt-3 w-full py-1.5 rounded-lg text-[11px] font-bold transition-colors ${
-                            isSelected
-                              ? 'bg-[#B38548] text-white'
-                              : 'bg-[#FDFBF7] text-neutral-800 border border-[#E8DEC8] hover:bg-[#B38548] hover:text-white'
-                          }`}
-                        >
-                          {isSelected ? '✓ Selected' : 'Select Gift'}
-                        </button>
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : null}
-            </div>
-
-            {/* 5. SUBMIT ORDER BUTTON */}
+            {/* 4. SUBMIT ORDER BUTTON */}
             <div className="pt-2 space-y-2">
               <button
                 onClick={handlePlaceOrder}
@@ -1002,26 +841,6 @@ export default function CheckoutPage() {
                   </div>
                 ))}
 
-                {selectedGiftObj && (
-                  <div className="flex space-x-3 items-center pt-3 border-t border-amber-200 bg-amber-50/50 p-2 rounded-xl">
-                    <div className="relative w-12 h-14 bg-white rounded-lg overflow-hidden shrink-0 border border-amber-300">
-                      <img
-                        src={selectedGiftObj.image_url}
-                        alt={selectedGiftObj.title}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="flex-1 text-xs">
-                      <span className="px-1.5 py-0.5 bg-amber-600 text-white font-bold text-[9px] rounded">FREE GIFT</span>
-                      <h3 className="font-bold text-neutral-900 line-clamp-1 mt-0.5">{selectedGiftObj.title}</h3>
-                      <p className="text-[10px] text-neutral-500">Qty: 1</p>
-                    </div>
-                    <div className="text-right">
-                      <span className="font-bold text-xs text-emerald-700">FREE</span>
-                      <p className="text-[9px] text-neutral-400 line-through">₹{selectedGiftObj.reference_price}</p>
-                    </div>
-                  </div>
-                )}
               </div>
 
               {/* Price Breakdown */}
@@ -1096,7 +915,7 @@ export default function CheckoutPage() {
         </div>
 
         {/* Trust Badges Footer */}
-        <div className="bg-[#FAF4EB] border border-[#EFE6D8] rounded-3xl p-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-xs text-neutral-800">
+        <div className="p-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-xs text-neutral-800">
           <div className="flex flex-col items-center space-y-1">
             <Award className="w-5 h-5 text-[#B38548]" />
             <span className="font-bold">Anti-Tarnish Guarantee</span>

@@ -56,14 +56,14 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
       {/* Backdrop */}
-      <div 
+      <div
         className="absolute inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
         onClick={onClose}
       />
 
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
         <div className="w-screen max-w-md sm:max-w-lg md:max-w-xl lg:max-w-xl bg-white shadow-2xl flex flex-col justify-between">
-          
+
           {/* Header */}
           <div className="p-4 sm:p-5 border-b border-gray-100 flex items-center justify-between bg-rose-50/50">
             <div className="flex items-center gap-2">
@@ -82,41 +82,6 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
               <X className="w-5 h-5 md:w-6 md:h-6" />
             </button>
           </div>
-
-          {/* Dynamic Free Gift & Free Shipping Progress Bar */}
-          {cart && (
-            <div className="bg-[#FAF4EB] px-4 sm:px-5 py-3 border-b border-[#EFE6D8] text-xs text-neutral-900 space-y-2">
-              {/* Free Gift Progress Bar */}
-              {(() => {
-                const giftThreshold = cart.free_gift?.threshold || 899;
-                const subtotal = cart.subtotal || 0;
-                const giftProgress = Math.min(100, Math.round((subtotal / giftThreshold) * 100));
-                const remainingForGift = Math.max(0, giftThreshold - subtotal);
-
-                return (
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between font-medium text-[11px]">
-                      <div className="flex items-center gap-1">
-                        <span className="text-sm">🎁</span>
-                        {remainingForGift > 0 ? (
-                          <span>Add <strong className="text-[#B38548] font-bold">₹{remainingForGift.toFixed(0)}</strong> more to unlock your <strong className="font-bold uppercase text-[#B38548]">FREE GIFT</strong></span>
-                        ) : (
-                          <span className="text-emerald-700 font-bold">🎉 FREE GIFT UNLOCKED — Choose your gift at checkout!</span>
-                        )}
-                      </div>
-                      <span className="font-mono font-bold text-[10px] text-neutral-600">₹{subtotal.toFixed(0)} / ₹{giftThreshold.toFixed(0)}</span>
-                    </div>
-                    <div className="w-full bg-[#EFE6D8] rounded-full h-2 overflow-hidden">
-                      <div 
-                        className={`h-full transition-all duration-500 rounded-full ${remainingForGift === 0 ? 'bg-emerald-600' : 'bg-[#B38548]'}`}
-                        style={{ width: `${giftProgress}%` }}
-                      />
-                    </div>
-                  </div>
-                );
-              })()}
-            </div>
-          )}
 
           {/* Cart Item List */}
           <div className="flex-1 overflow-y-auto p-4 sm:p-5 divide-y divide-gray-100">

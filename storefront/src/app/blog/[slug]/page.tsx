@@ -157,23 +157,6 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
       )}
 
       <div className="max-w-4xl mx-auto space-y-8 sm:space-y-12">
-        
-        {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="text-xs text-neutral-500 flex items-center flex-wrap gap-1.5 border-b border-[#EFE6D8] pb-4">
-          <Link href="/" className="hover:text-[#B38548] transition-colors">Home</Link>
-          <ChevronRight className="w-3 h-3 text-neutral-400" />
-          <Link href="/blog" className="hover:text-[#B38548] transition-colors">Blog</Link>
-          {post.category && (
-            <>
-              <ChevronRight className="w-3 h-3 text-neutral-400" />
-              <Link href={`/blog?category=${post.category.slug}`} className="hover:text-[#B38548] transition-colors">
-                {post.category.name}
-              </Link>
-            </>
-          )}
-          <ChevronRight className="w-3 h-3 text-neutral-400" />
-          <span className="text-neutral-800 font-medium truncate max-w-[200px] sm:max-w-xs">{post.title}</span>
-        </nav>
 
         {/* Article Header */}
         <header className="space-y-6">

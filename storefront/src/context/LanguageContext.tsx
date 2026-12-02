@@ -19,8 +19,6 @@ export interface LanguageOption {
 
 export const SUPPORTED_LANGUAGES: LanguageOption[] = [
   { code: 'en', name: 'English', nativeName: 'English', flag: '🌐' },
-  { code: 'kn', name: 'Kannada', nativeName: 'ಕನ್ನಡ', flag: '🌐' },
-  { code: 'ml', name: 'Malayalam', nativeName: 'മലയാളം', flag: '🌐' },
 ];
 
 const dictionaries: Record<Language, any> = {
@@ -59,47 +57,28 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return null;
   }, []);
 
-  // Initialize language state from URL parameter ?lang= -> localStorage -> default 'en'
+  // Always use English ('en') across the storefront
   useEffect(() => {
     setIsMounted(true);
     try {
-      let initialLang: Language = 'en';
-
-      if (typeof window !== 'undefined') {
-        const searchParams = new URLSearchParams(window.location.search);
-        const urlLang = searchParams.get('lang') as Language;
-        if (urlLang && (urlLang === 'en' || urlLang === 'kn' || urlLang === 'ml')) {
-          initialLang = urlLang;
-        } else {
-          const stored = localStorage.getItem(STORAGE_KEY) as Language;
-          if (stored && (stored === 'en' || stored === 'kn' || stored === 'ml')) {
-            initialLang = stored;
-          }
-        }
-      }
-
-      setLanguageState(initialLang);
-      localStorage.setItem(STORAGE_KEY, initialLang);
-      document.cookie = `${STORAGE_KEY}=${initialLang}; path=/; max-age=31536000; SameSite=Lax`;
-      document.documentElement.lang = initialLang;
+      setLanguageState('en');
+      localStorage.setItem(STORAGE_KEY, 'en');
+      document.cookie = `${STORAGE_KEY}=en; path=/; max-age=31536000; SameSite=Lax`;
+      document.documentElement.lang = 'en';
     } catch {}
   }, []);
 
-  // Handle explicit language change by user
-  const setLanguage = useCallback((newLang: Language) => {
-    setLanguageState(newLang);
+  // Handle explicit language change by user (locked to English)
+  const setLanguage = useCallback((_newLang: Language) => {
+    setLanguageState('en');
     try {
-      localStorage.setItem(STORAGE_KEY, newLang);
-      document.cookie = `${STORAGE_KEY}=${newLang}; path=/; max-age=31536000; SameSite=Lax`;
-      document.documentElement.lang = newLang;
+      localStorage.setItem(STORAGE_KEY, 'en');
+      document.cookie = `${STORAGE_KEY}=en; path=/; max-age=31536000; SameSite=Lax`;
+      document.documentElement.lang = 'en';
 
       if (typeof window !== 'undefined') {
         const url = new URL(window.location.href);
-        if (newLang === 'en') {
-          url.searchParams.delete('lang');
-        } else {
-          url.searchParams.set('lang', newLang);
-        }
+        url.searchParams.delete('lang');
         window.history.replaceState({}, '', url.toString());
         window.dispatchEvent(new Event('beadsbliss-language-changed'));
       }

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -10,12 +10,19 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
+  ChevronDown,
   Volume2,
   VolumeX,
   Heart,
-  ExternalLink
+  Share2,
+  MapPin,
+  ExternalLink,
+  CheckCircle2,
+  Play
 } from 'lucide-react';
-import { cartService } from '@/services/cartService';
+import { wishlistService } from '@/services/wishlistService';
+import type { Product } from '@/types';
 
 interface ReelItem {
   id: number;
@@ -23,11 +30,10 @@ interface ReelItem {
   views: string;
   duration: string;
   image: string;
-  videoUrl?: string;
+  videoUrl: string;
   productName: string;
   price: number;
   productSlug: string;
-  tagPosition: { top: string; left: string };
 }
 
 const reels: ReelItem[] = [
@@ -41,7 +47,6 @@ const reels: ReelItem[] = [
     productName: 'Green Stone Royal Necklace',
     price: 5499,
     productSlug: 'green-stone-necklace',
-    tagPosition: { top: '55%', left: '50%' }
   },
   {
     id: 2,
@@ -53,7 +58,6 @@ const reels: ReelItem[] = [
     productName: 'Handcrafted Kundan Jhumkas',
     price: 2499,
     productSlug: 'handcrafted-kundan-jhumkas',
-    tagPosition: { top: '45%', left: '48%' }
   },
   {
     id: 3,
@@ -65,7 +69,6 @@ const reels: ReelItem[] = [
     productName: 'Traditional Temple Haram',
     price: 6999,
     productSlug: 'traditional-haram',
-    tagPosition: { top: '60%', left: '50%' }
   },
   {
     id: 4,
@@ -77,7 +80,6 @@ const reels: ReelItem[] = [
     productName: 'Beaded Charm Bracelet',
     price: 1499,
     productSlug: 'beaded-charm-collection',
-    tagPosition: { top: '50%', left: '52%' }
   },
   {
     id: 5,
@@ -89,7 +91,6 @@ const reels: ReelItem[] = [
     productName: 'Pearl Layered Necklace',
     price: 5499,
     productSlug: 'pearl-layered-necklace',
-    tagPosition: { top: '52%', left: '50%' }
   },
   {
     id: 6,
@@ -101,23 +102,66 @@ const reels: ReelItem[] = [
     productName: 'Pink Meenakari Earrings',
     price: 1899,
     productSlug: 'elegant-earrings',
-    tagPosition: { top: '48%', left: '50%' }
   },
 ];
 
+function toWishlistProduct(reel: ReelItem): Product {
+  return {
+    id: 9000 + reel.id,
+    category_id: 1,
+    name: reel.productName,
+    slug: reel.productSlug,
+    sku: `REEL-${reel.id}`,
+    description: reel.title,
+    short_description: reel.title,
+    brand: 'BeadsBliss',
+    gender: 'WOMEN',
+    status: 'ACTIVE',
+    price: reel.price,
+    is_featured: true,
+    is_new: false,
+    is_best_seller: false,
+    images: [{ id: reel.id, product_id: 9000 + reel.id, image_url: reel.image, is_primary: true, sort_order: 0 }],
+  };
+}
+
 export const WatchAndShopSection: React.FC = () => {
-  const [activeReel, setActiveReel] = useState<ReelItem | null>(null);
-  const [isPlaying, setIsPlaying] = useState<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [currentVisibleIndex, setCurrentVisibleIndex] = useState<number>(0);
   const [isMuted, setIsMuted] = useState(true);
-  const [hoveredTag, setHoveredTag] = useState<number | null>(null);
+  const [pausedMap, setPausedMap] = useState<Record<number, boolean>>({});
   const [isAutoScrolling, setIsAutoScrolling] = useState(true);
+  const [wishlistedIds, setWishlistedIds] = useState<number[]>([]);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const scrollRef = useRef<HTMLDivElement>(null);
-  const modalVideoRef = useRef<HTMLVideoElement>(null);
+  const feedRef = useRef<HTMLDivElement>(null);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Auto carousel scroll with user pause detection
+  const showToast = useCallback((msg: string) => {
+    setToastMessage(msg);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToastMessage(null), 2400);
+  }, []);
+
+  // Sync wishlist state on mount and updates
   useEffect(() => {
-    if (!isAutoScrolling) return;
+    const syncWishlist = () => {
+      const items = wishlistService.getWishlist();
+      setWishlistedIds(items.map((p) => p.id));
+    };
+    syncWishlist();
+    window.addEventListener('beadsbliss-wishlist-updated', syncWishlist);
+    return () => {
+      window.removeEventListener('beadsbliss-wishlist-updated', syncWishlist);
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  // Auto horizontal carousel scroll with user pause detection
+  useEffect(() => {
+    if (!isAutoScrolling || activeIndex !== null) return;
 
     const interval = setInterval(() => {
       if (scrollRef.current) {
@@ -131,7 +175,61 @@ export const WatchAndShopSection: React.FC = () => {
     }, 4200);
 
     return () => clearInterval(interval);
-  }, [isAutoScrolling]);
+  }, [isAutoScrolling, activeIndex]);
+
+  // Lock body scroll & jump vertical feed to selected reel when modal opens
+  useEffect(() => {
+    if (activeIndex === null) {
+      document.body.style.overflow = '';
+      setPausedMap({});
+      return;
+    }
+
+    document.body.style.overflow = 'hidden';
+    setCurrentVisibleIndex(activeIndex);
+
+    requestAnimationFrame(() => {
+      if (feedRef.current) {
+        const height = feedRef.current.clientHeight;
+        feedRef.current.scrollTo({ top: activeIndex * height, behavior: 'instant' as ScrollBehavior });
+      }
+    });
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [activeIndex]);
+
+  // Play only the currently visible reel in the vertical viewer
+  useEffect(() => {
+    if (activeIndex === null) return;
+    videoRefs.current.forEach((vid, idx) => {
+      if (!vid) return;
+      if (idx === currentVisibleIndex && !pausedMap[reels[idx].id]) {
+        vid.play().catch(() => {});
+      } else {
+        vid.pause();
+      }
+    });
+  }, [activeIndex, currentVisibleIndex, pausedMap]);
+
+  // Keyboard navigation in viewer
+  useEffect(() => {
+    if (activeIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveIndex(null);
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        scrollToReelIndex(Math.min(reels.length - 1, currentVisibleIndex + 1));
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        scrollToReelIndex(Math.max(0, currentVisibleIndex - 1));
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeIndex, currentVisibleIndex]);
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
@@ -140,13 +238,60 @@ export const WatchAndShopSection: React.FC = () => {
     }
   };
 
-  const toggleModalPlay = () => {
-    if (modalVideoRef.current) {
-      if (modalVideoRef.current.paused) {
-        modalVideoRef.current.play();
-      } else {
-        modalVideoRef.current.pause();
+  const scrollToReelIndex = (idx: number) => {
+    if (!feedRef.current) return;
+    const height = feedRef.current.clientHeight;
+    feedRef.current.scrollTo({ top: idx * height, behavior: 'smooth' });
+  };
+
+  const handleFeedScroll = () => {
+    if (!feedRef.current) return;
+    const { scrollTop, clientHeight } = feedRef.current;
+    if (clientHeight > 0) {
+      const idx = Math.round(scrollTop / clientHeight);
+      if (idx !== currentVisibleIndex && idx >= 0 && idx < reels.length) {
+        setCurrentVisibleIndex(idx);
       }
+    }
+  };
+
+  const toggleVideoPlay = (reelId: number, idx: number) => {
+    const vid = videoRefs.current[idx];
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play().catch(() => {});
+      setPausedMap((prev) => ({ ...prev, [reelId]: false }));
+    } else {
+      vid.pause();
+      setPausedMap((prev) => ({ ...prev, [reelId]: true }));
+    }
+  };
+
+  const handleWishlist = (e: React.MouseEvent, reel: ReelItem) => {
+    e.stopPropagation();
+    const { isWishlisted } = wishlistService.toggleWishlist(toWishlistProduct(reel));
+    showToast(isWishlisted ? `Saved ${reel.productName} to Wishlist` : `Removed from Wishlist`);
+  };
+
+  const handleShare = async (e: React.MouseEvent, reel: ReelItem) => {
+    e.stopPropagation();
+    const shareUrl =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}/product/${reel.productSlug}`
+        : `/product/${reel.productSlug}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: `${reel.productName} | BeadsBliss`,
+          text: reel.title,
+          url: shareUrl,
+        });
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast('Product link copied to clipboard!');
+      }
+    } catch {
+      // User cancelled share sheet
     }
   };
 
@@ -159,13 +304,13 @@ export const WatchAndShopSection: React.FC = () => {
             <span className="text-sm">⁘</span>
             <span className="w-6 sm:w-10 h-[1px] bg-[#B88E4F]/60"></span>
             <h2 className="font-serif text-2xl sm:text-3xl text-[#2B231D] tracking-tight font-normal">
-              Shop by Watching
+              Watch &amp; Shop
             </h2>
             <span className="w-6 sm:w-10 h-[1px] bg-[#B88E4F]/60"></span>
             <span className="text-sm">⁘</span>
           </div>
           <p className="text-xs sm:text-sm text-[#6D5A47] font-sans">
-            Discover our jewellery in action
+            Tap any reel to explore full-screen, save to wishlist, share &amp; shop
           </p>
         </div>
 
@@ -183,7 +328,7 @@ export const WatchAndShopSection: React.FC = () => {
         </a>
       </div>
 
-      {/* Reels Slider Track */}
+      {/* Reels Slider Track (Autoplay Videos) */}
       <div
         className="relative group"
         onMouseEnter={() => setIsAutoScrolling(false)}
@@ -208,51 +353,75 @@ export const WatchAndShopSection: React.FC = () => {
           ref={scrollRef}
           className="flex items-stretch gap-3.5 sm:gap-4 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory pb-4"
         >
-          {reels.map((reel) => {
-            const isCardPlaying = isPlaying === reel.id;
+          {reels.map((reel, index) => {
+            const isWishlisted = wishlistedIds.includes(9000 + reel.id);
 
             return (
               <div
                 key={reel.id}
-                onClick={() => setActiveReel(reel)}
+                onClick={() => setActiveIndex(index)}
                 className="snap-start shrink-0 w-[210px] xs:w-[235px] sm:w-[260px] md:w-[280px] aspect-[9/16] rounded-3xl overflow-hidden relative cursor-pointer group/card shadow-md hover:shadow-xl transition-all duration-300 border border-[#E9DFCF] bg-stone-900"
               >
-                {/* Media: Video or Poster Image */}
-                {reel.videoUrl ? (
-                  <video
-                    src={reel.videoUrl}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                    className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500"
-                  />
-                ) : (
-                  <Image
-                    src={reel.image}
-                    alt={reel.title}
-                    fill
-                    className="object-cover group-hover/card:scale-105 transition-transform duration-500"
-                  />
-                )}
+                <video
+                  src={reel.videoUrl}
+                  poster={reel.image}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500"
+                />
 
-                {/* Dark Gradient Overlay */}
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"
-                ></div>
+                {/* Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/25 pointer-events-none" />
 
-                {/* Bottom Badges: Views & Duration */}
-                <div
-                  className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-[10px] font-sans font-medium z-10"
-                >
-                  <div className="flex items-center space-x-1 bg-black/50 backdrop-blur-xs px-2.5 py-1 rounded-full">
+                {/* Top Card Quick Actions: Views + Wishlist */}
+                <div className="absolute top-3 left-3 right-3 flex items-center justify-between text-white text-[10px] font-sans font-medium z-10">
+                  <div className="flex items-center space-x-1 bg-black/45 backdrop-blur-xs px-2.5 py-1 rounded-full">
                     <Eye className="w-3 h-3" />
                     <span>{reel.views}</span>
                   </div>
-                  <div className="flex items-center space-x-1 bg-black/50 backdrop-blur-xs px-2.5 py-1 rounded-full">
-                    <Clock className="w-3 h-3" />
-                    <span>{reel.duration}</span>
+                  <div className="flex items-center space-x-1.5">
+                    <button
+                      type="button"
+                      onClick={(e) => handleWishlist(e, reel)}
+                      aria-label="Save to Wishlist"
+                      className="p-1.5 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-xs transition-colors"
+                    >
+                      <Heart
+                        className={`w-3.5 h-3.5 ${
+                          isWishlisted ? 'fill-rose-500 text-rose-500' : 'text-white'
+                        }`}
+                      />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => handleShare(e, reel)}
+                      aria-label="Share Reel"
+                      className="p-1.5 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-xs transition-colors"
+                    >
+                      <Share2 className="w-3.5 h-3.5 text-white" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Bottom Product Preview & Duration */}
+                <div className="absolute bottom-3 left-3 right-3 z-10 space-y-2">
+                  <div className="flex items-center justify-between text-white/90 text-[10px] font-sans">
+                    <span className="truncate font-medium pr-2">{reel.productName}</span>
+                    <span className="flex items-center space-x-1 bg-black/45 backdrop-blur-xs px-2 py-0.5 rounded-full shrink-0">
+                      <Clock className="w-2.5 h-2.5" />
+                      <span>{reel.duration}</span>
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between bg-white/95 backdrop-blur-md rounded-xl px-2.5 py-1.5 text-[#2D241E]">
+                    <span className="font-sans font-bold text-xs text-[#A57426]">
+                      ₹{reel.price.toLocaleString('en-IN')}
+                    </span>
+                    <span className="text-[10px] font-sans font-semibold text-[#2D241E] uppercase tracking-wider">
+                      Watch &amp; Buy →
+                    </span>
                   </div>
                 </div>
               </div>
@@ -272,76 +441,188 @@ export const WatchAndShopSection: React.FC = () => {
         </Link>
       </div>
 
-      {/* Interactive Reel Viewer Modal with Playback Controls */}
-      {activeReel && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="relative w-full max-w-sm aspect-[9/16] max-h-[85vh] rounded-3xl overflow-hidden bg-black shadow-2xl border border-white/10 flex flex-col justify-between">
-            {/* Reel Video with Fallback Poster */}
-            {activeReel.videoUrl ? (
-              <video
-                ref={modalVideoRef}
-                src={activeReel.videoUrl}
-                poster={activeReel.image}
-                autoPlay
-                loop
-                muted={isMuted}
-                playsInline
-                onClick={toggleModalPlay}
-                className="absolute inset-0 w-full h-full object-cover cursor-pointer"
-              />
-            ) : (
-              <Image
-                src={activeReel.image}
-                alt={activeReel.title}
-                fill
-                className="object-cover"
-              />
-            )}
-
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/45 pointer-events-none"></div>
-
-            {/* Top Bar inside modal */}
-            <div className="relative z-10 p-4 flex items-center justify-between text-white">
-              <span className="font-serif text-sm tracking-wide">BeadsBliss Reel</span>
-              <div className="flex items-center space-x-2">
-                <button
-                  onClick={() => setIsMuted(!isMuted)}
-                  className="p-1.5 rounded-full bg-black/40 hover:bg-black/60 transition-colors"
-                  aria-label={isMuted ? 'Unmute' : 'Mute'}
-                >
-                  {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-                </button>
-                <button
-                  onClick={() => setActiveReel(null)}
-                  className="p-1.5 rounded-full bg-black/40 hover:bg-black/60 transition-colors"
-                  aria-label="Close"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
+      {/* Full-Screen Mobile (with Bottom Nav visible) / Centered Desktop Vertical Scrollable Reels Viewer */}
+      {activeIndex !== null && (
+        <div
+          className="fixed inset-x-0 top-0 bottom-[calc(54px+env(safe-area-inset-bottom))] sm:inset-0 z-30 sm:z-50 bg-black/95 sm:bg-black/85 sm:backdrop-blur-md flex items-center justify-center sm:p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Watch and Shop Reels"
+        >
+          {/* Toast Notification */}
+          {toastMessage && (
+            <div className="fixed top-5 left-1/2 -translate-x-1/2 z-[60] flex items-center space-x-2 bg-[#2D241E] text-white text-xs font-sans px-4 py-2 rounded-full shadow-xl border border-white/15">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#96b4a3]" />
+              <span>{toastMessage}</span>
             </div>
+          )}
 
-            {/* Bottom Actions & Product Drawer inside modal */}
-            <div className="relative z-10 p-4 space-y-3">
-              <p className="text-white text-xs font-sans line-clamp-2">{activeReel.title}</p>
+          {/* Desktop Up/Down Navigation Controls */}
+          <div className="hidden sm:flex flex-col gap-3 mr-4 z-20">
+            <button
+              type="button"
+              onClick={() => scrollToReelIndex(Math.max(0, currentVisibleIndex - 1))}
+              disabled={currentVisibleIndex === 0}
+              aria-label="Previous reel"
+              className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 disabled:opacity-30 text-white flex items-center justify-center backdrop-blur-md transition-all"
+            >
+              <ChevronUp className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToReelIndex(Math.min(reels.length - 1, currentVisibleIndex + 1))}
+              disabled={currentVisibleIndex === reels.length - 1}
+              aria-label="Next reel"
+              className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 disabled:opacity-30 text-white flex items-center justify-center backdrop-blur-md transition-all"
+            >
+              <ChevronDown className="w-5 h-5" />
+            </button>
+          </div>
 
-              <div className="bg-white/95 backdrop-blur-md rounded-2xl p-3 flex items-center justify-between text-[#2D241E] shadow-lg">
-                <div className="space-y-0.5">
-                  <h4 className="font-serif text-xs font-semibold">{activeReel.productName}</h4>
-                  <p className="font-sans font-bold text-sm text-[#A57426]">
-                    ₹{activeReel.price.toLocaleString('en-IN')}
-                  </p>
+          {/* Vertical Snap-Scroll Feed Container: Full-Screen on Mobile, 9:16 Card on Desktop */}
+          <div
+            ref={feedRef}
+            onScroll={handleFeedScroll}
+            className="relative w-full h-full sm:w-[400px] sm:h-[88vh] sm:max-h-[820px] sm:rounded-3xl overflow-y-scroll snap-y snap-mandatory no-scrollbar bg-transparent sm:border sm:border-white/15 shadow-2xl"
+          >
+            {reels.map((reel, idx) => {
+              const isWishlisted = wishlistedIds.includes(9000 + reel.id);
+              const isPaused = !!pausedMap[reel.id];
+
+              return (
+                <div
+                  key={reel.id}
+                  className="relative w-full h-full sm:h-[88vh] sm:max-h-[820px] snap-start snap-always shrink-0 overflow-hidden bg-transparent flex flex-col justify-between"
+                >
+                  {/* Video */}
+                  <video
+                    ref={(el) => {
+                      videoRefs.current[idx] = el;
+                    }}
+                    src={reel.videoUrl}
+                    poster={reel.image}
+                    loop
+                    muted={isMuted}
+                    playsInline
+                    preload="metadata"
+                    onClick={() => toggleVideoPlay(reel.id, idx)}
+                    className="absolute inset-0 w-full h-full min-w-full min-h-full object-cover cursor-pointer"
+                  />
+
+                  {/* Subtle Top Gradient Only (Transparent Bottom) */}
+                  <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-transparent pointer-events-none" />
+
+                  {/* Paused Indicator */}
+                  {isPaused && (
+                    <button
+                      type="button"
+                      onClick={() => toggleVideoPlay(reel.id, idx)}
+                      aria-label="Play video"
+                      className="absolute inset-0 m-auto w-14 h-14 rounded-full bg-black/50 backdrop-blur-xs text-white flex items-center justify-center z-10"
+                    >
+                      <Play className="w-7 h-7 fill-white ml-0.5" />
+                    </button>
+                  )}
+
+                  {/* Top Bar: Brand + Counter + Mute + Close */}
+                  <div className="relative z-20 flex items-center justify-between p-4 pt-[max(1rem,env(safe-area-inset-top))] text-white">
+                    <div className="flex items-center space-x-2">
+                      <span className="text-xs font-serif font-medium tracking-wider uppercase bg-black/45 backdrop-blur-md px-3 py-1 rounded-full border border-white/15">
+                        BeadsBliss Reels
+                      </span>
+                    </div>
+
+                    <div className="flex items-center space-x-2">
+                      <button
+                        type="button"
+                        onClick={() => setIsMuted(!isMuted)}
+                        className="p-2 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md transition-colors"
+                        aria-label={isMuted ? 'Unmute' : 'Mute'}
+                      >
+                        {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveIndex(null)}
+                        className="p-2 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md transition-colors"
+                        aria-label="Close reels viewer"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Right Vertical Action Rail: Wishlist, Share, Store Location */}
+                  <div className="absolute right-3 bottom-36 z-20 flex flex-col items-center space-y-4">
+                    <button
+                      type="button"
+                      onClick={(e) => handleWishlist(e, reel)}
+                      aria-label="Add to Wishlist"
+                      className="flex flex-col items-center space-y-1 text-white group"
+                    >
+                      <span className="w-11 h-11 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md border border-white/15 flex items-center justify-center transition-transform active:scale-95">
+                        <Heart
+                          className={`w-5 h-5 ${
+                            isWishlisted ? 'fill-rose-500 text-rose-500' : 'text-white'
+                          }`}
+                        />
+                      </span>
+                      <span className="text-[10px] font-sans font-medium drop-shadow">
+                        {isWishlisted ? 'Saved' : 'Wishlist'}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={(e) => handleShare(e, reel)}
+                      aria-label="Share"
+                      className="flex flex-col items-center space-y-1 text-white group"
+                    >
+                      <span className="w-11 h-11 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md border border-white/15 flex items-center justify-center transition-transform active:scale-95">
+                        <Share2 className="w-5 h-5 text-white" />
+                      </span>
+                      <span className="text-[10px] font-sans font-medium drop-shadow">Share</span>
+                    </button>
+
+                    <Link
+                      href="/contact"
+                      onClick={() => setActiveIndex(null)}
+                      aria-label="Visit Store Location"
+                      className="flex flex-col items-center space-y-1 text-white group"
+                    >
+                      <span className="w-11 h-11 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md border border-white/15 flex items-center justify-center transition-transform active:scale-95">
+                        <MapPin className="w-5 h-5 text-[#E8C58E]" />
+                      </span>
+                      <span className="text-[10px] font-sans font-medium drop-shadow">Store</span>
+                    </Link>
+                  </div>
+
+                  {/* Bottom Row: Video Title / Description + Instagram-Colored Buy Now Button */}
+                  <div className="relative z-20 px-4 pt-5 pb-12 sm:pb-10 bg-transparent">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        <p className="text-white text-sm sm:text-base font-sans font-medium line-clamp-2 drop-shadow">
+                          {reel.title}
+                        </p>
+                        <p className="text-[11px] text-white/75 font-sans sm:hidden">
+                          Swipe up or down to explore more reels
+                        </p>
+                      </div>
+
+                      <Link
+                        href={`/product/${reel.productSlug}`}
+                        onClick={() => setActiveIndex(null)}
+                        className="shrink-0 bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] hover:opacity-95 text-white text-xs sm:text-sm font-sans px-5 py-3 rounded-full font-semibold transition-all shadow-lg flex items-center space-x-1.5"
+                      >
+                        <ShoppingBag className="w-4 h-4" />
+                        <span>Buy Now</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
                 </div>
-                <Link
-                  href={`/product/${activeReel.productSlug}`}
-                  onClick={() => setActiveReel(null)}
-                  className="bg-[#A57426] hover:bg-[#8F621D] text-white text-xs font-sans px-4 py-2 rounded-full font-medium transition-colors shadow-xs flex items-center space-x-1"
-                >
-                  <span>Shop This Look</span>
-                  <ExternalLink className="w-3 h-3" />
-                </Link>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
       )}

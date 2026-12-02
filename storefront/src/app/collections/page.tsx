@@ -110,43 +110,15 @@ export default async function CollectionsLandingPage() {
   const collectionsList = (res.success && res.data && res.data.length > 0) ? res.data : defaultCollections;
 
   return (
-    <div className="space-y-10 pb-16 pt-4">
-      {/* Breadcrumb Navigation */}
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 text-xs text-neutral-500 flex items-center space-x-2">
-        <Link href="/" className="hover:text-neutral-900 transition-colors">
-          Home
-        </Link>
-        <span>&gt;</span>
-        <span className="font-bold text-neutral-900">Collections</span>
-      </nav>
-
-      {/* Header Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="relative rounded-3xl overflow-hidden bg-neutral-900 text-white p-8 sm:p-12 text-center border border-[#E8DEC8]">
-          <div className="absolute inset-0 opacity-40 z-0">
-            <Image
-              src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1600&auto=format&fit=crop"
-              alt="BeadsBliss Collections"
-              fill
-              className="object-cover"
-              priority
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/60 to-transparent" />
-          </div>
-
-          <div className="relative z-10 max-w-2xl mx-auto space-y-3">
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-[10px] font-mono font-bold tracking-[0.2em] uppercase text-[#D4A86A]">
-              <Sparkles className="w-3 h-3 text-[#D4A86A]" />
-              <span>CURATED MERCHANDISING</span>
-            </div>
-            <h1 className="font-serif text-3xl sm:text-5xl font-medium tracking-tight uppercase">
-              OUR COLLECTIONS
-            </h1>
-            <p className="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
-              Discover BeadsBliss’s thoughtfully curated jewellery collections — from everyday waterproof anti-tarnish hoops to royal festive Kundan chokers.
-            </p>
-          </div>
-        </div>
+    <div className="space-y-8 pb-16 pt-6 sm:pt-10">
+      {/* Clean Page Title & Description */}
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-2.5">
+        <h1 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight uppercase text-[#2B231D]">
+          OUR COLLECTIONS
+        </h1>
+        <p className="text-xs sm:text-sm text-[#5C4D3F] leading-relaxed">
+          Discover BeadsBliss’s exquisite jewellery collections, from everyday essentials to timeless festive Kundan designs.
+        </p>
       </section>
 
       {/* Collections Grid - 2 columns on mobile, 3 on desktop */}
