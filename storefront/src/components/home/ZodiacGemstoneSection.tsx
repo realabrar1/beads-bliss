@@ -825,170 +825,337 @@ export const ZodiacGemstoneSection: React.FC<{ fullPage?: boolean }> = ({
         </div>
 
         {/* =========================================================================
-            MOBILE DEVICE LAYOUT (Centered Wheel below Title, Details Card below Wheel)
+            MOBILE DEVICE LAYOUT
+            - /zodiac (fullPage=true): Centered Wheel above Details Card
+            - Homepage (fullPage=false): Side-by-side Details Card (left) & Wheel (right)
            ========================================================================= */}
         <div className="lg:hidden flex flex-col items-center gap-4">
-          {/* 1. Centered Zodiac Wheel */}
-          <div className="w-full flex flex-col items-center justify-center">
-            <div
-              ref={wheelRefMobile}
-              onPointerDown={(e) => handlePointerDown(e, true)}
-              onPointerMove={(e) => handlePointerMove(e, true)}
-              onPointerUp={(e) => handlePointerUp(e, true)}
-              onPointerCancel={(e) => handlePointerUp(e, true)}
-              className="relative flex items-center justify-center cursor-grab active:cursor-grabbing touch-none select-none"
-            >
-              <ZodiacWheelSvg
-                signs={zodiacData}
-                selectedIndex={selectedIndex}
-                rotationAngle={rotationAngle}
-                isDragging={isDragging}
-                tappedStoneEffect={tappedStoneEffect}
-                onSelectSign={(idx) => selectSign(idx, true)}
-                size={fullPage ? 260 : 240}
-                isMobile={true}
-              />
-              {showTapHint && (
+          {fullPage ? (
+            <>
+              {/* 1. Centered Zodiac Wheel */}
+              <div className="w-full flex flex-col items-center justify-center">
                 <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-[14%] left-1/2 -translate-x-1/2 z-30 flex flex-col items-center"
+                  ref={wheelRefMobile}
+                  onPointerDown={(e) => handlePointerDown(e, true)}
+                  onPointerMove={(e) => handlePointerMove(e, true)}
+                  onPointerUp={(e) => handlePointerUp(e, true)}
+                  onPointerCancel={(e) => handlePointerUp(e, true)}
+                  className="relative flex items-center justify-center cursor-grab active:cursor-grabbing touch-none select-none"
                 >
-                  <span className="relative flex h-10 w-10 items-center justify-center">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37]/65" />
-                    <span className="relative inline-flex h-7 w-7 rounded-full bg-[#2E4D34]/20 border border-[#D4AF37]" />
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="absolute -bottom-2 -right-2 w-6 h-6 text-white drop-shadow-md animate-bounce"
-                      fill="currentColor"
-                      stroke="#223928"
-                      strokeWidth="1.5"
+                  <ZodiacWheelSvg
+                    signs={zodiacData}
+                    selectedIndex={selectedIndex}
+                    rotationAngle={rotationAngle}
+                    isDragging={isDragging}
+                    tappedStoneEffect={tappedStoneEffect}
+                    onSelectSign={(idx) => selectSign(idx, true)}
+                    size={260}
+                    isMobile={true}
+                  />
+                  {showTapHint && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-[14%] left-1/2 -translate-x-1/2 z-30 flex flex-col items-center"
                     >
-                      <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87a.5.5 0 0 0 .35-.85L6.35 2.85a.5.5 0 0 0-.85.35Z" />
-                    </svg>
-                  </span>
-                </div>
-              )}
-            </div>
-
-            {/* Mobile Controls: < [ 🔄 Tap or Drag ] > */}
-            <div className="flex items-center space-x-2 mt-3">
-              <button
-                onClick={handlePrev}
-                className="w-7 h-7 rounded-full bg-[#FBF9F2] border border-[#DFD2B8] text-[#2E4D34] flex items-center justify-center shadow-2xs"
-                title="Previous Sign"
-                aria-label="Previous Sign"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-
-              <button
-                onClick={handleNext}
-                className="inline-flex items-center space-x-1.5 px-3.5 py-1 rounded-full bg-[#2E4D34] text-white text-[11px] font-medium shadow-xs"
-              >
-                <RotateCw className="w-3 h-3 text-[#E8D08C]" />
-                <span>Tap or Drag</span>
-              </button>
-
-              <button
-                onClick={handleNext}
-                className="w-7 h-7 rounded-full bg-[#FBF9F2] border border-[#DFD2B8] text-[#2E4D34] flex items-center justify-center shadow-2xs"
-                title="Next Sign"
-                aria-label="Next Sign"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* 2. Zodiac Details Card Below the Wheel */}
-          <div className="w-full" ref={detailsCardRef}>
-            <div
-              className={`bg-[#FBF9F2]/95 rounded-2xl border border-[#DFD2B8] p-4 shadow-sm relative flex flex-col justify-between transition-opacity duration-300 ${cardTransition ? 'opacity-80' : 'opacity-100'
-                }`}
-            >
-              {/* Top Row: Vedic Name, Gemstone Pill & Element Badge */}
-              <div className="flex items-center justify-between gap-1 mb-2">
-                <span className="text-[10px] font-serif italic text-[#4F5D4E] font-medium shrink-0">
-                  {metaphysical.vedic}
-                </span>
-
-                <div className="bg-[#F4F0E2] border border-[#E3D8BE] rounded-full px-2 py-0.5 flex items-center space-x-1 text-[9px] min-w-0">
-                  <Gem className="w-2.5 h-2.5 text-[#2E4D34] shrink-0" />
-                  <span className="font-semibold text-[#223928] truncate">
-                    {currentSign.gemstone}
-                  </span>
-                  <span className="text-[#4E5B4D] shrink-0">
-                    • {currentSign.qualities.split('•')[0].trim()}
-                  </span>
+                      <span className="relative flex h-10 w-10 items-center justify-center">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37]/65" />
+                        <span className="relative inline-flex h-7 w-7 rounded-full bg-[#2E4D34]/20 border border-[#D4AF37]" />
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="absolute -bottom-2 -right-2 w-6 h-6 text-white drop-shadow-md animate-bounce"
+                          fill="currentColor"
+                          stroke="#223928"
+                          strokeWidth="1.5"
+                        >
+                          <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87a.5.5 0 0 0 .35-.85L6.35 2.85a.5.5 0 0 0-.85.35Z" />
+                        </svg>
+                      </span>
+                    </div>
+                  )}
                 </div>
 
-                <span className="px-2 py-0.5 rounded-full bg-[#EFECE0] border border-[#D4C8AA] text-[9px] font-semibold text-[#2E4D34] flex items-center space-x-0.5 shrink-0">
-                  <span className="text-[#B8903D]">★</span>
-                  <span>{currentSign.element}</span>
-                </span>
+                {/* Mobile Controls: < [ 🔄 Tap or Drag ] > */}
+                <div className="flex items-center space-x-2 mt-3">
+                  <button
+                    onClick={handlePrev}
+                    className="w-7 h-7 rounded-full bg-[#FBF9F2] border border-[#DFD2B8] text-[#2E4D34] flex items-center justify-center shadow-2xs"
+                    title="Previous Sign"
+                    aria-label="Previous Sign"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+
+                  <button
+                    onClick={handleNext}
+                    className="inline-flex items-center space-x-1.5 px-3.5 py-1 rounded-full bg-[#2E4D34] text-white text-[11px] font-medium shadow-xs"
+                  >
+                    <RotateCw className="w-3 h-3 text-[#E8D08C]" />
+                    <span>Tap or Drag</span>
+                  </button>
+
+                  <button
+                    onClick={handleNext}
+                    className="w-7 h-7 rounded-full bg-[#FBF9F2] border border-[#DFD2B8] text-[#2E4D34] flex items-center justify-center shadow-2xs"
+                    title="Next Sign"
+                    aria-label="Next Sign"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
 
-                    {/* Glowing Gem + Symbol + Sign Name | Divider | Personality Sentence */}
-                    <div className="flex items-center gap-3 mb-2.5">
-                      <div className="flex items-center space-x-2.5 shrink-0">
-                        <div
-                          className="relative w-11 h-9 shrink-0 flex items-center justify-center"
-                          style={{
-                            filter: `drop-shadow(0 3px 8px ${currentSign.glowColor || 'rgba(46,77,52,0.25)'})`,
-                          }}
-                        >
-                          <Image
-                            src={`/images/zodiac/gems_clean/${currentSign.gemstoneFileName}`}
-                            alt={currentSign.gemstone}
-                            fill
-                            className="object-contain"
-                          />
-                        </div>
+              {/* 2. Zodiac Details Card Below the Wheel */}
+              <div className="w-full" ref={detailsCardRef}>
+                <div
+                  className={`bg-[#FBF9F2]/95 rounded-2xl border border-[#DFD2B8] p-4 shadow-sm relative flex flex-col justify-between transition-opacity duration-300 ${cardTransition ? 'opacity-80' : 'opacity-100'
+                    }`}
+                >
+                  {/* Top Row: Vedic Name, Gemstone Pill & Element Badge */}
+                  <div className="flex items-center justify-between gap-1 mb-2">
+                    <span className="text-[10px] font-serif italic text-[#4F5D4E] font-medium shrink-0">
+                      {metaphysical.vedic}
+                    </span>
 
-                        <div>
-                          <div className="flex items-center space-x-1.5">
-                            <span className="text-xl text-[#2E4D34] font-light leading-none">
-                              {currentSign.symbol}
-                            </span>
-                            <h3 className="font-serif text-base font-normal text-[#223928] leading-tight">
-                              {currentSign.name}
-                            </h3>
-                          </div>
-                          <div className="text-[10px] text-[#647062] font-sans tracking-wide mt-0.5 whitespace-nowrap">
-                            {currentSign.dates}
-                          </div>
-                        </div>
+                    <div className="bg-[#F4F0E2] border border-[#E3D8BE] rounded-full px-2 py-0.5 flex items-center space-x-1 text-[9px] min-w-0">
+                      <Gem className="w-2.5 h-2.5 text-[#2E4D34] shrink-0" />
+                      <span className="font-semibold text-[#223928] truncate">
+                        {currentSign.gemstone}
+                      </span>
+                      <span className="text-[#4E5B4D] shrink-0">
+                        • {currentSign.qualities.split('•')[0].trim()}
+                      </span>
+                    </div>
+
+                    <span className="px-2 py-0.5 rounded-full bg-[#EFECE0] border border-[#D4C8AA] text-[9px] font-semibold text-[#2E4D34] flex items-center space-x-0.5 shrink-0">
+                      <span className="text-[#B8903D]">★</span>
+                      <span>{currentSign.element}</span>
+                    </span>
+                  </div>
+
+                  {/* Glowing Gem + Symbol + Sign Name | Divider | Personality Sentence */}
+                  <div className="flex items-center gap-3 mb-2.5">
+                    <div className="flex items-center space-x-2.5 shrink-0">
+                      <div
+                        className="relative w-11 h-9 shrink-0 flex items-center justify-center"
+                        style={{
+                          filter: `drop-shadow(0 3px 8px ${currentSign.glowColor || 'rgba(46,77,52,0.25)'})`,
+                        }}
+                      >
+                        <Image
+                          src={`/images/zodiac/gems_clean/${currentSign.gemstoneFileName}`}
+                          alt={currentSign.gemstone}
+                          fill
+                          className="object-contain"
+                        />
                       </div>
 
-                      <div className="w-[1px] self-stretch bg-[#DFD2B8] shrink-0" />
-
-                      <p className="text-[11px] text-[#4A5749] leading-snug line-clamp-3 min-w-0 flex-1">
-                        {currentSign.personality}
-                      </p>
+                      <div>
+                        <div className="flex items-center space-x-1.5">
+                          <span className="text-xl text-[#2E4D34] font-light leading-none">
+                            {currentSign.symbol}
+                          </span>
+                          <h3 className="font-serif text-base font-normal text-[#223928] leading-tight">
+                            {currentSign.name}
+                          </h3>
+                        </div>
+                        <div className="text-[10px] text-[#647062] font-sans tracking-wide mt-0.5 whitespace-nowrap">
+                          {currentSign.dates}
+                        </div>
+                      </div>
                     </div>
 
-                    {/* WHY THIS STONE? */}
-                    <div>
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-[#3B5940] block mb-0.5">
-                        WHY THIS STONE?
+                    <div className="w-[1px] self-stretch bg-[#DFD2B8] shrink-0" />
+
+                    <p className="text-[11px] text-[#4A5749] leading-snug line-clamp-3 min-w-0 flex-1">
+                      {currentSign.personality}
+                    </p>
+                  </div>
+
+                  {/* WHY THIS STONE? */}
+                  <div>
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#3B5940] block mb-0.5">
+                      WHY THIS STONE?
+                    </span>
+                    <p className="text-xs text-[#525F50] leading-relaxed line-clamp-3">
+                      {currentSign.whyThisStone}
+                    </p>
+                  </div>
+
+                  {/* View All link */}
+                  <div className="mt-2.5 flex justify-end">
+                    <Link
+                      href={`/shop?gemstone=${encodeURIComponent(currentSign.gemstone)}`}
+                      className="text-xs text-[#2E4D34] font-semibold hover:underline flex items-center space-x-1"
+                    >
+                      <span>View All</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="grid grid-cols-12 gap-2 items-center w-full">
+              {/* Right Side on Homepage Mobile: Zodiac Wheel */}
+              <div className="col-span-7 order-2 flex flex-col items-center justify-center">
+                <div
+                  ref={wheelRefMobile}
+                  onPointerDown={(e) => handlePointerDown(e, true)}
+                  onPointerMove={(e) => handlePointerMove(e, true)}
+                  onPointerUp={(e) => handlePointerUp(e, true)}
+                  onPointerCancel={(e) => handlePointerUp(e, true)}
+                  className="relative flex items-center justify-center cursor-grab active:cursor-grabbing touch-none select-none"
+                >
+                  <ZodiacWheelSvg
+                    signs={zodiacData}
+                    selectedIndex={selectedIndex}
+                    rotationAngle={rotationAngle}
+                    isDragging={isDragging}
+                    tappedStoneEffect={tappedStoneEffect}
+                    onSelectSign={(idx) => selectSign(idx, true)}
+                    size={190}
+                    isMobile={true}
+                  />
+                  {showTapHint && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-[14%] left-1/2 -translate-x-1/2 z-30 flex flex-col items-center"
+                    >
+                      <span className="relative flex h-9 w-9 items-center justify-center">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37]/65" />
+                        <span className="relative inline-flex h-6 w-6 rounded-full bg-[#2E4D34]/20 border border-[#D4AF37]" />
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="absolute -bottom-2 -right-2 w-5 h-5 text-white drop-shadow-md animate-bounce"
+                          fill="currentColor"
+                          stroke="#223928"
+                          strokeWidth="1.5"
+                        >
+                          <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87a.5.5 0 0 0 .35-.85L6.35 2.85a.5.5 0 0 0-.85.35Z" />
+                        </svg>
                       </span>
-                      <p className="text-xs text-[#525F50] leading-relaxed line-clamp-3">
-                        {currentSign.whyThisStone}
-                      </p>
+                    </div>
+                  )}
+                </div>
+
+                {/* Mobile Controls: < [ 🔄 Tap or Drag ] > */}
+                <div className="flex items-center space-x-1 mt-2.5">
+                  <button
+                    onClick={handlePrev}
+                    className="p-1 rounded-full text-[#2E4D34]"
+                    title="Previous Sign"
+                    aria-label="Previous Sign"
+                  >
+                    <ChevronLeft className="w-3.5 h-3.5" />
+                  </button>
+
+                  <button
+                    onClick={handleNext}
+                    className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-[#2E4D34] text-white text-[9px] font-medium shadow-2xs"
+                  >
+                    <RotateCw className="w-2.5 h-2.5 text-[#E8D08C]" />
+                    <span>Tap or Drag</span>
+                  </button>
+
+                  <button
+                    onClick={handleNext}
+                    className="p-1 rounded-full text-[#2E4D34]"
+                    title="Next Sign"
+                    aria-label="Next Sign"
+                  >
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Left Side on Homepage Mobile: Compact Discovery Card */}
+              <div className="col-span-5 order-1" ref={detailsCardRef}>
+                <div
+                  className={`bg-[#FBF9F2]/95 rounded-2xl border border-[#DFD2B8] p-2.5 shadow-sm relative flex flex-col justify-between transition-opacity duration-300 ${cardTransition ? 'opacity-80' : 'opacity-100'
+                    }`}
+                >
+                  {/* Top Row: Vedic Name & Element Badge */}
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[9px] font-serif italic text-[#4F5D4E] font-medium">
+                      {metaphysical.vedic.split(' ')[0]}
+                    </span>
+                    <span className="px-2 py-0.5 rounded-full bg-[#EFECE0] border border-[#D4C8AA] text-[9px] font-semibold text-[#2E4D34] flex items-center space-x-0.5">
+                      <span className="text-[#B8903D]">★</span>
+                      <span>{currentSign.element}</span>
+                    </span>
+                  </div>
+
+                  {/* Glowing Gem + Symbol + Sign Name */}
+                  <div className="flex items-center space-x-2 mb-1">
+                    <div
+                      className="relative w-10 h-8 shrink-0 flex items-center justify-center"
+                      style={{
+                        filter: `drop-shadow(0 3px 8px ${currentSign.glowColor || 'rgba(46,77,52,0.25)'})`,
+                      }}
+                    >
+                      <Image
+                        src={`/images/zodiac/gems_clean/${currentSign.gemstoneFileName}`}
+                        alt={currentSign.gemstone}
+                        fill
+                        className="object-contain"
+                      />
                     </div>
 
-                    {/* View All link */}
-                    <div className="mt-2.5 flex justify-end">
-                      <Link
-                        href={`/shop?gemstone=${encodeURIComponent(currentSign.gemstone)}`}
-                        className="text-xs text-[#2E4D34] font-semibold hover:underline flex items-center space-x-1"
-                      >
-                        <span>View All</span>
-                        <ArrowRight className="w-3 h-3" />
-                      </Link>
+                    <div>
+                      <div className="text-lg text-[#2E4D34] font-light leading-none">
+                        {currentSign.symbol}
+                      </div>
+                      <h3 className="font-serif text-sm font-normal text-[#223928] leading-tight">
+                        {currentSign.name}
+                      </h3>
                     </div>
+                  </div>
+
+                  {/* Dates */}
+                  <div className="text-[9px] text-[#647062] font-sans tracking-wide mb-1">
+                    {currentSign.dates}
+                  </div>
+
+                  {/* Personality Sentence */}
+                  <p className="text-[9px] text-[#4A5749] leading-tight line-clamp-2 mb-1.5">
+                    {currentSign.personality}
+                  </p>
+
+                  {/* Gemstone Tag Strip */}
+                  <div className="bg-[#F4F0E2] border border-[#E3D8BE] rounded-lg px-2 py-1 flex items-center justify-between text-[9px] mb-1.5">
+                    <div className="flex items-center space-x-1 font-semibold text-[#223928]">
+                      <Gem className="w-2.5 h-2.5 text-[#2E4D34] shrink-0" />
+                      <span className="truncate max-w-[60px]">{currentSign.gemstone}</span>
+                    </div>
+                    <span className="text-[8px] text-[#4E5B4D] truncate max-w-[50px]">
+                      {currentSign.qualities.split('•')[0]}
+                    </span>
+                  </div>
+
+                  {/* WHY THIS STONE? */}
+                  <div>
+                    <span className="text-[8px] uppercase font-bold tracking-wider text-[#3B5940] block">
+                      WHY THIS STONE?
+                    </span>
+                    <p className="text-[9px] text-[#525F50] leading-tight line-clamp-3">
+                      {currentSign.whyThisStone}
+                    </p>
+                  </div>
+
+                  {/* View All link */}
+                  <div className="mt-1.5 flex justify-end">
+                    <Link
+                      href={`/shop?gemstone=${encodeURIComponent(currentSign.gemstone)}`}
+                      className="text-[9px] text-[#2E4D34] font-semibold hover:underline flex items-center space-x-0.5"
+                    >
+                      <span>View All</span>
+                      <ArrowRight className="w-2.5 h-2.5" />
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
+          )}
 
           {/* Bottom Section: 3 Associated Jewellery Cards Taking Full Width */}
           <div className="w-full">
