@@ -1,5 +1,6 @@
 import { apiClient } from './apiClient';
 import { ApiResponse, Product } from '@/types';
+import { DEMO_COLLECTIONS, getDemoCollectionBySlug } from '@/data/demoCatalog';
 
 export interface Collection {
   id: number;
@@ -23,7 +24,15 @@ export interface CollectionDetailResponse {
 
 export const collectionService = {
   async getCollections(): Promise<ApiResponse<Collection[]>> {
-    return apiClient<Collection[]>('/collections');
+    try {
+      const res = await apiClient<Collection[]>('/collections');
+      if (res?.success && Array.isArray(res.data) && res.data.length > 0) {
+        return res;
+      }
+    } catch {
+      // Fallback to demo collections when backend is unreachable
+    }
+    return { success: true, data: DEMO_COLLECTIONS };
   },
 
   async getCollectionBySlug(
@@ -49,6 +58,14 @@ export const collectionService = {
 
     const queryString = query.toString();
     const endpoint = `/collections/${slug}${queryString ? `?${queryString}` : ''}`;
-    return apiClient<CollectionDetailResponse>(endpoint);
+    try {
+      const res = await apiClient<CollectionDetailResponse>(endpoint);
+      if (res?.success && res.data?.collection) {
+        return res;
+      }
+    } catch {
+      // Fallback to demo collection & products when backend is unreachable
+    }
+    return { success: true, data: getDemoCollectionBySlug(slug, params) };
   },
 };

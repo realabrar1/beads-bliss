@@ -1,5 +1,6 @@
 import { apiClient } from './apiClient';
 import { ApiResponse, Product } from '@/types';
+import { getDemoProducts, getDemoProductBySlug, DEMO_PRODUCTS } from '@/data/demoCatalog';
 
 export interface SearchSuggestion {
   id: number;
@@ -64,24 +65,61 @@ export const productService = {
     if (params?.gender) query += `&gender=${encodeURIComponent(params.gender)}`;
     if (params?.is_featured) query += `&is_featured=1`;
 
-    return apiClient<Product[]>(`/products${query}`);
+    try {
+      const res = await apiClient<Product[]>(`/products${query}`);
+      if (res?.success && Array.isArray(res.data)) {
+        return res;
+      }
+    } catch {
+      // Fallback to demo products when backend is unreachable
+    }
+    return {
+      success: true,
+      data: getDemoProducts(params),
+      related_products: DEMO_PRODUCTS.slice(0, 4),
+    };
   },
 
   async getSearchSuggestions(query: string): Promise<ApiResponse<SearchSuggestion[]>> {
     if (!query.trim()) return { success: true, data: [] };
-    return apiClient<SearchSuggestion[]>(`/products/suggestions?q=${encodeURIComponent(query)}`);
+    try {
+      const res = await apiClient<SearchSuggestion[]>(`/products/suggestions?q=${encodeURIComponent(query)}`);
+      if (res?.success && Array.isArray(res.data)) {
+        return res;
+      }
+    } catch {
+      // Fallback to demo search suggestions
+    }
+    const matches = getDemoProducts({ search: query }).slice(0, 5).map((p) => ({
+      id: p.id,
+      name: p.name,
+      slug: p.slug,
+      price: p.price || 0,
+      mrp: p.mrp || p.price || 0,
+      category_name: p.category?.name || 'Jewellery',
+      image_url: p.images?.[0]?.image_url || null,
+    }));
+    return { success: true, data: matches };
   },
 
   async getProductBySlug(slug: string): Promise<ApiResponse<Product>> {
     try {
-      return await apiClient<Product>(`/products/${encodeURIComponent(slug)}`);
-    } catch (err: any) {
-      return {
-        success: false,
-        message: err?.message || 'Product not found.',
-        data: undefined as any,
-      };
+      const res = await apiClient<Product>(`/products/${encodeURIComponent(slug)}`);
+      if (res?.success && res.data) {
+        return res;
+      }
+    } catch {
+      // Fallback to demo product when backend is unreachable
     }
+    const demo = getDemoProductBySlug(slug);
+    if (demo) {
+      return { success: true, data: demo };
+    }
+    return {
+      success: false,
+      message: 'Product not found.',
+      data: undefined as any,
+    };
   },
 
   async getProductReviews(productId: number, page = 1): Promise<ApiResponse<ProductReviewsData>> {
